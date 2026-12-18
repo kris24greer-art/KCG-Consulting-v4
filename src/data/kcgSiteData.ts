@@ -105,11 +105,11 @@ Business: KCG Consulting (Founder: Kris Greer, Southern Oregon). Phone/Text: (54
 Founding Local Partner Offer: 5 spots open right now with $800–$1,000 off setup.
 Core Plans:
 - Tier 1 — Essential Website: $1,295 standard setup -> $495 Founding Setup (Save $800) | $149/month flat. Mobile-fast starter website, managed hosting/SSL/security, uptime monitoring, up to 30 min/month of minor text or photo swaps (excludes new pages and automation), and a Monthly Performance Recap (uptime, visits, top clicks, and 1–2 simple improvement notes).
-- Tier 2 — Growth & Lead-Capture (Most Popular): $1,995 standard setup -> $995 Founding Setup (Save $1,000) | $349/month. Everything in Tier 1, plus conversion-focused multi-section site, quote/booking intake form, basic Instant Auto-Follow-Up (instant form-to-email/SMS reply + 1–2 polite quote follow-up touches; standard SMS opt-in consent applies), Google Business Profile care, automated review-request workflow, and Monthly Performance Recap.
+- Tier 2 — Growth & Lead-Capture (Most Popular): $1,995 standard setup -> $995 Founding Setup (Save $1,000) | $349/month. Everything in Tier 1, plus conversion-focused multi-section site, quote/booking intake form, Instant Lead Reply (automatic "got your request" email/SMS plus 1–2 polite quote nudges, no dashboard to manage; standard SMS opt-in consent applies), Google Business Profile care, automated review-request workflow, and Monthly Performance Recap.
 - Tier 3 — Full Local Authority: Standard from $3,995 setup -> From $2,995 Founding Setup (Save $1,000) | From $895/month. Custom multi-location or high-volume build, full automation/AI stack, local SEO campaigns, priority support, and Monthly Performance Recap. Free 15-Min Audit available.
 Optional Add-Ons (pair with Tier 1 or Tier 2 anytime):
 - 24/7 AI Receptionist: $400 setup + $99/month. Answers visitor questions, captures quote details, and books inquiries around the clock.
-- Lead Tracker & Auto-Follow-Up CRM: $500 setup + $149/month. Keeps every quote in one simple pipeline with automatic follow-up reminders.
+- Lead Pipeline & Two-Way Inbox: $500 setup + $149/month. Visual deal pipeline from New to Won, two-way SMS/email inbox, call/task reminders, custom multi-step follow-up sequences, and lead-source tracking.
 Terms: 100% client ownership of domain, logo, and photos Day 1. Simple 6-month initial term on core plans, then month-to-month with 30 days notice. No daytime voice robots on phone lines. Most Tier 1 and Tier 2 sites launch in 5–7 business days.
 `.trim();
 
@@ -155,7 +155,7 @@ export const CORE_TIERS: Record<CoreTierId, CoreTierConfig> = {
     highlights: [
       'Everything in Tier 1, plus a conversion-focused multi-section site',
       'Quote and booking intake form that captures job details fast',
-      'Basic Instant Auto-Follow-Up: form-to-email/SMS reply + 1–2 polite quote touches*',
+      'Instant Lead Reply: automatic "got your request" email/SMS plus 1–2 polite quote nudges, no dashboard to manage*',
       'Google Business Profile care & automated review-request workflow',
       'Monthly Performance Recap (uptime, visits, top clicks & 1–2 improvement notes)',
     ],
@@ -173,11 +173,11 @@ export const OPTIONAL_ADD_ONS: Record<AddOnId, AddOnConfig> = {
   },
   crmHub: {
     id: 'crmHub',
-    name: 'Lead Tracker & Auto-Follow-Up CRM',
+    name: 'Lead Pipeline & Two-Way Inbox',
     setupFee: 500,
     monthlyRate: 149,
     summary:
-      'Keeps every quote in one simple pipeline with automatic follow-up reminders.',
+      'Visual deal pipeline from New to Won, two-way SMS/email inbox, call/task reminders, custom multi-step follow-up sequences, and lead-source tracking.',
   },
 };
 
@@ -280,9 +280,9 @@ export const FAQ_ITEMS: FaqItem[] = [
       'No. We handle the domain cutover with proper redirects and connect your Google Business Profile so your local search history stays intact while mobile speed improves immediately.',
   },
   {
-    question: 'Can I start simple and add the AI Receptionist or CRM later?',
+    question: 'Can I start simple and add the AI Receptionist or Lead Pipeline later?',
     answer:
-      'Yes. Both optional add-ons—the 24/7 AI Receptionist ($400 setup + $99/mo) and Lead Tracker & Auto-Follow-Up CRM ($500 setup + $149/mo)—connect cleanly to Tier 1 or Tier 2 whenever you are ready.',
+      'Yes. Both optional add-ons—the 24/7 AI Receptionist ($400 setup + $99/mo) and Lead Pipeline & Two-Way Inbox ($500 setup + $149/mo)—connect cleanly to Tier 1 or Tier 2 whenever you are ready.',
   },
   {
     question: 'Do I have to manage dashboards or write code?',
@@ -292,7 +292,7 @@ export const FAQ_ITEMS: FaqItem[] = [
 ];
 
 export const CONCIERGE_STARTER_PROMPTS = [
-  'How does Instant Auto-Follow-Up work?',
+  'How does Instant Lead Reply work?',
   'What is included in the Founding Partner rate?',
   'How fast can my new site go live?',
 ] as const;

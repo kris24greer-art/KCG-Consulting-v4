@@ -45,7 +45,7 @@ export function calculatePlanSelection(
 
   const parts = [tier.shortName];
   if (addOns.aiConcierge) parts.push('24/7 AI Receptionist');
-  if (addOns.crmHub) parts.push('Lead Tracker & CRM');
+  if (addOns.crmHub) parts.push('Lead Pipeline & Two-Way Inbox');
 
   const label = parts.join(' + ');
   const summaryLine = `${label} · $${setupTotal.toLocaleString()} setup (Save $${setupSavings.toLocaleString()}) + $${monthlyTotal}/mo`;
@@ -73,9 +73,11 @@ export function getFallbackConciergeReply(prompt: string): string {
     normalized.includes('cost') ||
     normalized.includes('add-on') ||
     normalized.includes('crm') ||
+    normalized.includes('pipeline') ||
+    normalized.includes('inbox') ||
     normalized.includes('receptionist')
   ) {
-    return 'We currently have 5 Founding Local Partner spots open: Tier 1 Essential Website is $495 setup (save $800) + $149/mo, Tier 2 Growth & Lead-Capture is $995 setup (save $1,000) + $349/mo, and Tier 3 Full Local Authority starts at $2,995 setup (save $1,000) + from $895/mo. Optional add-ons are the 24/7 AI Receptionist ($400 setup + $99/mo) and Lead Tracker & Auto-Follow-Up CRM ($500 setup + $149/mo).';
+    return 'We currently have 5 Founding Local Partner spots open: Tier 1 Essential Website is $495 setup (save $800) + $149/mo, Tier 2 Growth & Lead-Capture is $995 setup (save $1,000) + $349/mo, and Tier 3 Full Local Authority starts at $2,995 setup (save $1,000) + from $895/mo. Optional add-ons are the 24/7 AI Receptionist ($400 setup + $99/mo) and Lead Pipeline & Two-Way Inbox ($500 setup + $149/mo).';
   }
   if (
     normalized.includes('fast') ||
@@ -95,11 +97,12 @@ export function getFallbackConciergeReply(prompt: string): string {
   if (
     normalized.includes('60') ||
     normalized.includes('missed') ||
+    normalized.includes('reply') ||
     normalized.includes('follow') ||
     normalized.includes('text') ||
     normalized.includes('robot')
   ) {
-    return 'Tier 2 Growth & Lead-Capture includes Instant Auto-Follow-Up: form inquiries get an immediate email/SMS reply plus 1–2 polite quote follow-up touches (standard SMS opt-in consent applies), and every lead summary goes straight to your email or CRM. We never put daytime voice robots on your phone line.';
+    return 'Tier 2 Growth & Lead-Capture includes Instant Lead Reply: an automatic "got your request" email/SMS plus 1–2 polite quote nudges with no dashboard to manage (standard SMS opt-in consent applies), and every lead summary goes straight to your email or CRM. We never put daytime voice robots on your phone line.';
   }
   return `Happy to help. You can compare all plans right in the Pricing section, or call or text Kris directly at ${SITE_CONFIG.phoneDisplay} for a quick live walkthrough.`;
 }

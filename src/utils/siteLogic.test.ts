@@ -63,11 +63,12 @@ test('calculatePlanSelection sums Tier 2 and both optional add-ons cleanly witho
   assert.equal(result.contract6MoValue, 1895 + 597 * 6);
   assert.equal(
     result.label,
-    'Tier 2: Growth & Lead-Capture + 24/7 AI Receptionist + Lead Tracker & CRM',
+    'Tier 2: Growth & Lead-Capture + 24/7 AI Receptionist + Lead Pipeline & Two-Way Inbox',
   );
   assert.equal(TIER3_OVERHAUL.standardSetupStart - TIER3_OVERHAUL.foundingSetupStart, 1000);
   assert.equal(OPTIONAL_ADD_ONS.aiConcierge.setupFee, 400);
   assert.equal(OPTIONAL_ADD_ONS.crmHub.setupFee, 500);
+  assert.equal(OPTIONAL_ADD_ONS.crmHub.name, 'Lead Pipeline & Two-Way Inbox');
 });
 
 test('formatBusinessName strips trailing dots and falls back cleanly', () => {
@@ -75,11 +76,11 @@ test('formatBusinessName strips trailing dots and falls back cleanly', () => {
   assert.equal(formatBusinessName('   ', 'Table Rock Heating & Cooling'), 'Table Rock Heating & Cooling');
 });
 
-test('getFallbackConciergeReply handles founding pricing, launch, ownership, auto-follow-up, and general questions', () => {
-  assert.match(getFallbackConciergeReply('Tell me about the Founding Partner pricing'), /5 Founding Local Partner spots/);
+test('getFallbackConciergeReply handles founding pricing, launch, ownership, instant lead reply, and general questions', () => {
+  assert.match(getFallbackConciergeReply('Tell me about the Founding Partner pricing'), /Lead Pipeline & Two-Way Inbox/);
   assert.match(getFallbackConciergeReply('How fast can we launch live?'), /5 to 7 business days/);
   assert.match(getFallbackConciergeReply('Do I own my domain or can I cancel?'), /100% of your domain/);
-  assert.match(getFallbackConciergeReply('How does Instant Auto-Follow-Up work?'), /opt-in consent/i);
+  assert.match(getFallbackConciergeReply('How does Instant Lead Reply work?'), /Instant Lead Reply/i);
   assert.match(getFallbackConciergeReply('Hello there'), /\(541\) 414-5546/);
 });
 

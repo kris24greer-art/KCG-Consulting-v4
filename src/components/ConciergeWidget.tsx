@@ -22,7 +22,7 @@ const INITIAL_MESSAGES: ChatMessage[] = [
   {
     id: 'welcome',
     role: 'assistant',
-    text: 'Hi! Ask anything about our website plans, Founding Partner setup savings, Instant Auto-Follow-Up, or optional add-ons.',
+    text: 'Hi! Ask anything about our website plans, Founding Partner setup savings, Instant Lead Reply, or optional add-ons.',
   },
 ];
 
