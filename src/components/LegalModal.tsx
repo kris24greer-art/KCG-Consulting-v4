@@ -1,0 +1,183 @@
+import { useEffect } from 'react';
+import { X } from 'lucide-react';
+import { BrandMark } from './BrandMark';
+import { SITE_CONFIG, type LegalTab, type ThemeMode } from '../data/kcgSiteData';
+
+interface LegalModalProps {
+  openTab: LegalTab | null;
+  theme: ThemeMode;
+  onChangeTab: (tab: LegalTab) => void;
+  onClose: () => void;
+}
+
+export function LegalModal({ openTab, theme, onChangeTab, onClose }: LegalModalProps) {
+  useEffect(() => {
+    if (!openTab) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [openTab, onClose]);
+
+  if (!openTab) return null;
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={openTab === 'privacy' ? 'Privacy Policy' : 'Terms of Service'}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 backdrop-blur-[2px]"
+      onClick={onClose}
+    >
+      <div
+        className="w-full max-w-[640px] max-h-[85vh] flex flex-col rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] shadow-2xl overflow-hidden"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Header */}
+        <div className="flex items-center justify-between gap-4 border-b border-[var(--border-hairline)] px-6 py-4 bg-[var(--bg-canvas)]">
+          <div className="flex items-center gap-3">
+            <BrandMark variant={theme === 'dark' ? 'dark' : 'light'} className="h-8 w-8" />
+            <div>
+              <h2 className="font-editorial font-bold text-[19px] leading-tight text-[var(--ink-primary)]">
+                {SITE_CONFIG.name} Legal
+              </h2>
+              <p className="text-[12px] text-[var(--ink-muted)]">
+                Effective 2026 · {SITE_CONFIG.region}
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close legal dialog"
+            className="rounded-md p-1.5 text-[var(--ink-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--ink-primary)] transition-colors cursor-pointer"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+
+        {/* Tab switcher */}
+        <div className="border-b border-[var(--border-hairline)] bg-[var(--bg-surface)] px-6 py-3 flex gap-2">
+          <button
+            type="button"
+            onClick={() => onChangeTab('privacy')}
+            className={`rounded-md px-3.5 py-2 text-[13px] font-semibold transition-colors cursor-pointer ${
+              openTab === 'privacy'
+                ? 'bg-[var(--btn-contrast-bg)] text-[var(--btn-contrast-text)]'
+                : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-canvas)] hover:text-[var(--ink-primary)]'
+            }`}
+          >
+            Privacy Policy
+          </button>
+          <button
+            type="button"
+            onClick={() => onChangeTab('terms')}
+            className={`rounded-md px-3.5 py-2 text-[13px] font-semibold transition-colors cursor-pointer ${
+              openTab === 'terms'
+                ? 'bg-[var(--btn-contrast-bg)] text-[var(--btn-contrast-text)]'
+                : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-canvas)] hover:text-[var(--ink-primary)]'
+            }`}
+          >
+            Terms of Service
+          </button>
+        </div>
+
+        {/* Body */}
+        <div className="overflow-y-auto px-6 py-5 text-[14px] leading-[1.68] text-[var(--ink-secondary)] space-y-4">
+          {openTab === 'privacy' ? (
+            <>
+              <div>
+                <h3 className="font-semibold text-[15px] text-[var(--ink-primary)]">
+                  1. Information We Collect
+                </h3>
+                <p className="mt-1">
+                  When you submit a concept request, 15-minute audit form, or chat inquiry on
+                  kcgconsultingor.com, we collect only the contact details you provide (name,
+                  business name, phone number, email address, and project notes) to respond to your
+                  request.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-semibold text-[15px] text-[var(--ink-primary)]">
+                  2. SMS &amp; Mobile Privacy (A2P 10DLC)
+                </h3>
+                <p className="mt-1">
+                  Mobile information and SMS opt-in consent will never be shared with, sold to, or
+                  rented to third parties or affiliates for marketing or promotional purposes. Text
+                  messages are sent strictly for requested concepts, audit scheduling, and direct
+                  project support. Reply STOP at any time to opt out, or HELP for assistance.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-semibold text-[15px] text-[var(--ink-primary)]">
+                  3. Data Ownership &amp; Contact
+                </h3>
+                <p className="mt-1">
+                  You may request deletion of your inquiry details at any time by emailing{' '}
+                  <a
+                    href={SITE_CONFIG.emailHref}
+                    className="font-semibold text-[var(--ink-primary)] underline hover:text-[var(--accent-ink)]"
+                  >
+                    {SITE_CONFIG.email}
+                  </a>{' '}
+                  or calling {SITE_CONFIG.phoneDisplay}.
+                </p>
+              </div>
+            </>
+          ) : (
+            <>
+              <div>
+                <h3 className="font-semibold text-[15px] text-[var(--ink-primary)]">
+                  1. Ownership of Domains &amp; Brand Assets
+                </h3>
+                <p className="mt-1">
+                  Clients retain 100% ownership of their domain names, logos, photographs, and
+                  business accounts from Day 1. KCG Consulting never holds client domains hostage.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-semibold text-[15px] text-[var(--ink-primary)]">
+                  2. Service Terms &amp; Billing
+                </h3>
+                <p className="mt-1">
+                  Core managed plans (Tier 1 and Tier 2) include an initial 6-month service term
+                  to cover design, build, hosting, and onboarding, followed by month-to-month
+                  billing cancelable with 30 days written notice. Tier 3 Full Suite Overhauls follow
+                  a written scope and milestone schedule.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-semibold text-[15px] text-[var(--ink-primary)]">
+                  3. SMS Messaging Terms
+                </h3>
+                <p className="mt-1">
+                  By checking the SMS consent box on our inquiry form, you authorize KCG Consulting
+                  to send conversational text messages about your project. Message frequency varies.
+                  Message and data rates may apply. Reply STOP to unsubscribe.
+                </p>
+              </div>
+            </>
+          )}
+        </div>
+
+        {/* Footer */}
+        <div className="border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-6 py-3.5 flex justify-end">
+          <button
+            type="button"
+            onClick={onClose}
+            className="rounded-md bg-[var(--btn-contrast-bg)] px-4 py-2 text-[13.5px] font-semibold text-[var(--btn-contrast-text)] hover:bg-[#C25E2C] hover:text-white transition-colors cursor-pointer"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

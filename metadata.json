@@ -1,0 +1,8 @@
+{
+  "name": "KCG & Common Sense Drive Hub",
+  "description": "Connect Google Drive to browse, search, read, and compile business context briefs for KCG Consulting and The Common Sense Take.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

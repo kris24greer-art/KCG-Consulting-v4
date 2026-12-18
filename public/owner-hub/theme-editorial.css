@@ -1,0 +1,125 @@
+/* KCG Consulting — Owner Hub 60-30-10 Warm Editorial Palette (Light + Dark) */
+
+:root,
+[data-theme="kcg-sage"],
+[data-theme="kcg-editorial"] {
+  color-scheme: light;
+
+  /* 60% Base Surfaces (Warm Alabaster Light) */
+  --bg-canvas: #f8f6f1;
+  --bg-sidebar: #f2eee6;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #f4f0e8;
+  --border-hairline: #e5e0d8;
+  --border-hairline-hover: #cdc5b8;
+
+  /* 30% Structure & Typography (Deep Graphite Charcoal) */
+  --text-ink: #18181b;
+  --text-muted: #52525b;
+
+  /* 10% Strictly Isolated Action Accent (Terracotta Copper) */
+  --accent: #c25e2c;
+  --accent-hi: #a84e22;
+  --accent-ink: #ffffff;
+
+  /* Warm Non-Green Editorial Status Tokens */
+  --status-emerald: #27272a;
+  --status-amber: #b4691e;
+  --status-rose: #b93c2a;
+  --chart-muted: #ddd6ca;
+
+  /* Editorial Typography */
+  --font-heading: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --default-font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+html.dark,
+html.dark[data-theme="kcg-sage"],
+html.dark[data-theme="kcg-editorial"] {
+  color-scheme: dark;
+
+  /* 60% Base Surfaces (Warm Editorial Charcoal Dark — Zero Green) */
+  --bg-canvas: #121214;
+  --bg-sidebar: #161619;
+  --bg-surface: #1a1a1e;
+  --bg-surface-hover: #232328;
+  --border-hairline: #2d2d34;
+  --border-hairline-hover: #42424c;
+
+  /* 30% Structure & Typography (Warm Alabaster Ink) */
+  --text-ink: #f8f6f1;
+  --text-muted: #a6a39b;
+
+  /* 10% Action Accent (Terracotta Copper) */
+  --accent: #c25e2c;
+  --accent-hi: #e07b47;
+  --accent-ink: #ffffff;
+
+  /* Warm Non-Green Editorial Status Tokens (Dark Mode) */
+  --status-emerald: #d4a373;
+  --status-amber: #e5a95c;
+  --status-rose: #e06d5e;
+  --chart-muted: #34343c;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--text-ink);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.font-editorial,
+.font-display {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif !important;
+  letter-spacing: -0.02em;
+}
+
+.font-mono {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Guarantee WCAG AA+ contrast on solid status buttons in both light and dark modes */
+html:not(.dark) .bg-status-amber {
+  color: #ffffff !important;
+}
+
+html.dark .bg-status-emerald.text-white,
+html.dark .bg-status-rose.text-white {
+  color: #18181b !important;
+}
+
+/* Synced Light / Dark toggle button for Owner Hub */
+#kcg-hub-theme-toggle {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-surface);
+  color: var(--text-ink);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 10px 28px -12px rgba(24, 24, 27, 0.28);
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+#kcg-hub-theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+#kcg-hub-theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

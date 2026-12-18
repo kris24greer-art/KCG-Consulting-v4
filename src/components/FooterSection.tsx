@@ -1,0 +1,109 @@
+import { BrandMark } from './BrandMark';
+import { NAV_LINKS, SITE_CONFIG, type LegalTab } from '../data/kcgSiteData';
+
+interface FooterSectionProps {
+  onOpenOwnerHub: () => void;
+  onOpenLegal: (tab: LegalTab) => void;
+}
+
+export function FooterSection({ onOpenOwnerHub, onOpenLegal }: FooterSectionProps) {
+  return (
+    <footer className="bg-[var(--footer-bg)] text-[var(--footer-text)] border-t border-white/10 t-surface">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-16">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/10">
+          {/* Brand block */}
+          <div className="md:col-span-5">
+            <a href="#top" className="inline-flex items-center gap-3 group">
+              <BrandMark variant="dark" className="h-9 w-9" />
+              <div>
+                <span className="block font-editorial font-bold text-[20px] leading-none tracking-[-0.02em] text-[#F8F6F1]">
+                  {SITE_CONFIG.name}
+                </span>
+                <span className="mt-1 block text-[12px] tracking-[0.06em] uppercase text-[var(--footer-muted)]">
+                  {SITE_CONFIG.region}
+                </span>
+              </div>
+            </a>
+            <p className="mt-4 max-w-[360px] text-[14px] leading-relaxed text-[var(--footer-muted)]">
+              Custom websites, automatic missed-call text-back, and practical lead systems for
+              Southern Oregon local businesses.
+            </p>
+          </div>
+
+          {/* Navigation */}
+          <div className="md:col-span-3">
+            <p className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[var(--footer-subtle)]">
+              Navigation
+            </p>
+            <ul className="mt-3.5 space-y-2.5">
+              {NAV_LINKS.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    className="text-[14px] font-medium text-[#F8F6F1]/85 hover:text-[#E07B47] transition-colors"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Direct contact */}
+          <div className="md:col-span-4">
+            <p className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[var(--footer-subtle)]">
+              Direct Contact
+            </p>
+            <div className="mt-3.5 space-y-2.5 text-[14px]">
+              <p>
+                <a
+                  href={SITE_CONFIG.phoneHref}
+                  className="font-mono-num font-medium text-[#F8F6F1] hover:text-[#E07B47] transition-colors"
+                >
+                  {SITE_CONFIG.phoneDisplay}
+                </a>
+              </p>
+              <p>
+                <a
+                  href={SITE_CONFIG.emailHref}
+                  className="font-medium text-[#F8F6F1]/90 hover:text-[#E07B47] transition-colors break-all"
+                >
+                  {SITE_CONFIG.email}
+                </a>
+              </p>
+              <p className="text-[13px] text-[var(--footer-muted)]">{SITE_CONFIG.hours}</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom legal & utility bar */}
+        <div className="pt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-[13px] text-[var(--footer-muted)]">
+          <p>© 2026 {SITE_CONFIG.name} · Built in {SITE_CONFIG.region}</p>
+          <div className="flex flex-wrap items-center gap-5">
+            <button
+              type="button"
+              onClick={() => onOpenLegal('privacy')}
+              className="hover:text-[#E07B47] transition-colors cursor-pointer"
+            >
+              Privacy
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenLegal('terms')}
+              className="hover:text-[#E07B47] transition-colors cursor-pointer"
+            >
+              Terms
+            </button>
+            <button
+              type="button"
+              onClick={onOpenOwnerHub}
+              className="hover:text-[#E07B47] transition-colors cursor-pointer"
+            >
+              Owner Hub
+            </button>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
