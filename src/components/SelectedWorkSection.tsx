@@ -136,7 +136,7 @@ export function SelectedWorkSection({
               <span className="hidden sm:inline type-sm font-medium text-[var(--ink-primary)] group-hover:text-[var(--accent-ink)] t-surface">
                 KCG redesign
               </span>
-              <span className="inline-flex items-center rounded bg-[var(--btn-contrast-bg)] px-2.5 py-1 text-xs font-semibold text-[var(--btn-contrast-text)] group-hover:bg-[#C25E2C] group-hover:text-white t-surface">
+              <span className="inline-flex items-center rounded bg-[var(--btn-contrast-bg)] px-2.5 py-1 text-xs font-semibold text-[var(--btn-contrast-text)] group-hover:bg-[#A84E22] group-hover:text-white t-surface">
                 After
               </span>
             </button>

@@ -334,7 +334,7 @@ export function ContactSection({
                   <div className="mt-6 flex flex-wrap gap-3">
                     <a
                       href={`sms:+15414145546?&body=${encodeURIComponent(buildSummaryText(submitted))}`}
-                      className="inline-flex items-center justify-center gap-2 rounded-md bg-[#C25E2C] px-5 py-3 text-[14px] font-semibold text-white hover:bg-[#A84E22] transition-colors"
+                      className="inline-flex items-center justify-center gap-2 rounded-md bg-[#A84E22] px-5 py-3 text-[14px] font-semibold text-white hover:bg-[#8C3F1B] transition-colors"
                     >
                       <MessageSquare className="h-4 w-4" />
                       Text Kris now
@@ -572,7 +572,7 @@ export function ContactSection({
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="inline-flex items-center justify-center gap-2 rounded-md bg-[#C25E2C] px-6 py-3.5 text-[15px] font-semibold text-white hover:bg-[#A84E22] disabled:opacity-60 transition-colors shadow-sm cursor-pointer"
+                      className="inline-flex items-center justify-center gap-2 rounded-md bg-[#A84E22] px-6 py-3.5 text-[15px] font-semibold text-white hover:bg-[#8C3F1B] disabled:opacity-60 transition-colors shadow-sm cursor-pointer"
                     >
                       {submitting
                         ? 'Sending request...'

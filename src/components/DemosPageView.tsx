@@ -115,7 +115,7 @@ export function DemosPageView({
             <button
               type="button"
               onClick={() => onBackHome(true)}
-              className="inline-flex h-9 items-center justify-center rounded-md bg-[#C25E2C] px-4 text-xs font-semibold text-white hover:bg-[#A84E22] t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C25E2C]"
+              className="inline-flex h-9 items-center justify-center rounded-md bg-[#A84E22] px-4 text-xs font-semibold text-white hover:bg-[#8C3F1B] t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C25E2C]"
             >
               Get Free Concept
             </button>
@@ -273,7 +273,7 @@ export function DemosPageView({
                 <button
                   type="button"
                   onClick={() => onBackHome(true)}
-                  className="inline-flex h-10 items-center justify-center rounded-md bg-[#C25E2C] px-5 text-xs font-semibold text-white hover:bg-[#A84E22] t-surface cursor-pointer"
+                  className="inline-flex h-10 items-center justify-center rounded-md bg-[#A84E22] px-5 text-xs font-semibold text-white hover:bg-[#8C3F1B] t-surface cursor-pointer"
                 >
                   Request Custom Concept
                 </button>

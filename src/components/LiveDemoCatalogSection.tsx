@@ -66,14 +66,17 @@ export function LiveDemoCatalogSection({
 
       {/* One Primary CTA Button to Dedicated /demos View */}
       <div className="mt-10 flex justify-center">
-        <button
-          type="button"
-          onClick={onOpenAllDemos}
-          className="inline-flex h-12 items-center justify-center gap-2.5 rounded-md bg-[var(--btn-contrast-bg)] px-7 type-sm font-semibold text-[var(--btn-contrast-text)] hover:bg-[#C25E2C] hover:text-white t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C25E2C]"
+        <a
+          href="#/demos"
+          onClick={(event) => {
+            event.preventDefault();
+            onOpenAllDemos();
+          }}
+          className="inline-flex h-12 items-center justify-center gap-2.5 rounded-md bg-[var(--btn-contrast-bg)] px-7 type-sm font-semibold text-[var(--btn-contrast-text)] hover:bg-[#A84E22] hover:text-white t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C25E2C]"
         >
           <span>Explore All {DEMO_CATALOG.length} Demos</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </button>
+        </a>
       </div>
 
       <DemoViewerModal

@@ -56,7 +56,7 @@ export function DemoCard({
           <button
             type="button"
             onClick={(event) => onOpenPreview(demo, event.currentTarget)}
-            className="inline-flex h-10 flex-1 items-center justify-center rounded-md bg-[#C25E2C] px-4 text-xs font-semibold text-white hover:bg-[#A84E22] t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8F6F1]"
+            className="inline-flex h-10 flex-1 items-center justify-center rounded-md bg-[#A84E22] px-4 text-xs font-semibold text-white hover:bg-[#8C3F1B] t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8F6F1]"
           >
             Live Preview
           </button>

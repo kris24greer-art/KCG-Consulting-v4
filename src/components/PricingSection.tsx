@@ -207,7 +207,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
                     className={`flex h-11 w-full items-center justify-center gap-2 rounded-md type-sm font-semibold t-surface ${
                       isPopular
                         ? isSelected
-                          ? 'bg-[#C25E2C] text-white'
+                          ? 'bg-[#A84E22] text-white'
                           : 'border border-[#C25E2C] text-[var(--accent-ink)] bg-[var(--bg-canvas)]'
                         : isSelected
                           ? 'bg-[var(--btn-contrast-bg)] text-[var(--btn-contrast-text)]'
@@ -394,7 +394,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
               <button
                 type="button"
                 onClick={handleContinueCore}
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-[#C25E2C] px-6 type-sm font-semibold text-white hover:bg-[#A84E22] whitespace-nowrap shrink-0 t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C25E2C]"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-[#A84E22] px-6 type-sm font-semibold text-white hover:bg-[#8C3F1B] whitespace-nowrap shrink-0 t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C25E2C]"
               >
                 <span>Continue with this plan</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

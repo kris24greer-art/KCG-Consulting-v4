@@ -246,7 +246,7 @@ export function ConciergeWidget({ onJumpToContact }: ConciergeWidgetProps) {
               type="submit"
               disabled={!input.trim() || loading}
               aria-label="Send message"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[#C25E2C] text-white hover:bg-[#A84E22] disabled:opacity-45 transition-colors cursor-pointer"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[#A84E22] text-white hover:bg-[#8C3F1B] disabled:opacity-45 transition-colors cursor-pointer"
             >
               <Send className="h-4 w-4" />
             </button>
@@ -259,7 +259,7 @@ export function ConciergeWidget({ onJumpToContact }: ConciergeWidgetProps) {
         onClick={handleToggle}
         aria-expanded={open}
         aria-label={open ? 'Close Ask KCG assistant' : 'Open Ask KCG assistant'}
-        className="inline-flex items-center gap-2 rounded-md border border-[var(--border-hairline)] bg-[var(--btn-contrast-bg)] px-4 py-3 text-[13.5px] font-semibold text-[var(--btn-contrast-text)] shadow-[0_12px_30px_-10px_rgba(0,0,0,0.4)] hover:bg-[#C25E2C] hover:border-[#C25E2C] hover:text-white transition-colors cursor-pointer"
+        className="inline-flex items-center gap-2 rounded-md border border-[var(--border-hairline)] bg-[var(--btn-contrast-bg)] px-4 py-3 text-[13.5px] font-semibold text-[var(--btn-contrast-text)] shadow-[0_12px_30px_-10px_rgba(0,0,0,0.4)] hover:bg-[#A84E22] hover:border-[#A84E22] hover:text-white transition-colors cursor-pointer"
       >
         <MessageSquare className="h-4 w-4" aria-hidden="true" />
         <span>Ask KCG</span>

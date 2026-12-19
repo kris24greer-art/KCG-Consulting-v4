@@ -106,7 +106,7 @@ export function HeroSection({ theme, onToggleTheme }: HeroSectionProps) {
 
             <a
               href="#contact"
-              className="inline-flex h-10 items-center justify-center rounded-md bg-[#C25E2C] px-5 type-sm font-semibold text-white hover:bg-[#A84E22] whitespace-nowrap shrink-0 t-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C25E2C] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)]"
+              className="inline-flex h-10 items-center justify-center rounded-md bg-[#A84E22] px-5 type-sm font-semibold text-white hover:bg-[#8C3F1B] whitespace-nowrap shrink-0 t-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C25E2C] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)]"
             >
               Get Free Concept
             </a>
@@ -186,7 +186,7 @@ export function HeroSection({ theme, onToggleTheme }: HeroSectionProps) {
             <a
               href="#contact"
               onClick={() => setMobileMenuOpen(false)}
-              className="flex h-12 w-full items-center justify-center gap-2 rounded-md bg-[#C25E2C] px-6 type-sm font-semibold text-white hover:bg-[#A84E22] t-surface"
+              className="flex h-12 w-full items-center justify-center gap-2 rounded-md bg-[#A84E22] px-6 type-sm font-semibold text-white hover:bg-[#8C3F1B] t-surface"
             >
               <span>Get Free Concept</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -225,7 +225,7 @@ export function HeroSection({ theme, onToggleTheme }: HeroSectionProps) {
               <div className="mt-9 flex flex-wrap items-center gap-6">
                 <a
                   href="#contact"
-                  className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-[#C25E2C] px-7 type-sm font-semibold text-white hover:bg-[#A84E22] whitespace-nowrap shrink-0 t-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C25E2C] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)]"
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-[#A84E22] px-7 type-sm font-semibold text-white hover:bg-[#8C3F1B] whitespace-nowrap shrink-0 t-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C25E2C] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)]"
                 >
                   <span>Get Free Concept</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
