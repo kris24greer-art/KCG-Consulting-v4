@@ -5,11 +5,17 @@ import {
   type KeyboardEvent,
   type PointerEvent,
 } from 'react';
-import { ArrowUpRight, MoveHorizontal } from 'lucide-react';
-import { BEFORE_AFTER_CASES, LIVE_DEMO_BUILDS } from '../data/kcgSiteData';
-import { trackSiteEvent } from '../utils/siteLogic';
+import { MoveHorizontal } from 'lucide-react';
+import { BEFORE_AFTER_CASES } from '../data/kcgSiteData';
+import { LiveDemoCatalogSection } from './LiveDemoCatalogSection';
 
-export function SelectedWorkSection() {
+interface SelectedWorkSectionProps {
+  onOpenAllDemos: () => void;
+}
+
+export function SelectedWorkSection({
+  onOpenAllDemos,
+}: SelectedWorkSectionProps) {
   const [activeCaseIdx, setActiveCaseIdx] = useState(0);
   const [sliderPct, setSliderPct] = useState(50);
   const [isDragging, setIsDragging] = useState(false);
@@ -218,56 +224,7 @@ export function SelectedWorkSection() {
           </div>
         </div>
 
-        <div className="mt-20 pt-14 border-t border-[var(--border-hairline)]">
-          <div className="flex flex-wrap items-baseline justify-between gap-2 mb-8">
-            <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-[var(--ink-primary)]">
-              Explore live builds
-            </h3>
-            <span className="type-sm text-[var(--ink-secondary)]">
-              Tailored aesthetics built for each industry
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 gap-7 md:grid-cols-3">
-            {LIVE_DEMO_BUILDS.map((build) => (
-              <a
-                key={build.id}
-                href={build.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackSiteEvent('demo_click', build.title)}
-                className="group flex flex-col rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] overflow-hidden hover:border-[var(--border-strong)] t-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C25E2C]"
-              >
-                <div className="aspect-[16/10] w-full overflow-hidden bg-[var(--bg-subtle)] border-b border-[var(--border-hairline)]">
-                  <img
-                    src={build.imageSrc}
-                    alt={build.imageAlt}
-                    loading="lazy"
-                    referrerPolicy="no-referrer"
-                    className="h-full w-full object-cover object-top group-hover:scale-[1.03] t-transform"
-                  />
-                </div>
-                <div className="p-5 flex flex-1 flex-col bg-[var(--bg-surface)]">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-medium text-[var(--ink-muted)]">
-                      {build.niche}
-                    </span>
-                    <ArrowUpRight
-                      className="h-4 w-4 text-[var(--ink-secondary)] group-hover:text-[var(--accent-ink)] t-surface"
-                      aria-hidden="true"
-                    />
-                  </div>
-                  <h4 className="mt-2 font-display text-xl font-bold tracking-[-0.02em] text-[var(--ink-primary)] group-hover:text-[var(--accent-ink)] t-surface">
-                    {build.title}
-                  </h4>
-                  <p className="mt-1.5 type-sm text-[var(--ink-secondary)]">
-                    {build.description}
-                  </p>
-                </div>
-              </a>
-            ))}
-          </div>
-        </div>
+        <LiveDemoCatalogSection onOpenAllDemos={onOpenAllDemos} />
       </div>
     </section>
   );

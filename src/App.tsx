@@ -14,6 +14,7 @@ import {
 import { AboutFaqSection } from './components/AboutFaqSection';
 import { ConciergeWidget } from './components/ConciergeWidget';
 import { ContactSection } from './components/ContactSection';
+import { DemosPageView } from './components/DemosPageView';
 import { FooterSection } from './components/FooterSection';
 import { HeroSection } from './components/HeroSection';
 import { LeadLossAndAgentSection } from './components/LeadLossAndAgentSection';
@@ -21,6 +22,7 @@ import { LegalModal } from './components/LegalModal';
 import { OwnerHubModal } from './components/OwnerHubModal';
 import { PricingSection } from './components/PricingSection';
 import { SelectedWorkSection } from './components/SelectedWorkSection';
+import { isDemosRoute } from './utils/demoCatalog';
 
 const THEME_STORAGE_KEY = 'kcg_theme_v1';
 
@@ -43,9 +45,24 @@ export default function App() {
   const [focusNonce, setFocusNonce] = useState(0);
   const [ownerHubOpen, setOwnerHubOpen] = useState(false);
   const [legalTab, setLegalTab] = useState<LegalTab | null>(null);
+  const [isDemosPage, setIsDemosPage] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? isDemosRoute(window.location) : false,
+  );
 
   useEffect(() => {
     trackInitialVisit();
+  }, []);
+
+  useEffect(() => {
+    const syncRoute = () => {
+      setIsDemosPage(isDemosRoute(window.location));
+    };
+    window.addEventListener('hashchange', syncRoute);
+    window.addEventListener('popstate', syncRoute);
+    return () => {
+      window.removeEventListener('hashchange', syncRoute);
+      window.removeEventListener('popstate', syncRoute);
+    };
   }, []);
 
   useEffect(() => {
@@ -100,12 +117,46 @@ export default function App() {
     persistLeadLocally(lead);
   };
 
+  const openDemosPage = () => {
+    window.location.hash = '#/demos';
+    setIsDemosPage(true);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  };
+
+  const closeDemosPage = (goToContact = false) => {
+    if (window.location.pathname.replace(/\/+$/, '') === '/demos') {
+      window.history.pushState(null, '', goToContact ? '/#contact' : '/');
+    } else if (goToContact) {
+      window.location.hash = '#contact';
+    } else {
+      window.history.pushState(null, '', `${window.location.pathname}#demos`);
+    }
+    setIsDemosPage(false);
+    window.setTimeout(() => {
+      if (goToContact) {
+        scrollToContact();
+      } else {
+        document.getElementById('demos')?.scrollIntoView({ behavior: 'smooth' });
+      }
+    }, 40);
+  };
+
+  if (isDemosPage) {
+    return (
+      <DemosPageView
+        theme={theme}
+        onToggleTheme={toggleTheme}
+        onBackHome={closeDemosPage}
+      />
+    );
+  }
+
   return (
     <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--ink-primary)] t-surface">
       <HeroSection theme={theme} onToggleTheme={toggleTheme} />
       <main>
         <LeadLossAndAgentSection />
-        <SelectedWorkSection />
+        <SelectedWorkSection onOpenAllDemos={openDemosPage} />
         <PricingSection onSelectPlan={handleSelectPlan} />
         <AboutFaqSection />
         <ContactSection
