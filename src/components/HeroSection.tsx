@@ -131,7 +131,7 @@ export function HeroSection({ theme, onToggleTheme }: HeroSectionProps) {
                         layoutId="nav-glass-bubble"
                         transition={BUBBLE_SPRING}
                         aria-hidden="true"
-                        className="absolute inset-0 -z-10 rounded-full bg-[var(--bg-glass-strong)] border border-[var(--border-hairline)] shadow-[var(--rim-specular)]"
+                        className="absolute inset-0 z-0 rounded-full bg-[var(--bg-glass-strong)] border border-[var(--border-hairline)] shadow-[var(--rim-specular)]"
                       />
                     )}
                     <span className="relative z-10 inline-flex items-center gap-1">

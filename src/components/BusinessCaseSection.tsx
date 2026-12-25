@@ -241,7 +241,7 @@ export function BusinessCaseSection() {
 
             <AnimatePresence initial={false}>
               {citationsOpen && (
-                <motion.ul
+                <motion.div
                   id="all-research-citations"
                   initial={prefersReduced ? { opacity: 1 } : { opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: 'auto' }}
@@ -249,7 +249,7 @@ export function BusinessCaseSection() {
                   transition={{ duration: 0.28, ease: KCG_EASE }}
                   className="overflow-hidden"
                 >
-                  <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 border-t border-[var(--border-hairline)] pt-4">
+                  <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 border-t border-[var(--border-hairline)] pt-4">
                     {ALL_RESEARCH_CITATIONS.map((cite, idx) => (
                       <li key={cite.url}>
                         <a
@@ -268,8 +268,8 @@ export function BusinessCaseSection() {
                         </a>
                       </li>
                     ))}
-                  </div>
-                </motion.ul>
+                  </ul>
+                </motion.div>
               )}
             </AnimatePresence>
           </div>

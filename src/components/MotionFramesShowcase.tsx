@@ -6,12 +6,12 @@ import { GlassCard } from './GlassCard';
  * 1. Pull rendered folder `KCG_Site_4K_Frames/` into `public/media/frames/` so files sit at:
  *      public/media/frames/manifest.json
  *      public/media/frames/<sceneId>/0001.webp ... NNNN.webp
- *      public/media/frames/<sceneId>/<sceneId>-poster.webp
- * 2. Flip `MOTION_FRAMES_MANIFEST_READY = true` below (or let the Vite glob detect it at build time).
+ *      public/media/frames/<sceneId>-poster.webp
+ * 2. Flip `MOTION_FRAMES_MANIFEST_READY = true` below.
  * Until then, ZERO fetch requests are issued so there are ZERO 404 console errors,
  * and a high-craft matte architectural HiDPI <canvas> sweep renders seamlessly.
  */
-export const MOTION_FRAMES_MANIFEST_READY = false;
+export const MOTION_FRAMES_MANIFEST_READY = true;
 
 export interface MotionFrameSceneManifest {
   count: number;
@@ -21,8 +21,9 @@ export interface MotionFrameSceneManifest {
   pad?: number;
   startIndex?: number;
   fps?: number;
-  poster?: string;
-  previewMp4?: string;
+  poster?: string | null;
+  posterJpg?: string | null;
+  previewMp4?: string | null;
 }
 
 export type MotionFramesManifest = Record<string, MotionFrameSceneManifest>;
@@ -59,12 +60,7 @@ const DEFAULT_SCENES: SceneMeta[] = [
   },
 ];
 
-// Compile-time check so Vite detects public/media/frames/manifest.json when added without triggering runtime 404s
-const BUNDLED_MANIFEST_MODULES = import.meta.glob('/public/media/frames/manifest.json', {
-  eager: false,
-});
-const HAS_MANIFEST_FILE =
-  MOTION_FRAMES_MANIFEST_READY || Object.keys(BUNDLED_MANIFEST_MODULES).length > 0;
+const HAS_MANIFEST_FILE = MOTION_FRAMES_MANIFEST_READY;
 
 interface FolderCacheEntry {
   frames: Array<HTMLImageElement | null>;
@@ -357,7 +353,7 @@ function drawProceduralArchitecturalScene(
       const segs = 28;
       for (let s = 0; s <= segs; s++) {
         const u = s / segs;
-        const x = u * (width + 180) - 90;
+        const x = u * (width + 180) - 90 + shiftX * 0.25;
         const wave1 = Math.sin(u * Math.PI * 2.6 + i * 0.48 + progress * 2.1) * height * 0.048;
         const wave2 = Math.cos(u * Math.PI * 5.2 - i * 0.35 + progress * 1.4) * height * 0.022;
         // Distinct flat Table Rock plateau shoulder
@@ -365,7 +361,7 @@ function drawProceduralArchitecturalScene(
         const flatTop = Math.min(mesaPlateau * 1.25, 0.82) * height * 0.125 * depthScale;
         const rawY = yBase + wave1 + wave2 - flatTop;
         // Subtle architectural terrace quantizing
-        const y = Math.round(rawY / 6) * 6 + shiftX * 0.025;
+        const y = Math.round(rawY / 6) * 6;
         if (s === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       }
@@ -480,7 +476,7 @@ export function MotionFramesShowcase({
     return () => mq.removeEventListener('change', update);
   }, []);
 
-  // Only fetch manifest.json when actually present at build time / explicitly flagged ready
+  // Fetch manifest.json once on mount when staged
   useEffect(() => {
     if (!HAS_MANIFEST_FILE) return;
     let cancelled = false;
@@ -491,9 +487,7 @@ export function MotionFramesShowcase({
         const keys = Object.keys(data);
         if (keys.length === 0) return;
         setManifest(data);
-        if (!data[activeSceneId]) {
-          setActiveSceneId(keys[0]);
-        }
+        setActiveSceneId((curr) => (data[curr] ? curr : keys[0]));
       })
       .catch(() => {
         // Stay gracefully on procedural fallback
@@ -501,7 +495,7 @@ export function MotionFramesShowcase({
     return () => {
       cancelled = true;
     };
-  }, [activeSceneId]);
+  }, []);
 
   const activeManifest = manifest?.[activeSceneId] ?? null;
   const totalFrames = activeManifest ? Math.max(1, Math.floor(activeManifest.count)) : PROCEDURAL_FRAME_COUNT;
@@ -750,7 +744,7 @@ export function MotionFramesShowcase({
             {/* Matched poster image shown behind canvas when real Colab manifest is active */}
             {activeManifest?.poster && (
               <img
-                src={`/media/frames/${activeSceneId}/${activeManifest.poster}`}
+                src={`/media/frames/${activeManifest.poster}`}
                 alt={`${activeSceneMeta.label} preview frame`}
                 loading="lazy"
                 decoding="async"

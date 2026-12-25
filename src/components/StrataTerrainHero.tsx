@@ -191,8 +191,14 @@ export default function StrataTerrainHero({
     }
     return 'dark';
   });
-  const [useFallback, setUseFallback] = useState(false);
+  const [useFallback, setUseFallback] = useState(() => {
+    if (typeof window !== 'undefined' && window.matchMedia) {
+      return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }
+    return false;
+  });
 
+  const latestThemeRef = useRef<'dark' | 'light'>(resolvedTheme);
   const themeApiRef = useRef<{
     applyTheme: (next: 'dark' | 'light') => void;
   } | null>(null);
@@ -218,10 +224,11 @@ export default function StrataTerrainHero({
 
   // Apply palette shifts live inside the active Three.js scene without recreating WebGL context
   useEffect(() => {
+    latestThemeRef.current = resolvedTheme;
     themeApiRef.current?.applyTheme(resolvedTheme);
   }, [resolvedTheme]);
 
-  // Detect reduced motion upfront
+  // Detect reduced motion changes
   useEffect(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return;
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -243,7 +250,13 @@ export default function StrataTerrainHero({
     let cleanupFns: Array<() => void> = [];
 
     const initScene = async () => {
-      const THREE = await import('three');
+      let THREE: typeof import('three');
+      try {
+        THREE = await import('three');
+      } catch {
+        if (!disposed) setUseFallback(true);
+        return;
+      }
       if (disposed || !containerRef.current) return;
 
       let renderer: import('three').WebGLRenderer;
@@ -442,7 +455,7 @@ export default function StrataTerrainHero({
       };
 
       themeApiRef.current = { applyTheme };
-      applyTheme(resolvedTheme);
+      applyTheme(latestThemeRef.current);
 
       // Native OS cursor raycasting onto horizontal ground plane
       const raycaster = new THREE.Raycaster();
@@ -659,17 +672,6 @@ export default function StrataTerrainHero({
           aria-hidden="true"
         />
       )}
-      {/* Subtle bottom horizon vignette so foreground hero copy always hits crisp WCAG AA contrast */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            resolvedTheme === 'dark'
-              ? 'linear-gradient(180deg, rgba(7,8,10,0.46) 0%, rgba(7,8,10,0.08) 38%, rgba(7,8,10,0.52) 78%, rgba(7,8,10,0.92) 100%)'
-              : 'linear-gradient(180deg, rgba(244,241,234,0.48) 0%, rgba(244,241,234,0.08) 40%, rgba(244,241,234,0.46) 80%, rgba(244,241,234,0.90) 100%)',
-        }}
-      />
     </div>
   );
 }

@@ -113,7 +113,7 @@ function computeCardTransform(
   // Stage 1: Scattered 3D Cloud (gentle vertical parallax drift across 0..0.35)
   const cloud = CLOUD_SLOTS[index % CLOUD_SLOTS.length];
   const cloudDrift = (p - 0.14) * 38;
-  const cloudSpreadX = Math.max(180, stageWidth * 0.42);
+  const cloudSpreadX = stageWidth < 820 ? Math.max(160, stageWidth * 0.38) : Math.max(180, stageWidth * 0.42);
   const cloudSpreadY = Math.max(115, stageHeight * 0.32);
   const cX = cloud.x * cloudSpreadX;
   const cY = cloud.y * cloudSpreadY + cloudDrift * (index % 2 === 0 ? -0.6 : 0.6);

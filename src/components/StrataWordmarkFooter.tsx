@@ -83,10 +83,17 @@ export function StrataWordmarkFooter() {
 
     for (let i = 0; i < cachedRef.current.length; i += 1) {
       const { el, cx, cy } = cachedRef.current[i];
+      const baseColor =
+        el.dataset.line === '0' ? 'rgba(244, 246, 248, 0.14)' : 'rgba(244, 246, 248, 0.06)';
+      const baseStroke =
+        el.dataset.line === '0'
+          ? '1px rgba(244, 246, 248, 0.24)'
+          : '1px rgba(244, 246, 248, 0.18)';
+
       if (!active) {
         el.style.transform = 'translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg)';
-        el.style.color = '';
-        el.style.webkitTextStroke = '';
+        el.style.color = baseColor;
+        el.style.webkitTextStroke = baseStroke;
         continue;
       }
       const dx = x - cx;
@@ -94,8 +101,8 @@ export function StrataWordmarkFooter() {
       const dist = Math.hypot(dx, dy);
       if (dist >= MAX_DIST) {
         el.style.transform = 'translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg)';
-        el.style.color = '';
-        el.style.webkitTextStroke = '';
+        el.style.color = baseColor;
+        el.style.webkitTextStroke = baseStroke;
         continue;
       }
 
@@ -197,6 +204,7 @@ export function StrataWordmarkFooter() {
               return (
                 <span
                   key={`${word}-${idx}`}
+                  data-line={lineIdx}
                   ref={(el) => {
                     letterRefs.current[idx] = el;
                   }}
