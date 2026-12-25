@@ -9,7 +9,8 @@ interface FooterSectionProps {
 
 export function FooterSection({ onOpenOwnerHub, onOpenLegal }: FooterSectionProps) {
   return (
-    <footer className="bg-[var(--footer-bg)] text-[var(--footer-text)] border-t border-white/10 t-surface">
+    <footer className="bg-[var(--footer-bg)] text-[var(--footer-text)] t-surface">
+      <div className="section-seam" aria-hidden="true" />
       <div className="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/10">
           {/* Brand block */}
@@ -17,7 +18,7 @@ export function FooterSection({ onOpenOwnerHub, onOpenLegal }: FooterSectionProp
             <a href="#top" className="inline-flex items-center gap-3 group">
               <BrandMark variant="dark" className="h-9 w-9" />
               <div>
-                <span className="block font-display font-bold text-[19px] leading-none tracking-[-0.025em] text-[#F8F6F1]">
+                <span className="block font-display font-bold text-[19px] leading-none tracking-[-0.025em] text-[#F4F7FA]">
                   {SITE_CONFIG.name}
                 </span>
                 <span className="mt-1 block text-xs text-[var(--footer-muted)]">

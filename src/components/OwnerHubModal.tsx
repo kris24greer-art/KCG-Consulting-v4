@@ -107,11 +107,11 @@ export function OwnerHubModal({ open, theme, onClose }: OwnerHubModalProps) {
       role="dialog"
       aria-modal="true"
       aria-label="KCG Owner Hub Sign In"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 backdrop-blur-md"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-[400px] rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] shadow-2xl overflow-hidden"
+        className="glass-drawer w-full max-w-[400px] rounded-[28px] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-5 py-4">
