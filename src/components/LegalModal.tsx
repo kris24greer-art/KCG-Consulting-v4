@@ -37,7 +37,7 @@ export function LegalModal({ openTab, theme, onChangeTab, onClose }: LegalModalP
       onClick={onClose}
     >
       <div
-        className="w-full max-w-[640px] max-h-[85vh] flex flex-col rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] shadow-2xl overflow-hidden"
+        className="glass-drawer w-full max-w-[640px] max-h-[85vh] flex flex-col rounded-[24px] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}

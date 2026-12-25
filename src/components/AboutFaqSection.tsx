@@ -31,7 +31,7 @@ export function AboutFaqSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.65, ease: KCG_EASE }}
-              className="rounded-[26px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-2.5 shadow-[var(--card-shadow-sm)]"
+              className="glass-panel rounded-[26px] p-2.5"
             >
               <div className="aspect-[4/5] w-full overflow-hidden rounded-[20px] bg-[var(--bg-subtle)]">
                 <img
@@ -54,7 +54,7 @@ export function AboutFaqSection() {
 
           <div className="lg:col-span-7">
             <SectionIndexHeader
-              index="05"
+              index="(06) —"
               label="Who You Work With"
               className="mb-4"
             />
@@ -111,14 +111,14 @@ export function AboutFaqSection() {
           </div>
         </div>
 
-        {/* 06 · Common Questions (Hairline-Ruled Editorial Accordion) */}
+        {/* 07 · Common Questions (Hairline-Ruled Editorial Accordion) */}
         <div id="faq" className="mt-20 pt-16 scroll-mt-24">
           <HairlineDraw className="mb-14" />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             <div className="lg:col-span-4">
               <SectionIndexHeader
-                index="06"
+                index="(07) —"
                 label="Common Questions"
                 className="mb-4"
               />

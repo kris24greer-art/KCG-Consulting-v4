@@ -111,7 +111,7 @@ export function OwnerHubModal({ open, theme, onClose }: OwnerHubModalProps) {
       onClick={onClose}
     >
       <div
-        className="w-full max-w-[400px] rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] shadow-2xl overflow-hidden"
+        className="glass-drawer w-full max-w-[400px] rounded-[24px] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-5 py-4">
@@ -158,7 +158,7 @@ export function OwnerHubModal({ open, theme, onClose }: OwnerHubModalProps) {
               value={pin}
               onChange={(e) => setPin(e.target.value)}
               placeholder="Enter PIN"
-              className="w-full rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] pl-9 pr-3.5 py-2.5 text-[15px] font-mono-num text-[var(--ink-primary)] placeholder:font-sans placeholder:text-[var(--ink-muted)] focus:bg-[var(--bg-surface)] focus:border-[#C25E2C] focus:outline-none focus:ring-2 focus:ring-[#C25E2C]/20 disabled:opacity-50"
+              className="apple-glass-input w-full rounded-xl pl-9 pr-3.5 py-2.5 text-[15px] font-mono-num placeholder:font-sans disabled:opacity-50"
             />
           </div>
 

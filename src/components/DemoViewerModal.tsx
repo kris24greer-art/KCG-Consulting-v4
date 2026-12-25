@@ -251,27 +251,27 @@ export function DemoViewerModal({
           <div
             data-testid="demo-viewer-frame"
             data-viewport={viewport}
-            className={`relative flex h-full flex-col overflow-hidden bg-white shadow-[var(--card-shadow)] transition-all duration-200 ${
+            className={`relative flex h-full flex-col overflow-hidden bg-white shadow-[var(--card-shadow)] transition-[width,border-radius] duration-200 ${
               viewport === 'mobile'
                 ? 'w-[390px] max-w-full rounded-[28px] border border-[var(--border-hairline)]'
                 : 'w-full rounded-lg border border-[var(--border-hairline)]'
             }`}
           >
-            <div className="relative flex-1 w-full bg-[#F8F6F1]">
+            <div className="relative flex-1 w-full bg-[var(--bg-surface)]">
               {isLoading && (
                 <div
                   aria-live="polite"
-                  className="absolute inset-0 z-10 flex flex-col justify-between bg-[#F8F6F1] p-6 sm:p-10"
+                  className="absolute inset-0 z-10 flex flex-col justify-between bg-[var(--bg-surface)] p-6 sm:p-10"
                 >
-                  <div className="space-y-4 animate-pulse">
-                    <div className="h-5 w-36 rounded bg-[#E5E0D8]" />
+                  <div className="space-y-4">
+                    <div className="h-5 w-36 rounded bg-[var(--bg-subtle)]" />
                     <div className="pt-6 space-y-3 max-w-md">
-                      <div className="h-8 w-full rounded bg-[#E5E0D8]" />
-                      <div className="h-8 w-3/4 rounded bg-[#E5E0D8]" />
-                      <div className="h-4 w-5/6 rounded bg-[#E5E0D8]/80" />
+                      <div className="h-8 w-full rounded bg-[var(--bg-subtle)]" />
+                      <div className="h-8 w-3/4 rounded bg-[var(--bg-subtle)]" />
+                      <div className="h-4 w-5/6 rounded bg-[var(--border-hairline)]" />
                     </div>
                   </div>
-                  <p className="text-xs font-medium text-[#52525B]">
+                  <p className="text-xs font-medium text-[var(--ink-secondary)]">
                     Loading {demo.title}…
                   </p>
                 </div>

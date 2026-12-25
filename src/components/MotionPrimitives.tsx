@@ -68,8 +68,8 @@ export function SectionIndexHeader({
   const prefersReduced = useReducedMotion();
 
   return (
-    <div className={`flex items-center gap-3.5 ${className}`}>
-      <span className="font-mono-num text-xs font-semibold tracking-[0.06em] text-[var(--accent-ink)] shrink-0">
+    <div className={`flex items-center gap-3 ${className}`}>
+      <span className="font-mono-num text-[11.5px] font-semibold tracking-[0.06em] text-[var(--accent-ink)] shrink-0">
         {index}
       </span>
       <motion.span
@@ -78,9 +78,9 @@ export function SectionIndexHeader({
         whileInView={{ scaleX: 1 }}
         viewport={{ once: true, amount: 0.4 }}
         transition={{ duration: 0.65, ease: KCG_EASE }}
-        className="h-[1px] w-10 origin-left bg-[#C25E2C] shrink-0"
+        className="h-[1px] w-8 origin-left bg-[var(--accent-bronze)]/75 shrink-0"
       />
-      <p className="text-xs font-semibold tracking-[0.04em] text-[var(--ink-secondary)]">
+      <p className="text-[12px] font-semibold tracking-[0.03em] text-[var(--ink-secondary)]">
         {label}
       </p>
     </div>
@@ -111,95 +111,10 @@ interface AmbientGlassBubblesProps {
 }
 
 /**
- * Subtle, slow-breathing translucent champagne, warm copper, and pearl-slate bokeh spheres
- * for quiet architectural depth without ever competing with text legibility.
+ * Retained for API compatibility across sections.
+ * v5 strictly forbids ambient radial blur orbs; architectural depth comes from
+ * real Three.js terrain, matte obsidian surfaces, and frosted glass specular rims.
  */
-export function AmbientGlassBubbles({ variant = 'hero' }: AmbientGlassBubblesProps) {
-  if (variant === 'contact') {
-    return (
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-hidden"
-      >
-        <div
-          className="bubble-drift-a absolute -top-20 -right-16 h-72 w-72 rounded-full opacity-55 dark:opacity-30"
-          style={{
-            background:
-              'radial-gradient(circle at 35% 35%, rgba(255,255,255,0.75) 0%, rgba(194,94,44,0.16) 48%, rgba(194,94,44,0) 74%)',
-            filter: 'blur(2px)',
-          }}
-        />
-        <div
-          className="bubble-drift-b absolute -bottom-24 left-8 h-80 w-80 rounded-full opacity-50 dark:opacity-25"
-          style={{
-            background:
-              'radial-gradient(circle at 40% 40%, rgba(255,255,255,0.8) 0%, rgba(71,85,105,0.12) 52%, rgba(71,85,105,0) 76%)',
-            filter: 'blur(3px)',
-          }}
-        />
-      </div>
-    );
-  }
-
-  if (variant === 'pricing') {
-    return (
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-hidden"
-      >
-        <div
-          className="bubble-drift-c absolute top-16 left-[8%] h-64 w-64 rounded-full opacity-45 dark:opacity-25"
-          style={{
-            background:
-              'radial-gradient(circle at 32% 32%, rgba(255,255,255,0.75) 0%, rgba(229,212,191,0.36) 46%, rgba(229,212,191,0) 74%)',
-            filter: 'blur(2px)',
-          }}
-        />
-        <div
-          className="bubble-drift-b absolute bottom-20 right-[6%] h-72 w-72 rounded-full opacity-45 dark:opacity-25"
-          style={{
-            background:
-              'radial-gradient(circle at 35% 35%, rgba(255,255,255,0.7) 0%, rgba(194,94,44,0.13) 48%, rgba(194,94,44,0) 74%)',
-            filter: 'blur(2px)',
-          }}
-        />
-      </div>
-    );
-  }
-
-  return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden"
-    >
-      {/* Champagne pearl sphere (top-left atmospheric refraction) */}
-      <div
-        className="bubble-drift-a absolute -top-24 -left-16 h-[340px] w-[340px] rounded-full opacity-70 dark:opacity-30"
-        style={{
-          background:
-            'radial-gradient(circle at 30% 30%, rgba(255,255,255,0.88) 0%, rgba(232,216,196,0.38) 46%, rgba(232,216,196,0) 74%)',
-          boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.65)',
-          filter: 'blur(1px)',
-        }}
-      />
-      {/* Subtle copper-champagne sphere (upper-right behind visual frame) */}
-      <div
-        className="bubble-drift-b absolute top-24 right-[-70px] h-[380px] w-[380px] rounded-full opacity-60 dark:opacity-28"
-        style={{
-          background:
-            'radial-gradient(circle at 35% 30%, rgba(255,255,255,0.78) 0%, rgba(194,94,44,0.14) 48%, rgba(194,94,44,0) 74%)',
-          filter: 'blur(2px)',
-        }}
-      />
-      {/* Refined slate-pearl sphere (lower center-right subtle depth) */}
-      <div
-        className="bubble-drift-c absolute bottom-10 left-[44%] h-[250px] w-[250px] rounded-full opacity-55 dark:opacity-22"
-        style={{
-          background:
-            'radial-gradient(circle at 36% 32%, rgba(255,255,255,0.8) 0%, rgba(71,85,105,0.11) 50%, rgba(71,85,105,0) 76%)',
-          filter: 'blur(2px)',
-        }}
-      />
-    </div>
-  );
+export function AmbientGlassBubbles(_props: AmbientGlassBubblesProps) {
+  return null;
 }

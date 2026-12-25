@@ -13,6 +13,7 @@ import {
   trackSiteEvent,
 } from './utils/siteLogic';
 import { AboutFaqSection } from './components/AboutFaqSection';
+import { BusinessCaseSection } from './components/BusinessCaseSection';
 import { CapabilitiesBentoSection } from './components/CapabilitiesBentoSection';
 import { ConciergeWidget } from './components/ConciergeWidget';
 import { ContactSection } from './components/ContactSection';
@@ -20,22 +21,23 @@ import { DemosPageView } from './components/DemosPageView';
 import { FooterSection } from './components/FooterSection';
 import { HeroSection } from './components/HeroSection';
 import { LegalModal } from './components/LegalModal';
+import { MotionFramesShowcase } from './components/MotionFramesShowcase';
 import { OwnerHubModal } from './components/OwnerHubModal';
 import { PricingSection } from './components/PricingSection';
 import { SelectedWorkSection } from './components/SelectedWorkSection';
 import { isDemosRoute } from './utils/demoCatalog';
 
-const THEME_STORAGE_KEY = 'kcg_theme_v1';
+const THEME_STORAGE_KEY = 'kcg_theme_v2';
 
 function getInitialTheme(): ThemeMode {
-  if (typeof window === 'undefined') return 'light';
+  if (typeof window === 'undefined') return 'dark';
   try {
     const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
     if (saved === 'dark' || saved === 'light') return saved;
   } catch {
     // Ignore storage read errors
   }
-  return 'light';
+  return 'dark';
 }
 
 export default function App() {
@@ -69,6 +71,16 @@ export default function App() {
   useEffect(() => {
     const root = document.documentElement;
     root.classList.toggle('dark', theme === 'dark');
+
+    const colorMeta = document.querySelector('meta[name="theme-color"]');
+    if (colorMeta) {
+      colorMeta.setAttribute('content', theme === 'dark' ? '#07080A' : '#F4F1EA');
+    }
+    const schemeMeta = document.querySelector('meta[name="color-scheme"]');
+    if (schemeMeta) {
+      schemeMeta.setAttribute('content', theme);
+    }
+
     try {
       window.localStorage.setItem(THEME_STORAGE_KEY, theme);
     } catch {
@@ -151,11 +163,13 @@ export default function App() {
           onBackHome={closeDemosPage}
         />
       ) : (
-        <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--ink-primary)] t-surface">
+        <div className="min-h-screen overflow-x-clip bg-[var(--bg-canvas)] text-[var(--ink-primary)] t-surface">
           <HeroSection theme={theme} onToggleTheme={toggleTheme} />
-          <main>
+          <main className="overflow-x-clip">
+            <MotionFramesShowcase theme={theme} />
             <CapabilitiesBentoSection />
             <SelectedWorkSection onOpenAllDemos={openDemosPage} />
+            <BusinessCaseSection />
             <PricingSection onSelectPlan={handleSelectPlan} />
             <AboutFaqSection />
             <ContactSection

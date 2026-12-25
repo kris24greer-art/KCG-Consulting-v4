@@ -88,7 +88,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-xl">
             <SectionIndexHeader
-              index="04"
+              index="(05) —"
               label="Plans & Pricing"
               className="mb-4"
             />
@@ -99,7 +99,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
             </EditorialReveal>
           </div>
 
-          <blockquote className="max-w-md glass-panel rounded-2xl px-5 py-4 text-[14.5px] leading-relaxed text-[var(--ink-primary)] font-medium">
+          <blockquote className="max-w-md glass-panel rounded-[20px] px-5 py-4 text-[14.5px] leading-relaxed text-[var(--ink-primary)] font-medium">
             &ldquo;If that catches just one job per month that you would have missed, doesn&apos;t
             Tier 2 pay for itself?&rdquo;
             <footer className="mt-1.5 text-xs font-mono-num text-[var(--ink-muted)]">
@@ -113,7 +113,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
           <div
             role="tablist"
             aria-label="Choose KCG service path"
-            className="glass-panel inline-grid grid-cols-1 sm:grid-cols-2 rounded-3xl sm:rounded-full p-1.5 gap-1.5 w-full max-w-2xl"
+            className="apple-glass-track inline-grid grid-cols-1 sm:grid-cols-2 rounded-3xl sm:rounded-full p-1.5 gap-1.5 w-full max-w-2xl"
           >
             {(
               [
@@ -209,14 +209,14 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
                       onClick={() => setSelectedTier(tierId)}
                       whileHover={prefersReduced ? undefined : { y: -3 }}
                       transition={LIFT_SPRING}
-                      className={`relative overflow-hidden rounded-[24px] border text-left p-7 flex flex-col justify-between bg-[var(--bg-surface)] t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C25E2C] ${
+                      className={`relative overflow-hidden rounded-[24px] border text-left p-7 flex flex-col justify-between glass-panel t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-bronze)] ${
                         isPopular
                           ? isSelected
-                            ? 'border-[#C25E2C] shadow-[var(--card-shadow)]'
-                            : 'border-[#C25E2C]/65 hover:border-[#C25E2C] shadow-[var(--card-shadow-sm)]'
+                            ? 'border-[var(--accent-bronze)]'
+                            : 'border-[var(--accent-bronze)]/65 hover:border-[var(--accent-bronze)]'
                           : isSelected
-                            ? 'border-[var(--border-strong)] shadow-[var(--card-shadow-sm)]'
-                            : 'border-[var(--border-hairline)] hover:border-[var(--ink-secondary)]'
+                            ? 'border-[var(--border-strong)]'
+                            : 'border-[var(--border-hairline)] hover:border-[var(--border-strong)]'
                       }`}
                     >
                       {isPopular && (
@@ -337,7 +337,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
                 <motion.div
                   whileHover={prefersReduced ? undefined : { y: -3 }}
                   transition={LIFT_SPRING}
-                  className="rounded-[24px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-7 flex flex-col justify-between shadow-[var(--card-shadow-sm)]"
+                  className="glass-panel rounded-[24px] p-7 flex flex-col justify-between hover:border-[var(--border-strong)] t-surface"
                 >
                   <div>
                     <p className="text-xs font-semibold text-[var(--ink-muted)]">
@@ -521,10 +521,10 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
                     key={tier.id}
                     whileHover={prefersReduced ? undefined : { y: -3 }}
                     transition={LIFT_SPRING}
-                    className={`relative overflow-hidden rounded-[24px] border p-7 flex flex-col justify-between bg-[var(--bg-surface)] t-surface ${
+                    className={`relative overflow-hidden rounded-[24px] border p-7 flex flex-col justify-between glass-panel t-surface ${
                       tier.recommended
-                        ? 'border-[#C25E2C] shadow-[var(--card-shadow)]'
-                        : 'border-[var(--border-hairline)] shadow-[var(--card-shadow-sm)]'
+                        ? 'border-[var(--accent-bronze)]'
+                        : 'border-[var(--border-hairline)] hover:border-[var(--border-strong)]'
                     }`}
                   >
                     {tier.recommended && (

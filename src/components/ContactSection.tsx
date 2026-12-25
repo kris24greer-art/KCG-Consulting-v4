@@ -244,7 +244,7 @@ export function ContactSection({
           {/* Direct local contact column */}
           <div className="lg:col-span-5">
             <SectionIndexHeader
-              index="07"
+              index="(08) —"
               label="Start a Conversation"
               className="mb-4"
             />
@@ -390,7 +390,7 @@ export function ContactSection({
                   <div
                     role="tablist"
                     aria-label="Inquiry type"
-                    className="grid grid-cols-2 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-1"
+                    className="apple-glass-track grid grid-cols-2 rounded-full p-1"
                   >
                     {(
                       [
@@ -465,7 +465,7 @@ export function ContactSection({
                         value={businessName}
                         onChange={(e) => setBusinessName(e.target.value)}
                         placeholder="e.g. Rogue Valley Plumbing"
-                        className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-[15px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[#C25E2C] focus:outline-none focus:ring-2 focus:ring-[#C25E2C]/20 t-surface"
+                        className="apple-glass-input w-full rounded-xl px-3.5 py-2.5 text-[15px]"
                       />
                     </div>
 
@@ -484,7 +484,7 @@ export function ContactSection({
                         value={ownerName}
                         onChange={(e) => setOwnerName(e.target.value)}
                         placeholder="First & last name"
-                        className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-[15px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[#C25E2C] focus:outline-none focus:ring-2 focus:ring-[#C25E2C]/20 t-surface"
+                        className="apple-glass-input w-full rounded-xl px-3.5 py-2.5 text-[15px]"
                       />
                     </div>
 
@@ -503,7 +503,7 @@ export function ContactSection({
                         value={phone}
                         onChange={(e) => setPhone(formatPhoneInput(e.target.value))}
                         placeholder="(541) 555-0199"
-                        className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-[15px] text-[var(--ink-primary)] font-mono-num placeholder:font-sans placeholder:text-[var(--ink-muted)] focus:border-[#C25E2C] focus:outline-none focus:ring-2 focus:ring-[#C25E2C]/20 t-surface"
+                        className="apple-glass-input w-full rounded-xl px-3.5 py-2.5 text-[15px] font-mono-num placeholder:font-sans"
                       />
                     </div>
 
@@ -521,7 +521,7 @@ export function ContactSection({
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@yourbusiness.com"
-                        className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-[15px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[#C25E2C] focus:outline-none focus:ring-2 focus:ring-[#C25E2C]/20 t-surface"
+                        className="apple-glass-input w-full rounded-xl px-3.5 py-2.5 text-[15px]"
                       />
                     </div>
                   </div>
@@ -541,7 +541,7 @@ export function ContactSection({
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       placeholder="Current website URL, services to highlight, or AI training goals..."
-                      className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-[15px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[#C25E2C] focus:outline-none focus:ring-2 focus:ring-[#C25E2C]/20 t-surface resize-y"
+                      className="apple-glass-input w-full rounded-xl px-3.5 py-2.5 text-[15px] resize-y"
                     />
                   </div>
 

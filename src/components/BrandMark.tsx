@@ -8,10 +8,10 @@ export function BrandMark({
   variant = 'light',
 }: BrandMarkProps) {
   const isDark = variant === 'dark';
-  const strokePrimary = isDark ? '#F8F6F1' : '#18181B';
+  const strokePrimary = isDark ? '#F4F6F8' : '#141619';
   const frameClasses = isDark
-    ? 'border-white/15 bg-[#18181B]'
-    : 'border-[#E5E0D8] bg-[#FFFFFF]';
+    ? 'border-white/15 bg-[#0A0E12]'
+    : 'border-[rgba(20,22,25,0.14)] bg-[#FAF8F4]';
 
   return (
     <svg

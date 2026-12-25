@@ -65,45 +65,45 @@ export function DemosPageView({
 
   return (
     <div className="min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--ink-primary)] t-surface">
-      {/* Calm Top Navigation Bar */}
-      <header className="sticky top-0 z-30 border-b border-[var(--border-hairline)] bg-[var(--bg-header)] backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
-          <div className="flex items-center gap-4">
+      {/* Floating Frosted-Glass Top Navigation Bar */}
+      <div className="sticky top-0 z-30 px-3 pt-3 sm:px-6 sm:pt-4 pointer-events-none">
+        <header className="pointer-events-auto mx-auto flex h-14 max-w-6xl items-center justify-between rounded-full glass-nav px-3.5 sm:px-5">
+          <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => onBackHome(false)}
-              className="inline-flex items-center gap-2 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--border-strong)] t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C25E2C]"
+              className="apple-glass-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-primary)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-bronze)]"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Back to KCG</span>
             </button>
 
-            <div className="hidden sm:block h-5 w-[1px] bg-[var(--border-hairline)]" />
+            <div className="hidden sm:block h-4 w-[1px] bg-[var(--border-hairline)]" />
 
             <button
               type="button"
               onClick={() => onBackHome(false)}
               aria-label="KCG Consulting Home"
-              className="hidden sm:inline-flex items-center gap-2.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C25E2C] rounded"
+              className="hidden sm:inline-flex items-center gap-2.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-bronze)] rounded-full"
             >
               <BrandMark
-                className="h-7 w-7"
+                className="h-7 w-7 rounded-full"
                 variant={theme === 'dark' ? 'dark' : 'light'}
               />
-              <span className="font-display text-lg font-bold tracking-[-0.02em] text-[var(--ink-primary)]">
+              <span className="font-display text-base font-bold tracking-[-0.02em] text-[var(--ink-primary)]">
                 {SITE_CONFIG.name}
               </span>
             </button>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={onToggleTheme}
               aria-label={
                 theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'
               }
-              className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:border-[var(--border-strong)] t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C25E2C]"
+              className="apple-glass-pill inline-flex h-9 w-9 items-center justify-center rounded-full text-[var(--ink-primary)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-bronze)]"
             >
               {theme === 'dark' ? (
                 <Sun className="h-4 w-4" aria-hidden="true" />
@@ -115,13 +115,13 @@ export function DemosPageView({
             <button
               type="button"
               onClick={() => onBackHome(true)}
-              className="inline-flex h-9 items-center justify-center rounded-md bg-[#A84E22] px-4 text-xs font-semibold text-white hover:bg-[#8C3F1B] t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C25E2C]"
+              className="inline-flex h-9 items-center justify-center rounded-full bg-[var(--accent-copper-btn)] px-4 text-xs font-semibold text-white hover:bg-[var(--accent-copper-hover)] t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-bronze)]"
             >
               Get Free Concept
             </button>
           </div>
-        </div>
-      </header>
+        </header>
+      </div>
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-14 sm:px-8 sm:py-20">
         {/* Centered Calm Header */}
@@ -181,7 +181,7 @@ export function DemosPageView({
           {filtersOpen && (
             <div
               id="demo-filters-panel"
-              className="mt-4 flex w-full max-w-4xl flex-col items-center gap-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 sm:p-6 shadow-[var(--card-shadow-sm)]"
+              className="glass-panel mt-4 flex w-full max-w-4xl flex-col items-center gap-4 rounded-[22px] p-5 sm:p-6"
             >
               <div className="flex flex-col items-center gap-2">
                 <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ink-muted)]">
