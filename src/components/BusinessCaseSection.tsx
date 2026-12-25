@@ -471,6 +471,60 @@ export function BusinessCaseSection() {
             </GlassCard>
           </div>
         </div>
+
+        {/* Layer 2 Progressive Disclosure Bridge Card -> Interactive AI Field Guide */}
+        <motion.div
+          initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.18 }}
+          transition={{ duration: 0.55, ease: KCG_EASE }}
+          className="mt-14"
+        >
+          <GlassCard
+            as="aside"
+            variant="panel"
+            corners
+            className="p-6 sm:p-8"
+          >
+            <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+              <div className="max-w-2xl">
+                <p className="font-mono-num text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--slate-accent)]">
+                  Layer 2 · Visual Step-by-Step Guide
+                </p>
+                <h3 className="mt-2 font-display text-2xl sm:text-[28px] font-bold tracking-[-0.025em] text-[var(--ink-primary)] leading-tight">
+                  New to AI workflows? Walk through our visual AI Field Guide.
+                </h3>
+                <p className="mt-2.5 type-sm text-[var(--ink-secondary)]">
+                  Want to see how practical office workflows operate step-by-step before you talk to
+                  anyone? Our interactive visual guide walks through both paths, honest tool costs,
+                  and real local examples at your own pace.
+                </p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {['Two clear paths', 'Interactive path check', 'Real tool costs upfront'].map(
+                    (pill) => (
+                      <span
+                        key={pill}
+                        className="rounded-full border border-[var(--border-hairline)] bg-[var(--bg-glass-subtle)] px-3 py-1 text-[11.5px] font-medium text-[var(--ink-secondary)]"
+                      >
+                        {pill}
+                      </span>
+                    ),
+                  )}
+                </div>
+              </div>
+
+              <a
+                href={SITE_CONFIG.aiFieldGuideUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="glass-sheen inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[var(--btn-contrast-bg)] px-6 text-[13.5px] font-semibold text-[var(--btn-contrast-text)] hover:bg-[var(--accent-copper-btn)] hover:text-white whitespace-nowrap shrink-0 self-start lg:self-center t-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-bronze)]"
+              >
+                <span>Walk through the AI Field Guide</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
+          </GlassCard>
+        </motion.div>
       </div>
     </section>
   );

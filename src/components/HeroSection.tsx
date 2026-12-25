@@ -358,8 +358,9 @@ export function HeroSection({ theme, onToggleTheme }: HeroSectionProps) {
               className="mt-7 max-w-2xl glass-panel rounded-[22px] p-5 sm:p-6"
             >
               <p className="text-[15.5px] sm:text-[16.5px] leading-[1.62] text-[var(--ink-secondary)]">
+                Stop losing jobs to missed calls, unfollowed quotes, and repetitive office admin.
                 Custom mobile-first websites, automatic 60-second missed-call text-back, and
-                practical AI team training crafted in {SITE_CONFIG.region}.
+                practical office workflows crafted in {SITE_CONFIG.region}.
               </p>
 
               <div className="mt-5 flex flex-wrap items-center gap-3">

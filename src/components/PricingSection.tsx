@@ -14,6 +14,7 @@ import {
   type PricingPathId,
 } from '../data/kcgSiteData';
 import { calculatePlanSelection } from '../utils/siteLogic';
+import { GlassCard } from './GlassCard';
 import {
   AmbientGlassBubbles,
   BUBBLE_SPRING,
@@ -23,6 +24,7 @@ import {
   LIFT_SPRING,
   SectionIndexHeader,
 } from './MotionPrimitives';
+import { TrustGuardrailsStrip } from './TrustGuardrailsStrip';
 
 interface PricingSectionProps {
   onSelectPlan: (selection: PlanSelection) => void;
@@ -76,6 +78,14 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
   const tier3Savings =
     TIER3_OVERHAUL.standardSetupStart - TIER3_OVERHAUL.foundingSetupStart;
 
+  const jumpToPath = (path: PricingPathId) => {
+    setActivePath(path);
+    document.getElementById('pricing-configurator')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const smallTeamTier = AI_TRAINING_TIERS[0];
+  const growingTeamTier = AI_TRAINING_TIERS[1];
+
   return (
     <section
       id="pricing"
@@ -108,8 +118,142 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
           </blockquote>
         </div>
 
+        {/* Transparent Side-by-Side Path 1 vs Path 2 Comparison (Always Visible Upfront) */}
+        <div
+          className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-2 items-stretch"
+          aria-label="Side-by-side comparison of Path 1 and Path 2"
+        >
+          {/* Path 1 — AI Team Training & Monthly Advisory */}
+          <GlassCard
+            as="article"
+            variant="panel"
+            corners
+            className={`p-6 sm:p-7 flex flex-col justify-between transition-colors ${
+              activePath === 'ai-training'
+                ? 'border-[var(--accent-bronze)]'
+                : 'border-[var(--border-hairline)] hover:border-[var(--border-strong)]'
+            }`}
+          >
+            <div>
+              <p className="font-mono-num text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--slate-accent)]">
+                Path 1 · Works with any existing website
+              </p>
+              <h3 className="mt-2 font-display text-2xl font-bold tracking-[-0.025em] text-[var(--ink-primary)] leading-tight">
+                AI Team Training &amp; Monthly Advisory
+              </h3>
+              <p className="mt-2.5 type-sm text-[var(--ink-secondary)]">
+                For owners who already have a site and want their crew saving 4+ hrs/week on admin,
+                quotes, and repetitive follow-ups.
+              </p>
+
+              <ul className="mt-5 space-y-2.5 border-y border-[var(--border-hairline)] py-4 text-[13.5px] text-[var(--ink-primary)] tabular">
+                <li className="flex flex-wrap items-baseline justify-between gap-2">
+                  <span>Small Team ({smallTeamTier.teamSize})</span>
+                  <span className="font-mono-num text-[12.5px] font-semibold">
+                    {smallTeamTier.sprintLabel} Sprint + {smallTeamTier.monthlyLabel}
+                  </span>
+                </li>
+                <li className="flex flex-wrap items-baseline justify-between gap-2">
+                  <span>Growing Team ({growingTeamTier.teamSize})</span>
+                  <span className="font-mono-num text-[12.5px] font-semibold">
+                    {growingTeamTier.sprintLabel} Sprint + {growingTeamTier.monthlyLabel}
+                  </span>
+                </li>
+                <li className="flex flex-wrap items-baseline justify-between gap-2 text-[var(--accent-ink)]">
+                  <span>Active Website Clients</span>
+                  <span className="font-mono-num text-[12.5px] font-semibold">
+                    $250 off Sprint + $149/mo Small Team
+                  </span>
+                </li>
+              </ul>
+
+              <p className="mt-3.5 text-[12.5px] text-[var(--ink-muted)]">
+                Uses your own paid business AI plan ($20–$200/mo direct to provider).
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => jumpToPath('ai-training')}
+              className="mt-5 apple-glass-pill inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-[13.5px] font-semibold text-[var(--ink-primary)] self-start cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-bronze)]"
+            >
+              <span>Explore Path 1 tiers below</span>
+              <ArrowRight className="h-4 w-4 text-[var(--accent-ink)]" aria-hidden="true" />
+            </button>
+          </GlassCard>
+
+          {/* Path 2 — Websites & Connected Automation */}
+          <GlassCard
+            as="article"
+            variant="panel"
+            corners
+            className={`p-6 sm:p-7 flex flex-col justify-between transition-colors ${
+              activePath === 'websites'
+                ? 'border-[var(--accent-bronze)]'
+                : 'border-[var(--accent-bronze)]/70 hover:border-[var(--accent-bronze)]'
+            }`}
+          >
+            <div>
+              <p className="font-mono-num text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--accent-ink)]">
+                Path 2 · Done-For-You · 5–7 Day Launch
+              </p>
+              <h3 className="mt-2 font-display text-2xl font-bold tracking-[-0.025em] text-[var(--ink-primary)] leading-tight">
+                Websites &amp; Connected Automation
+              </h3>
+              <p className="mt-2.5 type-sm text-[var(--ink-secondary)]">
+                For owners who want a fast custom website plus automatic 60-second missed-call
+                text-back and review capture built end-to-end.
+              </p>
+
+              <ul className="mt-5 space-y-2.5 border-y border-[var(--border-hairline)] py-4 text-[13.5px] text-[var(--ink-primary)] tabular">
+                <li className="flex flex-wrap items-baseline justify-between gap-2">
+                  <span>Tier 1 Essential</span>
+                  <span className="font-mono-num text-[12.5px] font-semibold">
+                    ${CORE_TIERS.tier1.foundingSetup.toLocaleString()} Founding setup + ${CORE_TIERS.tier1.monthlyRate}/mo
+                  </span>
+                </li>
+                <li className="flex flex-wrap items-baseline justify-between gap-2 text-[var(--accent-ink)]">
+                  <span>Tier 2 Growth (Most Popular)</span>
+                  <span className="font-mono-num text-[12.5px] font-semibold">
+                    ${CORE_TIERS.tier2.foundingSetup.toLocaleString()} Founding setup + ${CORE_TIERS.tier2.monthlyRate}/mo
+                  </span>
+                </li>
+                <li className="flex flex-wrap items-baseline justify-between gap-2">
+                  <span>Tier 3 Full Authority</span>
+                  <span className="font-mono-num text-[12.5px] font-semibold">
+                    From ${TIER3_OVERHAUL.foundingSetupStart.toLocaleString()} + From ${TIER3_OVERHAUL.monthlyStart}/mo
+                  </span>
+                </li>
+                <li className="flex flex-wrap items-baseline justify-between gap-2 text-[var(--ink-secondary)]">
+                  <span>Optional Operations Autopilot</span>
+                  <span className="font-mono-num text-[12.5px] font-semibold">
+                    +${OPERATIONS_AUTOPILOT_ADDON.setupFee} setup + ${OPERATIONS_AUTOPILOT_ADDON.monthlyRate}/mo
+                  </span>
+                </li>
+              </ul>
+
+              <p className="mt-3.5 text-[12.5px] text-[var(--ink-muted)]">
+                100% domain &amp; brand ownership Day 1 · {SITE_CONFIG.foundingSpotsOpen} Founding
+                spots total.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => jumpToPath('websites')}
+              className="mt-5 glass-sheen inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#A84E22] px-5 text-[13.5px] font-semibold text-white hover:bg-[#8C3F1B] self-start cursor-pointer t-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C25E2C]"
+            >
+              <span>Configure Path 2 tiers below</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </GlassCard>
+        </div>
+
+        {/* Contextual Privacy, Control & Ownership Guardrails Directly Beside Pricing */}
+        <TrustGuardrailsStrip compact className="mt-6" />
+
         {/* Prominent Transparent Glass Sliding-Bubble Path Switcher */}
-        <div className="mt-10 flex flex-col items-center">
+        <div id="pricing-configurator" className="mt-12 scroll-mt-28 flex flex-col items-center">
           <div
             role="tablist"
             aria-label="Choose KCG service path"
@@ -119,12 +263,12 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
               [
                 {
                   id: 'websites' as const,
-                  title: 'Websites & Connected Automation',
+                  title: 'Path 2: Websites & Connected Automation',
                   sub: 'Done-For-You',
                 },
                 {
                   id: 'ai-training' as const,
-                  title: 'AI Team Training & Monthly Advisory',
+                  title: 'Path 1: AI Team Training & Monthly Advisory',
                   sub: 'Works With Any Existing Website',
                 },
               ] as const

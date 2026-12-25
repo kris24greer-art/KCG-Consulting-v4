@@ -18,6 +18,7 @@ import {
   type PlanSelection,
 } from '../data/kcgSiteData';
 import { formatPhoneInput } from '../utils/siteLogic';
+import { GlassCard } from './GlassCard';
 import {
   AmbientGlassBubbles,
   BUBBLE_SPRING,
@@ -54,7 +55,7 @@ export function ContactSection({
   onNewLeadRecorded,
   onOpenLegal,
 }: ContactSectionProps) {
-  const [inquiry, setInquiry] = useState<'demo' | 'audit'>('demo');
+  const [inquiry, setInquiry] = useState<'demo' | 'audit'>('audit');
   const [businessName, setBusinessName] = useState('');
   const [ownerName, setOwnerName] = useState('');
   const [phone, setPhone] = useState('');
@@ -250,30 +251,43 @@ export function ContactSection({
             />
             <EditorialReveal>
               <h2 className="type-heading text-[var(--ink-primary)]">
-                See your concept before spending a dollar.
+                15-minute plain-English workflow audit, no pitch.
               </h2>
             </EditorialReveal>
             <p className="mt-4 text-[16px] leading-[1.68] text-[var(--ink-secondary)]">
-              Share your business name and goals. We will craft a tailored live demo or walk
-              through your current site, call flow, or AI rollout in 15 minutes—no pressure, no
-              hard sell.
+              Walk through your current site, missed-call flow, or daily office busywork directly
+              with Kris—or request a tailored live demo before spending a dollar.
             </p>
 
-            <div className="mt-8 space-y-4 border-t border-[var(--border-hairline)] pt-7">
-              <a href={SITE_CONFIG.phoneHref} className="flex items-center gap-3.5 group">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] group-hover:border-[#C25E2C] group-hover:text-[var(--accent-ink)] t-surface">
-                  <Phone className="h-4 w-4" aria-hidden="true" />
-                </span>
-                <div>
-                  <p className="text-xs font-medium text-[var(--ink-muted)]">
-                    Call or text
+            {/* Real Local Human Credibility Card */}
+            <GlassCard variant="panel" corners className="mt-7 p-4 sm:p-5">
+              <div className="flex items-start gap-4">
+                <img
+                  src={SITE_CONFIG.founderPhotoSrc}
+                  alt={`${SITE_CONFIG.founder}, Founder of ${SITE_CONFIG.name} in ${SITE_CONFIG.city}, ${SITE_CONFIG.region}`}
+                  referrerPolicy="no-referrer"
+                  className="h-20 w-20 rounded-2xl object-cover object-[50%_14%] shrink-0 border border-[var(--border-hairline)]"
+                />
+                <div className="min-w-0">
+                  <p className="text-[14px] font-semibold text-[var(--ink-primary)] leading-snug">
+                    {SITE_CONFIG.founder} · Founder, {SITE_CONFIG.city}, OR
                   </p>
-                  <p className="text-[16px] font-semibold text-[var(--ink-primary)] group-hover:text-[var(--accent-ink)] t-surface font-mono-num">
-                    {SITE_CONFIG.phoneDisplay} · Call or text
+                  <p className="mt-1 text-[12.5px] leading-relaxed text-[var(--ink-secondary)]">
+                    You talk straight to the person who builds your site and trains your
+                    team—never a salesperson or out-of-state call center.
                   </p>
+                  <a
+                    href={SITE_CONFIG.phoneHref}
+                    className="mt-2.5 inline-flex items-center gap-1.5 text-[13px] font-semibold font-mono-num text-[var(--accent-ink)] hover:underline whitespace-nowrap"
+                  >
+                    <Phone className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>{SITE_CONFIG.phoneDisplay} · Call or text</span>
+                  </a>
                 </div>
-              </a>
+              </div>
+            </GlassCard>
 
+            <div className="mt-6 space-y-4 border-t border-[var(--border-hairline)] pt-6">
               <a href={SITE_CONFIG.emailHref} className="flex items-center gap-3.5 group">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] group-hover:border-[#C25E2C] group-hover:text-[var(--accent-ink)] t-surface">
                   <Mail className="h-4 w-4" aria-hidden="true" />
@@ -394,8 +408,8 @@ export function ContactSection({
                   >
                     {(
                       [
-                        { id: 'demo' as const, label: 'Request live demo' },
-                        { id: 'audit' as const, label: 'Free 15-min audit' },
+                        { id: 'audit' as const, label: '15-min workflow audit' },
+                        { id: 'demo' as const, label: 'Request free live demo' },
                       ] as const
                     ).map((tab) => {
                       const isSelected = inquiry === tab.id;
@@ -597,17 +611,17 @@ export function ContactSection({
                       whileHover={prefersReduced ? undefined : { y: -1, scale: 1.02 }}
                       whileTap={prefersReduced ? undefined : { scale: 0.985 }}
                       transition={LIFT_SPRING}
-                      className="glass-sheen inline-flex items-center justify-center gap-2 rounded-full bg-[#A84E22] px-7 py-3.5 text-[14.5px] font-semibold text-white hover:bg-[#8C3F1B] disabled:opacity-60 t-surface shadow-[0_14px_32px_-14px_rgba(168,78,34,0.62)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C25E2C]"
+                      className="glass-sheen inline-flex items-center justify-center gap-2 rounded-full bg-[#A84E22] px-7 py-3.5 text-[14.5px] font-semibold text-white hover:bg-[#8C3F1B] disabled:opacity-60 whitespace-nowrap t-surface shadow-[0_14px_32px_-14px_rgba(168,78,34,0.62)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C25E2C]"
                     >
                       {submitting
                         ? 'Sending request...'
                         : inquiry === 'audit'
-                          ? 'Book Free 15-Min Audit'
-                          : 'Request Live Demo'}
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                          ? 'Book 15-min workflow audit'
+                          : 'Request free live demo'}
+                      <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                     </motion.button>
                     <p className="text-[12.5px] text-[var(--ink-muted)]">
-                      Replies within 1 business day · No obligation
+                      No pitch · Replies within 1 business day
                     </p>
                   </div>
                 </form>
