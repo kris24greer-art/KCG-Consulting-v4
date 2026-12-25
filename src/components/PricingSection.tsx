@@ -311,12 +311,9 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
               const isAdded = addOns[addOnId];
 
               return (
-                <button
+                <div
                   key={addOnId}
-                  type="button"
-                  aria-pressed={isAdded}
-                  onClick={() => toggleAddOn(addOnId)}
-                  className={`rounded-lg border p-5 text-left flex flex-col justify-between t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C25E2C] ${
+                  className={`relative rounded-lg border p-5 text-left flex flex-col justify-between t-surface ${
                     isAdded
                       ? 'border-[var(--border-strong)] bg-[var(--bg-subtle)]'
                       : 'border-[var(--border-hairline)] bg-[var(--bg-canvas)] hover:border-[var(--ink-secondary)]'
@@ -341,7 +338,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
                     </p>
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-[var(--border-hairline)] flex items-center justify-between text-xs font-semibold">
+                  <div className="mt-4 pt-3 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-2.5 text-xs font-semibold">
                     <span
                       className={
                         isAdded
@@ -351,21 +348,39 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
                     >
                       {isAdded ? 'Included in estimate' : 'Optional add-on'}
                     </span>
-                    <span className="inline-flex items-center gap-1 text-[var(--ink-primary)]">
-                      {isAdded ? (
-                        <>
-                          <Check className="h-3.5 w-3.5 text-[var(--accent-ink)]" />
-                          <span>Added</span>
-                        </>
-                      ) : (
-                        <>
-                          <Plus className="h-3.5 w-3.5" />
-                          <span>Add</span>
-                        </>
-                      )}
-                    </span>
+                    <div className="flex items-center gap-3">
+                      <a
+                        href="https://about-the-agent.kris24greer.workers.dev"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Learn more about ${addOn.name}`}
+                        className="relative z-10 inline-flex items-center gap-1 rounded-md border border-[#A84E22]/55 bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-semibold text-[var(--ink-primary)] hover:border-[#A84E22] hover:bg-[#A84E22] hover:text-white t-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C25E2C]"
+                      >
+                        <span>Learn More</span>
+                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                      <button
+                        type="button"
+                        aria-pressed={isAdded}
+                        aria-label={`${isAdded ? 'Remove' : 'Add'} ${addOn.name}`}
+                        onClick={() => toggleAddOn(addOnId)}
+                        className="inline-flex items-center gap-1 rounded text-[var(--ink-primary)] cursor-pointer after:absolute after:inset-0 after:content-[''] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C25E2C]"
+                      >
+                        {isAdded ? (
+                          <>
+                            <Check className="h-3.5 w-3.5 text-[var(--accent-ink)]" aria-hidden="true" />
+                            <span>Added</span>
+                          </>
+                        ) : (
+                          <>
+                            <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span>Add</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
                   </div>
-                </button>
+                </div>
               );
             })}
           </div>
