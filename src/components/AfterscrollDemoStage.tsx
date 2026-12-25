@@ -194,11 +194,12 @@ export function AfterscrollDemoStage({
   onOpenAllDemos,
 }: AfterscrollDemoStageProps) {
   const runwayRef = useRef<HTMLDivElement | null>(null);
+  const stickyBoxRef = useRef<HTMLDivElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const cardRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const progressBarRef = useRef<HTMLDivElement | null>(null);
-  const progressRef = useRef(0.12);
-  const targetProgressRef = useRef(0.12);
+  const progressRef = useRef(0);
+  const targetProgressRef = useRef(0);
   const rafRef = useRef<number | null>(null);
   const triggerElRef = useRef<HTMLElement | null>(null);
 
@@ -308,8 +309,11 @@ export function AfterscrollDemoStage({
       const runway = runwayRef.current;
       if (!runway) return;
       const rect = runway.getBoundingClientRect();
-      const scrollable = Math.max(1, rect.height - window.innerHeight);
-      targetProgressRef.current = clamp(-rect.top / scrollable, 0, 1);
+      const stickyBox = stickyBoxRef.current;
+      const stickyTop = stickyBox ? parseFloat(getComputedStyle(stickyBox).top) || 84 : 84;
+      const stickyHeight = stickyBox ? stickyBox.offsetHeight : window.innerHeight - stickyTop;
+      const scrollable = Math.max(1, rect.height - stickyHeight);
+      targetProgressRef.current = clamp((stickyTop - rect.top) / scrollable, 0, 1);
       if (rafRef.current === null) {
         rafRef.current = window.requestAnimationFrame(tick);
       }
@@ -336,9 +340,12 @@ export function AfterscrollDemoStage({
     if (!runway || isCompact || reducedMotion) return;
     const rect = runway.getBoundingClientRect();
     const runwayTop = rect.top + window.scrollY;
-    const scrollable = Math.max(1, runway.offsetHeight - window.innerHeight);
+    const stickyBox = stickyBoxRef.current;
+    const stickyTop = stickyBox ? parseFloat(getComputedStyle(stickyBox).top) || 84 : 84;
+    const stickyHeight = stickyBox ? stickyBox.offsetHeight : window.innerHeight - stickyTop;
+    const scrollable = Math.max(1, runway.offsetHeight - stickyHeight);
     window.scrollTo({
-      top: runwayTop + scrollable * stage.jumpProgress,
+      top: runwayTop - stickyTop + scrollable * stage.jumpProgress,
       behavior: 'smooth',
     });
   };
@@ -385,10 +392,14 @@ export function AfterscrollDemoStage({
       {!isCompact && !reducedMotion ? (
         <div
           ref={runwayRef}
-          className="relative mt-10 min-h-[260vh]"
+          className="relative mt-10 min-h-[280vh]"
           data-testid="afterscroll-demo-runway"
         >
-          <div className="sticky top-[84px] flex h-[calc(100vh-100px)] min-h-[540px] max-h-[780px] flex-col justify-between rounded-[28px] glass-panel viewfinder-corner p-4 sm:p-6">
+          <div
+            ref={stickyBoxRef}
+            data-testid="afterscroll-demo-sticky"
+            className="sticky top-[84px] flex h-[calc(100dvh-104px)] min-h-[min(500px,calc(100dvh-104px))] max-h-[820px] flex-col justify-between rounded-[28px] glass-panel viewfinder-corner p-4 sm:p-6 overflow-clip"
+          >
             <span aria-hidden="true" className="viewfinder-bracket viewfinder-bracket-tl" />
             <span aria-hidden="true" className="viewfinder-bracket viewfinder-bracket-tr" />
             <span aria-hidden="true" className="viewfinder-bracket viewfinder-bracket-bl" />

@@ -441,8 +441,8 @@ export function MotionFramesShowcase({
     return 'dark';
   });
 
-  const targetProgressRef = useRef(0.28);
-  const currentProgressRef = useRef(0.28);
+  const targetProgressRef = useRef(0);
+  const currentProgressRef = useRef(0);
   const velocityRef = useRef(0);
   const lastDrawnKeyRef = useRef('');
   const rafIdRef = useRef<number | null>(null);
@@ -520,7 +520,7 @@ export function MotionFramesShowcase({
     (force = false) => {
       const canvas = canvasRef.current;
       if (!canvas || canvas.width <= 0 || canvas.height <= 0) return;
-      const ctx = canvas.getContext('2d', { alpha: false });
+      const ctx = canvas.getContext('2d', { alpha: true });
       if (!ctx) return;
 
       const progress = clamp(currentProgressRef.current, 0, 1);
@@ -537,8 +537,8 @@ export function MotionFramesShowcase({
       }
 
       // 1) Real 4K WebP frame-sequence mode when manifest is staged
-      if (activeManifest) {
-        const entry = FRAME_CACHE.get(activeSceneId);
+      const entry = activeManifest ? FRAME_CACHE.get(activeSceneId) : undefined;
+      if (activeManifest && !entry?.unavailable) {
         if (entry) {
           const nearest = findNearestLoadedFrameIndex(
             frameIdx,
@@ -570,7 +570,15 @@ export function MotionFramesShowcase({
               return;
             }
           }
+          if (nearest !== -1) return;
         }
+        // Keep canvas transparent while frame 0001 decodes so crisp 4K poster <img> shows cleanly
+        const clearKey = `clear:${activeSceneId}:${canvas.width}x${canvas.height}`;
+        if (force || lastDrawnKeyRef.current !== clearKey) {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          lastDrawnKeyRef.current = clearKey;
+        }
+        return;
       }
 
       // 2) High-craft procedural matte architectural fallback
@@ -621,7 +629,7 @@ export function MotionFramesShowcase({
     }
     window.addEventListener('resize', sync, { passive: true });
     return () => window.removeEventListener('resize', sync);
-  }, [drawCanvas]);
+  }, [drawCanvas, reducedMotion]);
 
   // Re-draw on theme or scene switch
   useEffect(() => {
@@ -629,7 +637,7 @@ export function MotionFramesShowcase({
     drawCanvas(true);
   }, [isDark, activeSceneId, drawCanvas]);
 
-  // Scroll-linked critically-damped rAF spring scrubber
+  // Scroll-linked critically-damped rAF spring scrubber pinned across sticky runway
   useEffect(() => {
     let lastTimestamp = performance.now();
 
@@ -665,10 +673,15 @@ export function MotionFramesShowcase({
     const syncScroll = () => {
       const track = trackRef.current;
       if (!track) return;
+      if (reducedMotion) {
+        targetProgressRef.current = 0.28;
+        currentProgressRef.current = 0.28;
+        drawCanvas(true);
+        return;
+      }
       const rect = track.getBoundingClientRect();
-      const travel = Math.max(1, rect.height + window.innerHeight * 0.45);
-      const progress = clamp((window.innerHeight * 0.9 - rect.top) / travel, 0, 1);
-      targetProgressRef.current = progress;
+      const scrollable = Math.max(1, rect.height - window.innerHeight);
+      targetProgressRef.current = clamp(-rect.top / scrollable, 0, 1);
       if (rafIdRef.current === null) {
         lastTimestamp = performance.now();
         rafIdRef.current = window.requestAnimationFrame(loop);
@@ -689,108 +702,258 @@ export function MotionFramesShowcase({
     };
   }, [reducedMotion, drawCanvas]);
 
+  const jumpToProgress = (targetProgress: number) => {
+    const track = trackRef.current;
+    if (!track || reducedMotion) return;
+    const rect = track.getBoundingClientRect();
+    const trackTop = rect.top + window.scrollY;
+    const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
+    window.scrollTo({
+      top: trackTop + scrollable * clamp(targetProgress, 0, 1),
+      behavior: 'smooth',
+    });
+  };
+
+  const chapterStops = [
+    { index: '01', label: 'Approach', progress: 0.02 },
+    { index: '02', label: 'Ridge', progress: 0.5 },
+    { index: '03', label: 'Elevation', progress: 0.98 },
+  ];
+
+  // Reduced-motion users get a clean, non-sticky poster card without a 300vh runway
+  if (reducedMotion) {
+    return (
+      <section
+        id={id}
+        ref={trackRef}
+        className={`relative w-full py-20 sm:py-28 bg-[var(--bg-canvas)] text-[var(--ink-primary)] border-b border-[var(--border-hairline)] t-surface ${className}`}
+        data-testid="motion-frames-showcase"
+      >
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <div className="mb-8 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-xl">
+              <p className="font-mono-num text-xs font-semibold tracking-[0.06em] text-[var(--accent-ink)]">
+                (01) — 4K Motion Architecture
+              </p>
+              <h2 className="mt-2 type-heading text-[var(--ink-primary)]">
+                Built with architectural precision.
+              </h2>
+              <p className="mt-3 type-body text-[var(--ink-secondary)]">
+                {activeSceneMeta.caption}
+              </p>
+            </div>
+
+            {scenes.length > 1 && (
+              <div
+                role="tablist"
+                aria-label="Motion frame scenes"
+                className="apple-glass-track inline-flex items-center gap-1 rounded-full p-1 self-start md:self-auto"
+              >
+                {scenes.map((scene) => {
+                  const selected = scene.id === activeSceneId;
+                  return (
+                    <button
+                      key={scene.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={selected}
+                      onClick={() => setActiveSceneId(scene.id)}
+                      className={`rounded-full px-4 py-1.5 text-[13px] font-medium whitespace-nowrap cursor-pointer t-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--slate-mineral)] ${
+                        selected
+                          ? 'bg-[var(--btn-contrast-bg)] text-[var(--btn-contrast-text)]'
+                          : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                      }`}
+                    >
+                      {scene.label}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
+          <GlassCard variant="panel" corners className="p-2.5 sm:p-3">
+            <div
+              ref={frameBoxRef}
+              className="relative aspect-[16/9] w-full overflow-hidden rounded-[16px] bg-[var(--bg-surface)]"
+            >
+              {activeManifest?.poster && (
+                <img
+                  src={`/media/frames/${activeManifest.poster}`}
+                  alt={`${activeSceneMeta.label} preview frame`}
+                  loading="lazy"
+                  decoding="async"
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+              )}
+              <canvas
+                ref={canvasRef}
+                role="img"
+                aria-label={`${activeSceneMeta.label} architectural preview`}
+                className="absolute inset-0 h-full w-full"
+              />
+            </div>
+
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 px-2 pb-1 text-[13px] text-[var(--ink-muted)]">
+              <span>
+                {activeManifest
+                  ? `${activeManifest.width}px master WebP sequence`
+                  : 'Interactive preview · 4K Cycles master frames slot ready'}
+              </span>
+              <span className="font-mono-num text-[12px] text-[var(--ink-secondary)]">
+                Reduced motion enabled
+              </span>
+            </div>
+          </GlassCard>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section
       id={id}
       ref={trackRef}
-      className={`relative w-full py-20 sm:py-28 bg-[var(--bg-canvas)] text-[var(--ink-primary)] t-surface ${className}`}
+      className={`relative w-full min-h-[240vh] sm:min-h-[300vh] bg-[var(--bg-canvas)] text-[var(--ink-primary)] border-b border-[var(--border-hairline)] t-surface ${className}`}
       data-testid="motion-frames-showcase"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="mb-8 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-xl">
-            <h2 className="type-heading text-[var(--ink-primary)]">
-              Built with architectural precision from first frame to live launch.
-            </h2>
-            <p className="mt-3 type-body text-[var(--ink-secondary)]">
-              {activeSceneMeta.caption}
-            </p>
-          </div>
+      <div
+        ref={frameBoxRef}
+        data-testid="motion-frames-sticky"
+        className="sticky top-0 h-[100dvh] w-full overflow-hidden bg-[var(--bg-canvas)]"
+      >
+        {/* Full-bleed matched 4K poster behind canvas while frames stream in */}
+        {activeManifest?.poster && (
+          <img
+            src={`/media/frames/${activeManifest.poster}`}
+            alt={`${activeSceneMeta.label} preview frame`}
+            loading="eager"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        )}
 
-          {scenes.length > 1 && (
-            <div
-              role="tablist"
-              aria-label="Motion frame scenes"
-              className="apple-glass-track inline-flex items-center gap-1 rounded-full p-1 self-start md:self-auto"
-            >
-              {scenes.map((scene) => {
-                const selected = scene.id === activeSceneId;
-                return (
-                  <button
-                    key={scene.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={selected}
-                    onClick={() => setActiveSceneId(scene.id)}
-                    className={`rounded-full px-4 py-1.5 text-[13px] font-medium whitespace-nowrap cursor-pointer t-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--slate-mineral)] ${
-                      selected
-                        ? 'bg-[var(--btn-contrast-bg)] text-[var(--btn-contrast-text)]'
-                        : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-                    }`}
-                  >
-                    {scene.label}
-                  </button>
-                );
-              })}
-            </div>
-          )}
+        {/* Full-bleed critically-damped WebP sequence canvas */}
+        <canvas
+          ref={canvasRef}
+          role="img"
+          aria-label={`${activeSceneMeta.label} scroll-linked architectural sequence`}
+          className="absolute inset-0 h-full w-full"
+        />
+
+        {/* Restrained top & bottom edge scrims — middle 65% stays crystal sharp */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-40"
+          style={{
+            background: isDark
+              ? 'linear-gradient(180deg, rgba(7,8,10,0.64) 0%, rgba(7,8,10,0.18) 58%, transparent 100%)'
+              : 'linear-gradient(180deg, rgba(244,241,234,0.68) 0%, rgba(244,241,234,0.22) 58%, transparent 100%)',
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-36"
+          style={{
+            background: isDark
+              ? 'linear-gradient(0deg, rgba(7,8,10,0.72) 0%, rgba(7,8,10,0.2) 58%, transparent 100%)'
+              : 'linear-gradient(0deg, rgba(244,241,234,0.72) 0%, rgba(244,241,234,0.22) 58%, transparent 100%)',
+          }}
+        />
+
+        {/* Alter-style hairline corner viewfinder brackets */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-4 top-[84px] bottom-4 sm:inset-x-8 sm:top-[92px] sm:bottom-6 z-[2]"
+        >
+          <span className="viewfinder-bracket viewfinder-bracket-tl" style={{ top: 0, left: 0 }} />
+          <span className="viewfinder-bracket viewfinder-bracket-tr" style={{ top: 0, right: 0 }} />
+          <span className="viewfinder-bracket viewfinder-bracket-bl" style={{ bottom: 0, left: 0 }} />
+          <span className="viewfinder-bracket viewfinder-bracket-br" style={{ bottom: 0, right: 0 }} />
         </div>
 
-        <GlassCard variant="panel" corners className="p-2.5 sm:p-3">
-          <div
-            ref={frameBoxRef}
-            className="relative aspect-[16/9] w-full overflow-hidden rounded-[16px] bg-[var(--bg-surface)]"
-          >
-            {/* Matched poster image shown behind canvas when real Colab manifest is active */}
-            {activeManifest?.poster && (
-              <img
-                src={`/media/frames/${activeManifest.poster}`}
-                alt={`${activeSceneMeta.label} preview frame`}
-                loading="lazy"
-                decoding="async"
-                className="absolute inset-0 h-full w-full object-cover"
-              />
-            )}
+        {/* Floating HUD overlay keeping center artwork unobstructed */}
+        <div className="pointer-events-none relative z-10 mx-auto flex h-full w-full max-w-6xl flex-col justify-between px-5 pt-[88px] pb-5 sm:px-8 sm:pt-[96px] sm:pb-7">
+          {/* Top bar: frosted title pill + scene switcher */}
+          <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
+            <div className="glass-panel pointer-events-auto max-w-lg rounded-[20px] px-4 py-3 sm:px-5 sm:py-3.5">
+              <p className="font-mono-num text-[11px] font-semibold tracking-[0.06em] text-[var(--accent-ink)]">
+                (01) — 4K Motion Architecture
+              </p>
+              <h2 className="mt-1 font-display text-[22px] sm:text-[26px] font-bold leading-[1.12] tracking-[-0.025em] text-[var(--ink-primary)]">
+                Built with architectural precision.
+              </h2>
+              <p className="mt-1 text-[13px] leading-snug text-[var(--ink-secondary)]">
+                {activeSceneMeta.caption}
+              </p>
+            </div>
 
-            <canvas
-              ref={canvasRef}
-              role="img"
-              aria-label={`${activeSceneMeta.label} scroll-linked architectural sequence`}
-              className="absolute inset-0 h-full w-full"
-            />
-
-            {/* Minimal bottom telemetry bar */}
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-center justify-between gap-4 px-4 pb-3.5 pt-10 sm:px-6">
-              <div className="min-w-0 flex-1">
-                <div className="h-[1.5px] w-full max-w-[240px] overflow-hidden rounded-full bg-[var(--border-hairline)]">
-                  <div
-                    ref={progressBarRef}
-                    className="h-full w-full origin-left bg-[var(--accent-bronze)]"
-                    style={{ transform: 'scaleX(0.28)' }}
-                  />
-                </div>
+            {scenes.length > 1 && (
+              <div
+                role="tablist"
+                aria-label="Motion frame scenes"
+                className="apple-glass-track pointer-events-auto inline-flex items-center gap-1 rounded-full p-1 self-start"
+              >
+                {scenes.map((scene) => {
+                  const selected = scene.id === activeSceneId;
+                  return (
+                    <button
+                      key={scene.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={selected}
+                      onClick={() => setActiveSceneId(scene.id)}
+                      className={`rounded-full px-3.5 py-1.5 text-[12.5px] font-medium whitespace-nowrap cursor-pointer t-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--slate-mineral)] ${
+                        selected
+                          ? 'bg-[var(--btn-contrast-bg)] text-[var(--btn-contrast-text)]'
+                          : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                      }`}
+                    >
+                      {scene.label}
+                    </button>
+                  );
+                })}
               </div>
+            )}
+          </div>
 
+          {/* Bottom dock: scrub progress bar + chapter jump buttons + frame counter */}
+          <div className="glass-panel pointer-events-auto mr-[112px] sm:mr-0 flex flex-wrap items-center justify-between gap-3 rounded-full px-4 py-2.5 sm:px-5 sm:py-3">
+            <div className="flex min-w-[120px] flex-1 items-center gap-3">
+              <div className="h-[2px] w-full max-w-[220px] overflow-hidden rounded-full bg-[var(--border-hairline)]">
+                <div
+                  ref={progressBarRef}
+                  className="h-full w-full origin-left bg-[var(--accent-bronze)]"
+                  style={{ transform: 'scaleX(0.01)' }}
+                />
+              </div>
               <span
                 ref={frameReadoutRef}
-                className="font-mono-num text-[12px] tracking-[0.04em] text-[var(--ink-primary)]"
+                className="font-mono-num text-[12px] tracking-[0.04em] text-[var(--ink-primary)] whitespace-nowrap"
               >
-                034 / {String(totalFrames).padStart(3, '0')}
+                001 / {String(totalFrames).padStart(3, '0')}
               </span>
             </div>
-          </div>
 
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 px-2 pb-1 text-[13px] text-[var(--ink-muted)]">
-            <span>
-              {activeManifest
-                ? `${activeManifest.width}px master WebP sequence loaded`
-                : 'Interactive preview · 4K Cycles master frames slot ready'}
-            </span>
-            <span className="font-mono-num text-[12px] text-[var(--ink-secondary)]">
-              Scroll to scrub frame sequence
+            <div className="hidden sm:flex items-center gap-1" role="group" aria-label="Jump to frame chapter">
+              {chapterStops.map((chapter) => (
+                <button
+                  key={chapter.index}
+                  type="button"
+                  onClick={() => jumpToProgress(chapter.progress)}
+                  className="rounded-full px-2.5 py-1 text-[11.5px] font-medium text-[var(--ink-secondary)] hover:bg-[var(--bg-glass-subtle)] hover:text-[var(--ink-primary)] whitespace-nowrap cursor-pointer t-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-bronze)]"
+                >
+                  <span className="font-mono-num mr-1 opacity-75">{chapter.index}</span>
+                  <span className="hidden sm:inline">{chapter.label}</span>
+                </button>
+              ))}
+            </div>
+
+            <span className="hidden md:inline font-mono-num text-[11.5px] text-[var(--ink-muted)] whitespace-nowrap">
+              {activeManifest ? '4K Cycles · Scroll to scrub' : 'Preview · Scroll to scrub'}
             </span>
           </div>
-        </GlassCard>
+        </div>
       </div>
     </section>
   );

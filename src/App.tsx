@@ -163,9 +163,9 @@ export default function App() {
           onBackHome={closeDemosPage}
         />
       ) : (
-        <div className="min-h-screen overflow-x-clip bg-[var(--bg-canvas)] text-[var(--ink-primary)] t-surface">
+        <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--ink-primary)] t-surface">
           <HeroSection theme={theme} onToggleTheme={toggleTheme} />
-          <main className="overflow-x-clip">
+          <main>
             <MotionFramesShowcase theme={theme} />
             <CapabilitiesBentoSection />
             <SelectedWorkSection onOpenAllDemos={openDemosPage} />

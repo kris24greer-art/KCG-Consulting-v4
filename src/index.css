@@ -154,43 +154,46 @@ html.dark {
 /* ==========================================================================
    Base Document Styles
    ========================================================================== */
-html {
-  scroll-behavior: smooth;
-  background-color: var(--bg-canvas);
-  color: var(--ink-primary);
-  font-family: var(--font-body);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  font-size: 16px;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-size: 16px;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    margin: 0;
+    overflow-x: clip;
+    transition:
+      background-color 240ms var(--ease-architectural),
+      color 240ms var(--ease-architectural);
+  }
+
+  section[id] {
+    scroll-margin-top: 96px;
+  }
+
+  /* Selection styling grounded in matte mineral slate */
+  ::selection {
+    background: rgba(90, 143, 168, 0.32);
+    color: var(--ink-primary);
+  }
 }
 
-body {
-  background-color: var(--bg-canvas);
-  color: var(--ink-primary);
-  margin: 0;
-  overflow-x: clip;
-  transition:
-    background-color 240ms var(--ease-architectural),
-    color 240ms var(--ease-architectural);
-}
-
-section[id] {
-  scroll-margin-top: 96px;
-}
-
-/* Selection styling grounded in matte mineral slate */
-::selection {
-  background: rgba(90, 143, 168, 0.32);
-  color: var(--ink-primary);
-}
-
-/* ==========================================================================
-   Typography Helpers
-   ========================================================================== */
-.font-display,
-.font-editorial {
-  font-family: var(--font-display);
-}
+@layer components {
+  /* ==========================================================================
+     Typography Helpers
+     ========================================================================== */
+  .font-display,
+  .font-editorial {
+    font-family: var(--font-display);
+  }
 
 .font-body {
   font-family: var(--font-body);
@@ -536,6 +539,7 @@ html:not(.dark) .apple-glass-pill:hover {
   transition:
     transform 240ms var(--ease-architectural),
     opacity 240ms var(--ease-architectural);
+}
 }
 
 /* ==========================================================================
