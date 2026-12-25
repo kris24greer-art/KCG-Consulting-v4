@@ -131,12 +131,12 @@ export function DemoViewerModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="demo-viewer-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-0 sm:p-4 md:p-6 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-0 sm:p-4 md:p-6 backdrop-blur-[2px]"
       onClick={onClose}
     >
       <div
         ref={dialogRef}
-        className="glass-drawer flex h-full w-full flex-col overflow-hidden text-[var(--ink-primary)] sm:h-[92vh] sm:max-w-[1320px] sm:rounded-[28px]"
+        className="flex h-full w-full flex-col overflow-hidden bg-[var(--bg-canvas)] text-[var(--ink-primary)] sm:h-[92vh] sm:max-w-[1320px] sm:rounded-xl sm:border sm:border-[var(--border-hairline)] shadow-2xl"
         onClick={(event) => event.stopPropagation()}
       >
         {/* Minimal Top Bar: Title, Prev/Next, Desktop/Mobile Toggle, Open Live Site, Close */}

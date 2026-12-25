@@ -240,7 +240,7 @@ export function ConciergeWidget({ onJumpToContact }: ConciergeWidgetProps) {
             {/* Input */}
             <form
               onSubmit={handleSubmit}
-              className="border-t border-[var(--border-hairline)] bg-[var(--bg-glass-track)] p-3 flex items-center gap-2"
+              className="border-t border-[var(--border-hairline)] bg-[var(--bg-surface)]/95 p-3 flex items-center gap-2"
             >
               <label htmlFor="kcg-concierge-input" className="sr-only">
                 Ask a question
@@ -252,13 +252,13 @@ export function ConciergeWidget({ onJumpToContact }: ConciergeWidgetProps) {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask about plans, AI training, or timing..."
-                className="apple-glass-input flex-1 rounded-full px-4 py-2 text-[13.5px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
+                className="flex-1 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-4 py-2 text-[13.5px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:bg-[var(--bg-surface)] focus:border-[#C25E2C] focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={!input.trim() || loading}
                 aria-label="Send message"
-                className="apple-bubble-btn flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--accent-copper-btn)] text-white hover:bg-[var(--accent-copper-hover)] disabled:opacity-45 cursor-pointer"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#A84E22] text-white hover:bg-[#8C3F1B] disabled:opacity-45 t-surface cursor-pointer"
               >
                 <Send className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -273,16 +273,12 @@ export function ConciergeWidget({ onJumpToContact }: ConciergeWidgetProps) {
         onClick={handleToggle}
         aria-expanded={open}
         aria-label={open ? 'Close Ask KCG assistant' : 'Open Ask KCG assistant'}
-        whileHover={prefersReduced ? undefined : { y: -2, scale: 1.04 }}
-        whileTap={prefersReduced ? undefined : { scale: 0.96 }}
+        whileHover={prefersReduced ? undefined : { y: -2, scale: 1.03 }}
+        whileTap={prefersReduced ? undefined : { scale: 0.97 }}
         transition={LIFT_SPRING}
-        className="group apple-glass-pill glass-sheen inline-flex items-center gap-2 rounded-full px-4.5 py-3 text-[13.5px] font-semibold text-[var(--ink-primary)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#64C8F0]"
+        className="group glass-nav glass-sheen inline-flex items-center gap-2 rounded-full px-4 py-3 text-[13.5px] font-semibold text-[var(--ink-primary)] hover:border-[#A84E22] hover:bg-[#A84E22] hover:text-white t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C25E2C]"
       >
-        <span
-          aria-hidden="true"
-          className="h-2 w-2 rounded-full bg-gradient-to-tr from-[#E0633C] to-[#64C8F0]"
-        />
-        <MessageSquare className="h-4 w-4 text-[var(--accent-alpine-soft)]" aria-hidden="true" />
+        <MessageSquare className="h-4 w-4 text-[var(--accent-ink)] group-hover:text-white" aria-hidden="true" />
         <span>Ask KCG</span>
       </motion.button>
     </div>

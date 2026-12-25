@@ -13,7 +13,6 @@ import {
   trackSiteEvent,
 } from './utils/siteLogic';
 import { AboutFaqSection } from './components/AboutFaqSection';
-import { AiFieldGuideBridge } from './components/AiFieldGuideBridge';
 import { CapabilitiesBentoSection } from './components/CapabilitiesBentoSection';
 import { ConciergeWidget } from './components/ConciergeWidget';
 import { ContactSection } from './components/ContactSection';
@@ -21,7 +20,6 @@ import { DemosPageView } from './components/DemosPageView';
 import { FooterSection } from './components/FooterSection';
 import { HeroSection } from './components/HeroSection';
 import { LegalModal } from './components/LegalModal';
-import { ManifestoBand } from './components/ManifestoBand';
 import { OwnerHubModal } from './components/OwnerHubModal';
 import { PricingSection } from './components/PricingSection';
 import { SelectedWorkSection } from './components/SelectedWorkSection';
@@ -30,14 +28,14 @@ import { isDemosRoute } from './utils/demoCatalog';
 const THEME_STORAGE_KEY = 'kcg_theme_v1';
 
 function getInitialTheme(): ThemeMode {
-  if (typeof window === 'undefined') return 'dark';
+  if (typeof window === 'undefined') return 'light';
   try {
     const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
     if (saved === 'dark' || saved === 'light') return saved;
   } catch {
     // Ignore storage read errors
   }
-  return 'dark';
+  return 'light';
 }
 
 export default function App() {
@@ -71,10 +69,6 @@ export default function App() {
   useEffect(() => {
     const root = document.documentElement;
     root.classList.toggle('dark', theme === 'dark');
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) {
-      meta.setAttribute('content', theme === 'dark' ? '#0A0E12' : '#F6F3EC');
-    }
     try {
       window.localStorage.setItem(THEME_STORAGE_KEY, theme);
     } catch {
@@ -160,19 +154,10 @@ export default function App() {
         <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--ink-primary)] t-surface">
           <HeroSection theme={theme} onToggleTheme={toggleTheme} />
           <main>
-            <div className="section-seam" aria-hidden="true" />
-            <ManifestoBand />
-            <div className="section-seam" aria-hidden="true" />
             <CapabilitiesBentoSection />
-            <div className="section-seam" aria-hidden="true" />
             <SelectedWorkSection onOpenAllDemos={openDemosPage} />
-            <div className="section-seam" aria-hidden="true" />
-            <AiFieldGuideBridge />
-            <div className="section-seam" aria-hidden="true" />
             <PricingSection onSelectPlan={handleSelectPlan} />
-            <div className="section-seam" aria-hidden="true" />
             <AboutFaqSection />
-            <div className="section-seam" aria-hidden="true" />
             <ContactSection
               attachedSelection={attachedSelection}
               agentPrefill={agentPrefill}

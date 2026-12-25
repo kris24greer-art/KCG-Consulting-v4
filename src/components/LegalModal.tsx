@@ -33,11 +33,11 @@ export function LegalModal({ openTab, theme, onChangeTab, onClose }: LegalModalP
       role="dialog"
       aria-modal="true"
       aria-label={openTab === 'privacy' ? 'Privacy Policy' : 'Terms of Service'}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 backdrop-blur-[2px]"
       onClick={onClose}
     >
       <div
-        className="glass-drawer w-full max-w-[640px] max-h-[85vh] flex flex-col rounded-[28px] overflow-hidden"
+        className="w-full max-w-[640px] max-h-[85vh] flex flex-col rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}

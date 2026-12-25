@@ -20,9 +20,9 @@ export function AboutFaqSection() {
   return (
     <section
       id="about"
-      className="relative overflow-hidden bg-[var(--bg-elevated)] py-20 sm:py-28 scroll-mt-20 t-surface"
+      className="bg-[var(--bg-surface)] border-b border-[var(--border-hairline)] py-20 sm:py-28 scroll-mt-20 t-surface"
     >
-      <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
         {/* 05 · Who You Work With */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
           <div className="lg:col-span-5">
@@ -31,7 +31,7 @@ export function AboutFaqSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.65, ease: KCG_EASE }}
-              className="apple-glass-card rounded-[28px] p-2.5 shadow-[var(--card-shadow)]"
+              className="rounded-[26px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-2.5 shadow-[var(--card-shadow-sm)]"
             >
               <div className="aspect-[4/5] w-full overflow-hidden rounded-[20px] bg-[var(--bg-subtle)]">
                 <img

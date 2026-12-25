@@ -1,18 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
-import {
-  AnimatePresence,
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight,
   ArrowUpRight,
   Menu,
   Moon,
-  Pause,
-  Play,
+  Phone,
   Sun,
   X,
 } from 'lucide-react';
@@ -23,13 +16,14 @@ import {
   type ThemeMode,
 } from '../data/kcgSiteData';
 import { BrandMark } from './BrandMark';
-import { LiquidOrbCanvas } from './LiquidOrbCanvas';
 import {
   AmbientGlassBubbles,
   BUBBLE_SPRING,
+  EditorialReveal,
+  HairlineDraw,
   KCG_EASE,
   LIFT_SPRING,
-  ViewfinderCorners,
+  SectionIndexHeader,
 } from './MotionPrimitives';
 
 interface HeroSectionProps {
@@ -37,43 +31,21 @@ interface HeroSectionProps {
   onToggleTheme: () => void;
 }
 
-const CAPABILITY_TICKER = [
-  '60-second missed-call text-back',
-  'Custom mobile-first websites',
-  'Day-1 domain ownership',
-  'Practical AI team training',
-  'Operations Autopilot CRM',
-  '5 to 7 business day launch',
-  'Direct Southern Oregon support',
-];
-
 export function HeroSection({ theme, onToggleTheme }: HeroSectionProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [hoveredNav, setHoveredNav] = useState<string | null>(null);
   const [activeNav, setActiveNav] = useState<string>('#capabilities');
-  const [marqueePaused, setMarqueePaused] = useState(false);
   const prefersReduced = useReducedMotion();
-
-  const portalRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress: pageProgress } = useScroll();
-  const { scrollYProgress: portalProgress } = useScroll({
-    target: portalRef,
-    offset: ['start 95%', 'center 42%'],
-  });
-
-  const portalRotateX = useTransform(portalProgress, [0, 1], [9, 0]);
-  const portalScale = useTransform(portalProgress, [0, 1], [0.94, 1]);
-  const portalY = useTransform(portalProgress, [0, 1], [22, 0]);
 
   const isDark = theme === 'dark';
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 24);
+      setScrolled(window.scrollY > 20);
 
       const sectionIds = ['#capabilities', '#work', '#pricing', '#about', '#contact'];
-      const scrollPos = window.scrollY + 200;
+      const scrollPos = window.scrollY + 180;
       for (let i = sectionIds.length - 1; i >= 0; i -= 1) {
         const id = sectionIds[i];
         const el = document.querySelector(id);
@@ -112,30 +84,30 @@ export function HeroSection({ theme, onToggleTheme }: HeroSectionProps) {
 
   return (
     <>
-      {/* Floating Apple Liquid-Glass Pill Navbar (Strata Voxel + Alter scroll progress) */}
+      {/* Floating Translucent Frosted-Glass Top Navigation */}
       <div className="fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-6 sm:pt-4 pointer-events-none">
         <header
-          className={`pointer-events-auto relative mx-auto max-w-6xl overflow-hidden rounded-full apple-glass-nav t-surface ${
-            scrolled ? 'scale-[0.992]' : ''
+          className={`pointer-events-auto mx-auto max-w-6xl rounded-2xl glass-nav t-surface ${
+            scrolled ? 'shadow-[0_18px_46px_-18px_rgba(24,24,27,0.18)]' : ''
           }`}
         >
-          <div className="flex h-[58px] items-center justify-between gap-3 px-3.5 sm:px-5">
+          <div className="flex h-[66px] items-center justify-between gap-4 px-4 sm:px-5 lg:px-6">
             {/* Brand Wordmark */}
             <a
               href="#top"
-              className="flex items-center gap-2.5 text-[var(--ink-primary)] whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#64C8F0] rounded-full pr-2"
+              className="flex items-center gap-2.5 text-[var(--ink-primary)] whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C25E2C] rounded-lg"
             >
-              <BrandMark className="h-7.5 w-7.5" variant={isDark ? 'dark' : 'light'} />
-              <span className="font-display text-[16px] sm:text-[17px] font-bold tracking-[-0.025em] text-[var(--ink-primary)]">
+              <BrandMark className="h-8 w-8" variant={isDark ? 'dark' : 'light'} />
+              <span className="font-display text-[17px] sm:text-[18px] font-bold tracking-[-0.025em] text-[var(--ink-primary)]">
                 {SITE_CONFIG.name}
               </span>
             </a>
 
-            {/* Center Nav with Sliding Bubbly Glass Highlight Pill */}
+            {/* Center Nav with Liquid Sliding Glass Bubble */}
             <nav
               aria-label="Primary navigation"
               onMouseLeave={() => setHoveredNav(null)}
-              className="hidden lg:flex items-center gap-0.5 rounded-full bg-white/[0.04] dark:bg-white/[0.05] border border-[var(--border-hairline)] p-1"
+              className="hidden lg:flex items-center gap-0.5 rounded-full bg-[var(--bg-surface)]/45 border border-[var(--border-hairline)]/80 p-1"
             >
               {NAV_LINKS.map((link) => {
                 const isPillTarget = highlightedNav === link.href;
@@ -150,7 +122,7 @@ export function HeroSection({ theme, onToggleTheme }: HeroSectionProps) {
                     onClick={() => {
                       if (!link.external) setActiveNav(link.href);
                     }}
-                    className={`relative px-3.5 py-1.5 text-[13px] font-medium whitespace-nowrap shrink-0 rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#64C8F0] ${
+                    className={`relative px-3.5 py-1.5 text-[13.5px] font-medium whitespace-nowrap shrink-0 rounded-full t-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C25E2C] ${
                       isPillTarget
                         ? 'text-[var(--ink-primary)]'
                         : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -161,16 +133,13 @@ export function HeroSection({ theme, onToggleTheme }: HeroSectionProps) {
                         layoutId="nav-glass-bubble"
                         transition={BUBBLE_SPRING}
                         aria-hidden="true"
-                        className="absolute inset-0 -z-10 rounded-full border border-[var(--border-glass)] bg-[var(--bg-glass-pill-hover)] shadow-[inset_0_1px_0_var(--glass-rim)]"
+                        className="absolute inset-0 -z-10 rounded-full bg-[var(--bg-surface)]/92 border border-[var(--border-hairline)] shadow-[0_6px_18px_-8px_rgba(24,24,27,0.18),inset_0_1px_0_rgba(255,255,255,0.85)]"
                       />
                     )}
                     <span className="relative z-10 inline-flex items-center gap-1">
                       {link.label}
                       {link.external && (
-                        <ArrowUpRight
-                          className="h-3.5 w-3.5 text-[var(--accent-alpine-bright)]"
-                          aria-hidden="true"
-                        />
+                        <ArrowUpRight className="h-3.5 w-3.5 text-[var(--accent-ink)]" aria-hidden="true" />
                       )}
                     </span>
                   </a>
@@ -178,11 +147,11 @@ export function HeroSection({ theme, onToggleTheme }: HeroSectionProps) {
               })}
             </nav>
 
-            {/* Right Controls */}
-            <div className="hidden lg:flex items-center gap-2 shrink-0">
+            {/* Right Utility & Primary CTA */}
+            <div className="hidden lg:flex items-center gap-2.5 shrink-0">
               <a
                 href={SITE_CONFIG.phoneHref}
-                className="hidden xl:inline-flex items-center px-2.5 py-1.5 text-[13px] font-medium font-mono-num text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] whitespace-nowrap shrink-0 t-surface rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#64C8F0]"
+                className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[13px] font-medium font-mono-num text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] whitespace-nowrap shrink-0 t-surface rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C25E2C]"
               >
                 {SITE_CONFIG.phoneDisplay}
               </a>
@@ -192,7 +161,7 @@ export function HeroSection({ theme, onToggleTheme }: HeroSectionProps) {
                 onClick={onToggleTheme}
                 aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
                 title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
-                className="apple-glass-pill flex h-9 w-9 items-center justify-center rounded-full text-[var(--ink-primary)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#64C8F0]"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)]/80 text-[var(--ink-primary)] hover:border-[var(--border-strong)] t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C25E2C]"
               >
                 {isDark ? (
                   <Sun className="h-4 w-4" aria-hidden="true" />
@@ -201,12 +170,15 @@ export function HeroSection({ theme, onToggleTheme }: HeroSectionProps) {
                 )}
               </button>
 
-              <a
+              <motion.a
                 href="#contact"
-                className="apple-bubble-btn glass-sheen inline-flex h-9 items-center justify-center rounded-full bg-[var(--btn-contrast-bg)] px-4.5 text-[13px] font-semibold text-[var(--btn-contrast-text)] whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#64C8F0]"
+                whileHover={prefersReduced ? undefined : { y: -1, scale: 1.025 }}
+                whileTap={prefersReduced ? undefined : { scale: 0.985 }}
+                transition={LIFT_SPRING}
+                className="glass-sheen inline-flex h-10 items-center justify-center rounded-full bg-[#A84E22] px-5 text-[13.5px] font-semibold text-white hover:bg-[#8C3F1B] whitespace-nowrap shrink-0 t-surface shadow-[0_10px_24px_-12px_rgba(168,78,34,0.65)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C25E2C] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)]"
               >
                 Get started
-              </a>
+              </motion.a>
             </div>
 
             {/* Mobile Controls */}
@@ -215,7 +187,7 @@ export function HeroSection({ theme, onToggleTheme }: HeroSectionProps) {
                 type="button"
                 onClick={onToggleTheme}
                 aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
-                className="apple-glass-pill flex h-9 w-9 items-center justify-center rounded-full text-[var(--ink-primary)]"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)]/80 text-[var(--ink-primary)]"
               >
                 {isDark ? (
                   <Sun className="h-4 w-4" aria-hidden="true" />
@@ -228,23 +200,16 @@ export function HeroSection({ theme, onToggleTheme }: HeroSectionProps) {
                 onClick={() => setMobileMenuOpen(true)}
                 aria-label="Open navigation menu"
                 aria-expanded={mobileMenuOpen}
-                className="apple-glass-pill flex h-9 w-9 items-center justify-center rounded-full text-[var(--ink-primary)]"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)]/80 text-[var(--ink-primary)]"
               >
-                <Menu className="h-4.5 w-4.5" aria-hidden="true" />
+                <Menu className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
           </div>
-
-          {/* Alter Scroll-Linked Telemetry Progress Hairline */}
-          <motion.div
-            aria-hidden="true"
-            style={{ scaleX: pageProgress }}
-            className="h-[2px] w-full origin-left bg-gradient-to-r from-[#E0633C] via-[#F2845C] to-[#3AA7D6]"
-          />
         </header>
       </div>
 
-      {/* Translucent Frosted-Glass Mobile Drawer */}
+      {/* Transparent Frosted-Glass Mobile Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
@@ -253,69 +218,69 @@ export function HeroSection({ theme, onToggleTheme }: HeroSectionProps) {
             aria-label="Mobile navigation"
             initial={prefersReduced ? { opacity: 1 } : { opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 bg-black/55 backdrop-blur-md flex justify-end lg:hidden"
-            onClick={() => setMobileMenuOpen(false)}
+            exit={prefersReduced ? { opacity: 0 } : { opacity: 0 }}
+            transition={{ duration: 0.22 }}
+            className="fixed inset-0 z-50 h-[100dvh] bg-[var(--bg-canvas)]/75 backdrop-blur-xl p-4 sm:p-6 flex flex-col lg:hidden"
           >
             <motion.div
-              initial={prefersReduced ? { opacity: 1 } : { x: '100%' }}
-              animate={{ x: 0 }}
-              exit={prefersReduced ? { opacity: 0 } : { x: '100%' }}
+              initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: -16, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -12, scale: 0.98 }}
               transition={BUBBLE_SPRING}
-              className="glass-drawer h-full w-[min(340px,88vw)] p-6 flex flex-col justify-between"
-              onClick={(e) => e.stopPropagation()}
+              className="glass-drawer flex-1 rounded-3xl p-6 flex flex-col justify-between overflow-y-auto"
             >
-              <div>
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
-                    <BrandMark className="h-7.5 w-7.5" variant={isDark ? 'dark' : 'light'} />
-                    <span className="font-display text-lg font-bold text-[var(--ink-primary)]">
-                      {SITE_CONFIG.name}
-                    </span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setMobileMenuOpen(false)}
-                    aria-label="Close navigation menu"
-                    className="apple-glass-pill flex h-10 w-10 items-center justify-center rounded-full text-[var(--ink-primary)]"
-                  >
-                    <X className="h-4.5 w-4.5" aria-hidden="true" />
-                  </button>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2.5">
+                  <BrandMark className="h-8 w-8" variant={isDark ? 'dark' : 'light'} />
+                  <span className="font-display text-lg font-bold tracking-[-0.02em] text-[var(--ink-primary)]">
+                    {SITE_CONFIG.name}
+                  </span>
                 </div>
-
-                <nav className="mt-10 flex flex-col gap-2">
-                  {NAV_LINKS.map((link) => (
-                    <a
-                      key={link.href}
-                      href={link.href}
-                      target={link.external ? '_blank' : undefined}
-                      rel={link.external ? 'noopener noreferrer' : undefined}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="flex min-h-[48px] items-center justify-between rounded-2xl px-4 text-lg font-semibold text-[var(--ink-primary)] hover:bg-white/[0.08] t-surface"
-                    >
-                      <span>{link.label}</span>
-                      {link.external && (
-                        <ArrowUpRight className="h-4 w-4 text-[var(--accent-alpine-bright)]" />
-                      )}
-                    </a>
-                  ))}
-                </nav>
+                <button
+                  type="button"
+                  onClick={() => setMobileMenuOpen(false)}
+                  aria-label="Close navigation menu"
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)]"
+                >
+                  <X className="h-5 w-5" aria-hidden="true" />
+                </button>
               </div>
 
-              <div className="space-y-3 border-t border-[var(--border-hairline)] pt-5">
+              <nav className="flex flex-col gap-3 py-6">
+                {NAV_LINKS.map((link) => (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    target={link.external ? '_blank' : undefined}
+                    rel={link.external ? 'noopener noreferrer' : undefined}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center justify-between rounded-2xl px-3 py-3 font-display text-2xl font-bold tracking-[-0.025em] text-[var(--ink-primary)] hover:bg-[var(--bg-surface)]/80 hover:text-[var(--accent-ink)] t-surface"
+                  >
+                    <span>{link.label}</span>
+                    {link.external ? (
+                      <ArrowUpRight className="h-5 w-5 text-[var(--accent-ink)]" aria-hidden="true" />
+                    ) : (
+                      <ArrowRight className="h-4 w-4 text-[var(--ink-muted)]" aria-hidden="true" />
+                    )}
+                  </a>
+                ))}
+              </nav>
+
+              <div className="space-y-4 border-t border-[var(--border-hairline)] pt-5">
                 <a
                   href={SITE_CONFIG.phoneHref}
-                  className="block text-center font-mono-num text-sm font-medium text-[var(--ink-secondary)]"
+                  className="flex items-center gap-2.5 text-[15px] font-mono-num font-medium text-[var(--ink-primary)]"
                 >
-                  {SITE_CONFIG.phoneDisplay}
+                  <Phone className="h-4 w-4 text-[var(--accent-ink)]" aria-hidden="true" />
+                  <span>{SITE_CONFIG.phoneDisplay}</span>
                 </a>
                 <a
                   href="#contact"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="apple-bubble-btn flex min-h-[48px] w-full items-center justify-center rounded-full bg-[var(--btn-contrast-bg)] px-6 text-sm font-semibold text-[var(--btn-contrast-text)]"
+                  className="glass-sheen flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#A84E22] px-6 text-sm font-semibold text-white hover:bg-[#8C3F1B] t-surface"
                 >
-                  Get started
+                  <span>Get started</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
               </div>
             </motion.div>
@@ -323,178 +288,153 @@ export function HeroSection({ theme, onToggleTheme }: HeroSectionProps) {
         )}
       </AnimatePresence>
 
-      {/* Monumental Full-Bleed Spatial Hero (Nocturno Orb + Solid/Outlined Type + Cubo Portal Stage) */}
+      {/* 01 · Hero — Executive Editorial Opening */}
       <section
         id="top"
-        className="relative min-h-[100dvh] w-full overflow-hidden bg-[var(--bg-canvas)] text-[var(--ink-primary)] pt-[92px] sm:pt-[104px] pb-16 sm:pb-24 t-surface"
+        className="relative overflow-hidden bg-[var(--bg-canvas)] text-[var(--ink-primary)] pt-[106px] sm:pt-[118px] border-b border-[var(--border-hairline)] t-surface"
       >
         <AmbientGlassBubbles variant="hero" />
 
-        {/* Nocturno Procedural Liquid Obsidian & Caustic Glass Orb */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-[18px] left-1/2 -translate-x-1/2 z-0 h-[380px] w-[380px] sm:h-[520px] sm:w-[520px] lg:h-[620px] lg:w-[620px] opacity-90"
-        >
-          <LiquidOrbCanvas theme={theme} className="h-full w-full" />
-        </div>
+        <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8 pt-8 pb-16 sm:pt-14 sm:pb-20 lg:pt-16 lg:pb-24">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
+            {/* Left Column: Executive Editorial Statement */}
+            <div className="lg:col-span-6">
+              <SectionIndexHeader
+                index="01"
+                label={`${SITE_CONFIG.region} · Websites, Automation & AI Advisory`}
+                className="mb-6"
+              />
 
-        <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
-          <div className="relative pt-10 pb-10 sm:pt-14 sm:pb-12 text-center flex flex-col items-center">
-            <ViewfinderCorners className="hidden sm:block opacity-75" />
+              <EditorialReveal>
+                <h1 className="font-display text-[clamp(2.35rem,4.6vw,3.95rem)] font-extrabold leading-[1.04] tracking-[-0.035em] text-[var(--ink-primary)] [text-wrap:balance]">
+                  Websites that earn the call. Systems that never miss one.
+                </h1>
+              </EditorialReveal>
 
-            <h1 className="font-display text-[clamp(2.35rem,5.2vw,4.55rem)] font-extrabold leading-[1.01] tracking-[-0.04em] text-[var(--ink-primary)] max-w-5xl">
-              <span className="block">Websites that earn the call.</span>
-              <span className="block mt-1">
-                Systems that{' '}
-                <span className="display-outline">never miss one.</span>
-              </span>
-            </h1>
+              <EditorialReveal delay={0.08}>
+                <p className="mt-6 max-w-xl text-[17px] leading-[1.68] text-[var(--ink-secondary)]">
+                  Custom mobile-first websites, automatic 60-second missed-call text-back, and
+                  practical AI team training crafted in Southern Oregon—with zero agency bloat.
+                </p>
+              </EditorialReveal>
 
-            <p className="mt-6 max-w-xl text-[16px] sm:text-[18px] leading-[1.62] text-[var(--ink-body)]">
-              Custom mobile-first websites, 60-second missed-call text-back, and practical AI
-              training crafted in {SITE_CONFIG.region}.
-            </p>
-
-            <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5">
-              <motion.a
-                href="#work"
-                whileHover={prefersReduced ? undefined : { y: -2, scale: 1.03 }}
-                whileTap={prefersReduced ? undefined : { scale: 0.98 }}
-                transition={LIFT_SPRING}
-                className="glass-sheen inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[var(--accent-copper-btn)] px-7 py-3 text-sm font-semibold text-white hover:bg-[var(--accent-copper-hover)] shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_14px_34px_-12px_rgba(224,99,60,0.62)] whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#64C8F0]"
+              {/* Primary CTAs with Elastic Bubble-Lift */}
+              <motion.div
+                initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.16, ease: KCG_EASE }}
+                className="mt-9 flex flex-wrap items-center gap-3.5"
               >
-                <span>View live builds</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </motion.a>
+                <motion.a
+                  href="#work"
+                  whileHover={prefersReduced ? undefined : { y: -2, scale: 1.025 }}
+                  whileTap={prefersReduced ? undefined : { scale: 0.985 }}
+                  transition={LIFT_SPRING}
+                  className="glass-sheen inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#A84E22] px-7 text-sm font-semibold text-white hover:bg-[#8C3F1B] whitespace-nowrap shrink-0 t-surface shadow-[0_14px_32px_-14px_rgba(168,78,34,0.62)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C25E2C] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)]"
+                >
+                  <span>View live builds</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </motion.a>
 
-              <a
-                href={SITE_CONFIG.aiFieldGuideUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="apple-glass-pill inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-[var(--ink-primary)] whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#64C8F0]"
+                <motion.a
+                  href="#pricing"
+                  whileHover={prefersReduced ? undefined : { y: -2, scale: 1.025 }}
+                  whileTap={prefersReduced ? undefined : { scale: 0.985 }}
+                  transition={LIFT_SPRING}
+                  className="glass-sheen glass-panel inline-flex h-12 items-center justify-center rounded-full px-6 text-sm font-semibold text-[var(--ink-primary)] hover:border-[var(--border-strong)] whitespace-nowrap shrink-0 t-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C25E2C]"
+                >
+                  View pricing
+                </motion.a>
+              </motion.div>
+
+              <motion.div
+                initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.24, ease: KCG_EASE }}
+                className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13.5px]"
               >
-                <span>Explore AI Field Guide</span>
-                <ArrowUpRight className="h-4 w-4 text-[var(--accent-alpine-bright)]" aria-hidden="true" />
-              </a>
+                <a
+                  href={SITE_CONFIG.aiFieldGuideUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-1.5 font-semibold text-[var(--accent-ink)] underline decoration-[#C25E2C]/40 underline-offset-4 hover:decoration-[var(--accent-ink)] t-surface"
+                >
+                  <span>Explore the AI Field Guide</span>
+                  <ArrowRight
+                    className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </a>
+                <span aria-hidden="true" className="text-[var(--border-hairline)]">
+                  |
+                </span>
+                <a
+                  href={SITE_CONFIG.phoneHref}
+                  className="inline-flex items-center gap-1.5 font-mono-num text-[13px] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] t-surface"
+                >
+                  <Phone className="h-3.5 w-3.5 text-[var(--accent-ink)]" aria-hidden="true" />
+                  <span>{SITE_CONFIG.phoneDisplay}</span>
+                </a>
+              </motion.div>
             </div>
+
+            {/* Right Column: Clean Museum-Grade Architectural Frame */}
+            <motion.div
+              initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 24, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.75, delay: 0.14, ease: KCG_EASE }}
+              className="lg:col-span-6"
+            >
+              <figure className="rounded-[28px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2.5 sm:p-3 shadow-[var(--card-shadow)] t-surface">
+                <div className="aspect-[16/11] w-full overflow-hidden rounded-[20px] bg-[var(--bg-subtle)]">
+                  <img
+                    src={SITE_CONFIG.heroImageSrc}
+                    alt="Warm sunlit architectural studio desk where KCG Consulting crafts bespoke Southern Oregon websites"
+                    fetchPriority="high"
+                    referrerPolicy="no-referrer"
+                    className="h-full w-full object-cover object-center transition-transform duration-700 hover:scale-[1.02]"
+                  />
+                </div>
+                <figcaption className="flex flex-wrap items-center justify-between gap-2 px-3 pt-3.5 pb-1.5 text-xs">
+                  <span className="font-semibold text-[var(--ink-primary)]">
+                    Bespoke builds for Oregon trades, shops &amp; offices
+                  </span>
+                  <span className="font-mono-num text-[var(--ink-muted)]">
+                    Direct with {SITE_CONFIG.founder} · {SITE_CONFIG.city}, OR
+                  </span>
+                </figcaption>
+              </figure>
+            </motion.div>
           </div>
 
-          {/* Cubo Agency 3D Scroll-Tilting Obsidian Portal Stage */}
-          <div ref={portalRef} className="mt-2 sm:mt-4">
-            <motion.div
-              style={
-                prefersReduced
-                  ? undefined
-                  : {
-                      rotateX: portalRotateX,
-                      scale: portalScale,
-                      y: portalY,
-                      transformPerspective: 1200,
-                    }
-              }
-              className="apple-glass-card relative overflow-hidden rounded-[30px] p-2.5 sm:p-3.5 shadow-[var(--card-shadow)]"
-            >
-              <div className="relative aspect-[16/9] sm:aspect-[21/10] w-full overflow-hidden rounded-[22px] bg-[#0A0E12]">
-                <img
-                  src={SITE_CONFIG.heroImageSrc}
-                  alt="KCG Consulting architectural studio workspace crafting bespoke Southern Oregon websites"
-                  fetchPriority="high"
-                  decoding="async"
-                  referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover object-center"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#0A0E12]/80 via-[#0A0E12]/12 to-transparent"
-                />
-
-                {/* Desktop/Tablet: Floating Translucent Proof Pills over lower photo */}
-                <div className="hidden sm:grid absolute inset-x-6 bottom-6 grid-cols-3 gap-2.5">
-                  {HERO_PROOF_ITEMS.map((item, idx) => (
-                    <motion.div
-                      key={item.label}
-                      initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 14 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.55, delay: 0.25 + idx * 0.08, ease: KCG_EASE }}
-                      className="rounded-2xl border border-white/20 bg-[#0A0E12]/66 px-4 py-3 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]"
-                    >
-                      <p className="font-display text-lg sm:text-xl font-bold tracking-[-0.02em] text-[#F4F7FA] tabular leading-none">
-                        {item.metric}
-                      </p>
-                      <p className="mt-1 text-[12.5px] leading-snug text-[#DCE5EE]">
-                        {item.label}
-                      </p>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Mobile: Crisp unclipped stacked proof pills right below the studio photo */}
-              <div className="mt-2.5 grid grid-cols-1 gap-2 sm:hidden">
-                {HERO_PROOF_ITEMS.map((item) => (
-                  <div
-                    key={`mobile-${item.label}`}
-                    className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-glass-track)] px-4 py-2.5 flex items-baseline justify-between gap-3"
-                  >
-                    <p className="font-display text-base font-bold tracking-[-0.02em] text-[var(--ink-primary)] tabular shrink-0">
-                      {item.metric}
-                    </p>
-                    <p className="text-[12.5px] leading-snug text-[var(--ink-secondary)] text-right">
-                      {item.label}
-                    </p>
-                  </div>
-                ))}
-              </div>
-
-              {/* Strata Voxel Live Capability Ticker with Accessible Pause/Play Toggle */}
-              <div className="mt-2.5 flex items-center gap-3 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-glass-track)] px-3 py-2.5">
-                <button
-                  type="button"
-                  onClick={() => setMarqueePaused((p) => !p)}
-                  aria-label={
-                    marqueePaused
-                      ? 'Play capability ticker'
-                      : 'Pause capability ticker'
+          {/* Three Crisp Editorial Proof Metrics Separated by Hairline Rules */}
+          <div className="mt-14 sm:mt-16">
+            <HairlineDraw />
+            <div className="grid grid-cols-1 gap-6 pt-8 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-[var(--border-hairline)]">
+              {HERO_PROOF_ITEMS.map((item, idx) => (
+                <motion.div
+                  key={item.label}
+                  initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.4 }}
+                  transition={{ duration: 0.55, delay: idx * 0.08, ease: KCG_EASE }}
+                  className={
+                    idx === 0
+                      ? 'sm:pr-8'
+                      : idx === 1
+                        ? 'sm:px-8'
+                        : 'sm:pl-8'
                   }
-                  className="apple-glass-pill flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[var(--ink-primary)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#64C8F0]"
                 >
-                  {marqueePaused ? (
-                    <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
-                  ) : (
-                    <Pause className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
-                  )}
-                </button>
-
-                <div
-                  className="relative flex-1 overflow-hidden"
-                  style={{
-                    maskImage:
-                      'linear-gradient(to right, transparent, black 6%, black 94%, transparent)',
-                    WebkitMaskImage:
-                      'linear-gradient(to right, transparent, black 6%, black 94%, transparent)',
-                  }}
-                >
-                  <div
-                    className={`kcg-marquee-track ${marqueePaused ? 'marquee-paused' : ''}`}
-                  >
-                    {[...CAPABILITY_TICKER, ...CAPABILITY_TICKER].map((label, idx) => (
-                      <span
-                        key={`${label}-${idx}`}
-                        className="inline-flex items-center gap-3 px-5 text-[13px] font-medium text-[var(--ink-secondary)] whitespace-nowrap"
-                      >
-                        <span
-                          aria-hidden="true"
-                          className={`h-1.5 w-1.5 rounded-full ${
-                            idx % 2 === 0 ? 'bg-[#E0633C]' : 'bg-[#3AA7D6]'
-                          }`}
-                        />
-                        <span>{label}</span>
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </motion.div>
+                  <p className="font-display text-3xl sm:text-[32px] font-bold tracking-[-0.03em] text-[var(--ink-primary)] tabular leading-none">
+                    {item.metric}
+                  </p>
+                  <p className="mt-2 type-sm text-[var(--ink-secondary)]">
+                    {item.label}
+                  </p>
+                </motion.div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

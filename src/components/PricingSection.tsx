@@ -113,7 +113,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
           <div
             role="tablist"
             aria-label="Choose KCG service path"
-            className="apple-glass-track inline-grid grid-cols-1 sm:grid-cols-2 rounded-3xl sm:rounded-full p-1.5 gap-1.5 w-full max-w-2xl"
+            className="glass-panel inline-grid grid-cols-1 sm:grid-cols-2 rounded-3xl sm:rounded-full p-1.5 gap-1.5 w-full max-w-2xl"
           >
             {(
               [
@@ -137,7 +137,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
                   type="button"
                   aria-selected={isSelected}
                   onClick={() => setActivePath(tab.id)}
-                  className={`relative rounded-2xl sm:rounded-full px-5 py-3 text-center transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#64C8F0] ${
+                  className={`relative rounded-2xl sm:rounded-full px-5 py-3 text-center transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C25E2C] ${
                     isSelected
                       ? 'text-[var(--btn-contrast-text)]'
                       : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -148,7 +148,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
                       layoutId="pricing-path-bubble"
                       transition={BUBBLE_SPRING}
                       aria-hidden="true"
-                      className="absolute inset-0 rounded-2xl sm:rounded-full bg-[var(--btn-contrast-bg)] shadow-[0_12px_28px_-14px_rgba(0,0,0,0.45)]"
+                      className="absolute inset-0 rounded-2xl sm:rounded-full bg-[var(--btn-contrast-bg)] shadow-[0_12px_28px_-14px_rgba(24,24,27,0.5)]"
                     />
                   )}
                   <span className="relative z-10 block text-[13.5px] font-semibold leading-snug">
@@ -181,9 +181,9 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
               className="mt-9"
             >
               {/* Founding Local Partner Rate Notice */}
-              <div className="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 rounded-2xl apple-glass-card px-5 py-3.5 text-sm">
+              <div className="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 rounded-2xl glass-panel px-5 py-3.5 text-sm">
                 <p className="font-semibold text-[var(--ink-primary)]">
-                  Founding Local Partner Rate:{' '}
+                  Founding Local Partner Rate —{' '}
                   <span className="text-[var(--accent-ink)]">
                     {SITE_CONFIG.foundingSpotsOpen} shared spots total across website tiers
                   </span>
@@ -207,23 +207,22 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
                       type="button"
                       aria-pressed={isSelected}
                       onClick={() => setSelectedTier(tierId)}
-                      whileHover={prefersReduced ? undefined : { y: -4, scale: 1.01 }}
-                      whileTap={prefersReduced ? undefined : { scale: 0.99 }}
+                      whileHover={prefersReduced ? undefined : { y: -3 }}
                       transition={LIFT_SPRING}
-                      className={`apple-glass-card relative overflow-hidden rounded-[28px] text-left p-7 flex flex-col justify-between t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#64C8F0] ${
+                      className={`relative overflow-hidden rounded-[24px] border text-left p-7 flex flex-col justify-between bg-[var(--bg-surface)] t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C25E2C] ${
                         isPopular
                           ? isSelected
-                            ? '!border-[#E0633C]/80 shadow-[var(--card-shadow)]'
-                            : '!border-[#E0633C]/45 hover:!border-[#E0633C]/75'
+                            ? 'border-[#C25E2C] shadow-[var(--card-shadow)]'
+                            : 'border-[#C25E2C]/65 hover:border-[#C25E2C] shadow-[var(--card-shadow-sm)]'
                           : isSelected
-                            ? '!border-[var(--accent-alpine-bright)]/70 shadow-[var(--card-shadow)]'
-                            : 'hover:!border-[var(--border-glass-hover)]'
+                            ? 'border-[var(--border-strong)] shadow-[var(--card-shadow-sm)]'
+                            : 'border-[var(--border-hairline)] hover:border-[var(--ink-secondary)]'
                       }`}
                     >
                       {isPopular && (
                         <span
                           aria-hidden="true"
-                          className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#E0633C] via-[#F2845C] to-[#3AA7D6]"
+                          className="absolute inset-x-0 top-0 h-1 bg-[#C25E2C]"
                         />
                       )}
 
@@ -336,9 +335,9 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
 
                 {/* Tier 3 — Full Local Authority */}
                 <motion.div
-                  whileHover={prefersReduced ? undefined : { y: -4, scale: 1.01 }}
+                  whileHover={prefersReduced ? undefined : { y: -3 }}
                   transition={LIFT_SPRING}
-                  className="apple-glass-card rounded-[28px] p-7 flex flex-col justify-between hover:!border-[var(--border-glass-hover)]"
+                  className="rounded-[24px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-7 flex flex-col justify-between shadow-[var(--card-shadow-sm)]"
                 >
                   <div>
                     <p className="text-xs font-semibold text-[var(--ink-muted)]">
@@ -382,7 +381,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
                           className="flex items-start gap-2.5 type-sm text-[var(--ink-primary)]"
                         >
                           <Check
-                            className="h-4 w-4 shrink-0 text-[var(--accent-alpine-soft)] mt-0.5"
+                            className="h-4 w-4 shrink-0 text-[var(--ink-secondary)] mt-0.5"
                             aria-hidden="true"
                           />
                           <span>{item}</span>
@@ -395,7 +394,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
                     <button
                       type="button"
                       onClick={handleSelectOverhaul}
-                      className="apple-glass-pill flex h-11 w-full items-center justify-center gap-2 rounded-full type-sm font-semibold text-[var(--ink-primary)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#64C8F0]"
+                      className="flex h-11 w-full items-center justify-center gap-2 rounded-full border border-[var(--border-strong)] bg-transparent type-sm font-semibold text-[var(--ink-primary)] hover:bg-[var(--btn-contrast-bg)] hover:text-[var(--btn-contrast-text)] t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C25E2C]"
                     >
                       <span>{TIER3_OVERHAUL.ctaLabel}</span>
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -405,7 +404,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
               </div>
 
               {/* Optional Add-On Toggle: Operations Autopilot + Dynamic Frosted-Glass Summary Bar */}
-              <div className="mt-8 apple-glass-card rounded-[28px] p-6 sm:p-8">
+              <div className="mt-8 glass-panel rounded-[24px] p-6 sm:p-8">
                 <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
                   <div className="max-w-2xl">
                     <p className="text-xs font-semibold text-[var(--accent-ink)]">
@@ -430,7 +429,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
                       href={SITE_CONFIG.aboutAgentUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="apple-glass-pill inline-flex h-11 items-center gap-1.5 rounded-full px-4 text-xs font-semibold text-[var(--ink-primary)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#64C8F0]"
+                      className="inline-flex h-11 items-center gap-1.5 rounded-full border border-[#A84E22]/55 bg-[var(--bg-surface)] px-4 text-xs font-semibold text-[var(--ink-primary)] hover:border-[#A84E22] hover:bg-[#A84E22] hover:text-white t-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C25E2C]"
                     >
                       <span>Learn More</span>
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -441,10 +440,10 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
                       role="switch"
                       aria-checked={includeAutopilot}
                       onClick={() => setIncludeAutopilot((prev) => !prev)}
-                      className={`apple-bubble-btn inline-flex h-11 items-center gap-2 rounded-full px-5 text-xs font-semibold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#64C8F0] ${
+                      className={`inline-flex h-11 items-center gap-2 rounded-full px-5 text-xs font-semibold t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C25E2C] ${
                         includeAutopilot
                           ? 'bg-[var(--btn-contrast-bg)] text-[var(--btn-contrast-text)]'
-                          : 'apple-glass-pill text-[var(--ink-primary)]'
+                          : 'border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]'
                       }`}
                     >
                       {includeAutopilot ? (
@@ -486,10 +485,10 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
                   <motion.button
                     type="button"
                     onClick={handleContinueCore}
-                    whileHover={prefersReduced ? undefined : { y: -2, scale: 1.03 }}
-                    whileTap={prefersReduced ? undefined : { scale: 0.98 }}
+                    whileHover={prefersReduced ? undefined : { y: -1, scale: 1.02 }}
+                    whileTap={prefersReduced ? undefined : { scale: 0.985 }}
                     transition={LIFT_SPRING}
-                    className="glass-sheen inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[var(--accent-copper-btn)] px-6 type-sm font-semibold text-white hover:bg-[var(--accent-copper-hover)] whitespace-nowrap shrink-0 t-surface cursor-pointer shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_12px_28px_-12px_rgba(224,99,60,0.62)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#64C8F0]"
+                    className="glass-sheen inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#A84E22] px-6 type-sm font-semibold text-white hover:bg-[#8C3F1B] whitespace-nowrap shrink-0 t-surface cursor-pointer shadow-[0_12px_28px_-14px_rgba(168,78,34,0.62)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C25E2C]"
                   >
                     <span>Continue with this plan</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -507,11 +506,11 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
               className="mt-9"
             >
               {/* Plain-English Business AI Plan Note */}
-              <div className="mb-8 rounded-2xl apple-glass-card px-5 py-4 text-sm text-[var(--ink-secondary)]">
+              <div className="mb-8 rounded-2xl glass-panel px-5 py-4 text-sm text-[var(--ink-secondary)]">
                 <span className="font-semibold text-[var(--ink-primary)]">
                   Works with any existing website.
                 </span>{' '}
-                Requires a paid business AI plan ($20 to $200/mo paid directly to Google, OpenAI,
+                Requires a paid business AI plan ($20–$200/mo paid directly to Google, OpenAI,
                 Anthropic, or Microsoft so your company data stays private).
               </div>
 
@@ -520,18 +519,18 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
                 {AI_TRAINING_TIERS.map((tier) => (
                   <motion.div
                     key={tier.id}
-                    whileHover={prefersReduced ? undefined : { y: -4, scale: 1.01 }}
+                    whileHover={prefersReduced ? undefined : { y: -3 }}
                     transition={LIFT_SPRING}
-                    className={`apple-glass-card relative overflow-hidden rounded-[28px] p-7 flex flex-col justify-between t-surface ${
+                    className={`relative overflow-hidden rounded-[24px] border p-7 flex flex-col justify-between bg-[var(--bg-surface)] t-surface ${
                       tier.recommended
-                        ? '!border-[#E0633C]/75 shadow-[var(--card-shadow)]'
-                        : 'hover:!border-[var(--border-glass-hover)]'
+                        ? 'border-[#C25E2C] shadow-[var(--card-shadow)]'
+                        : 'border-[var(--border-hairline)] shadow-[var(--card-shadow-sm)]'
                     }`}
                   >
                     {tier.recommended && (
                       <span
                         aria-hidden="true"
-                        className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#E0633C] via-[#F2845C] to-[#3AA7D6]"
+                        className="absolute inset-x-0 top-0 h-1 bg-[#C25E2C]"
                       />
                     )}
 
@@ -585,10 +584,10 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
                       <button
                         type="button"
                         onClick={() => handleSelectAiTraining(tier)}
-                        className={`apple-bubble-btn glass-sheen flex h-11 w-full items-center justify-center gap-2 rounded-full type-sm font-semibold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#64C8F0] ${
+                        className={`glass-sheen flex h-11 w-full items-center justify-center gap-2 rounded-full type-sm font-semibold t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C25E2C] ${
                           tier.recommended
-                            ? 'bg-[var(--accent-copper-btn)] text-white hover:bg-[var(--accent-copper-hover)]'
-                            : 'apple-glass-pill text-[var(--ink-primary)]'
+                            ? 'bg-[#A84E22] text-white hover:bg-[#8C3F1B]'
+                            : 'border border-[var(--border-strong)] bg-transparent text-[var(--ink-primary)] hover:bg-[var(--btn-contrast-bg)] hover:text-[var(--btn-contrast-text)]'
                         }`}
                       >
                         <span>{tier.ctaLabel}</span>
@@ -600,7 +599,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
               </div>
 
               {/* Active Website Client Perk + AI Field Guide CTA */}
-              <div className="mt-8 apple-glass-card rounded-[28px] p-6 sm:p-8 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+              <div className="mt-8 glass-panel rounded-[24px] p-6 sm:p-8 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
                 <div className="max-w-2xl">
                   <p className="text-xs font-semibold text-[var(--accent-ink)]">
                     Active Website Client Perk
@@ -617,12 +616,12 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
                   href={SITE_CONFIG.aiFieldGuideUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  whileHover={prefersReduced ? undefined : { y: -2, scale: 1.03 }}
-                  whileTap={prefersReduced ? undefined : { scale: 0.98 }}
+                  whileHover={prefersReduced ? undefined : { y: -1, scale: 1.02 }}
+                  whileTap={prefersReduced ? undefined : { scale: 0.985 }}
                   transition={LIFT_SPRING}
-                  className="glass-sheen inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[var(--accent-copper-btn)] px-6 type-sm font-semibold text-white hover:bg-[var(--accent-copper-hover)] whitespace-nowrap shrink-0 t-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-[#64C8F0]"
+                  className="glass-sheen inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#A84E22] px-6 type-sm font-semibold text-white hover:bg-[#8C3F1B] whitespace-nowrap shrink-0 t-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C25E2C]"
                 >
-                  <span>Explore AI Field Guide</span>
+                  <span>Explore the Interactive AI Field Guide</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </motion.a>
               </div>

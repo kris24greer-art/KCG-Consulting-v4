@@ -12,9 +12,8 @@ import { LiveDemoCatalogSection } from './LiveDemoCatalogSection';
 import {
   BUBBLE_SPRING,
   EditorialReveal,
-  OpticalReveal,
+  KCG_EASE,
   SectionIndexHeader,
-  ViewfinderCorners,
 } from './MotionPrimitives';
 
 interface SelectedWorkSectionProps {
@@ -72,7 +71,7 @@ export function SelectedWorkSection({
   return (
     <section
       id="work"
-      className="relative overflow-hidden bg-[var(--bg-canvas)] text-[var(--ink-primary)] py-20 sm:py-28 t-surface"
+      className="bg-[var(--bg-surface)] text-[var(--ink-primary)] border-b border-[var(--border-hairline)] py-20 sm:py-28 t-surface"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
@@ -89,11 +88,11 @@ export function SelectedWorkSection({
             </EditorialReveal>
           </div>
 
-          {/* Bubbly Frosted-Glass Case Switcher */}
+          {/* Sliding Glass-Bubble Case Switcher */}
           <div
             role="tablist"
             aria-label="Choose transformation example"
-            className="apple-glass-track inline-flex flex-wrap sm:flex-nowrap rounded-full p-1 gap-1"
+            className="inline-flex flex-wrap sm:flex-nowrap rounded-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-1 gap-1 shadow-[inset_0_1px_2px_rgba(24,24,27,0.04)]"
           >
             {BEFORE_AFTER_CASES.map((item, idx) => {
               const isSelected = activeCaseIdx === idx;
@@ -107,7 +106,7 @@ export function SelectedWorkSection({
                     setActiveCaseIdx(idx);
                     setSliderPct(50);
                   }}
-                  className={`relative rounded-full px-4 py-2 text-[13px] font-semibold whitespace-nowrap t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#64C8F0] ${
+                  className={`relative rounded-full px-4 py-2 text-[13.5px] font-semibold whitespace-nowrap t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C25E2C] ${
                     isSelected
                       ? 'text-[var(--btn-contrast-text)]'
                       : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -116,9 +115,9 @@ export function SelectedWorkSection({
                   {isSelected && (
                     <motion.span
                       layoutId="work-case-bubble"
-                      transition={prefersReduced ? { duration: 0 } : BUBBLE_SPRING}
+                      transition={BUBBLE_SPRING}
                       aria-hidden="true"
-                      className="absolute inset-0 rounded-full bg-[var(--btn-contrast-bg)] shadow-[0_8px_20px_-8px_rgba(0,0,0,0.35)]"
+                      className="absolute inset-0 rounded-full bg-[var(--btn-contrast-bg)] shadow-[0_8px_20px_-10px_rgba(24,24,27,0.45)]"
                     />
                   )}
                   <span className="relative z-10">{item.title}</span>
@@ -128,127 +127,127 @@ export function SelectedWorkSection({
           </div>
         </div>
 
-        {/* Cubo Translucent Frosted Glass Before/After Bezel */}
-        <OpticalReveal className="mt-10">
-          <div className="apple-glass-card relative overflow-hidden rounded-[30px] p-2 sm:p-2.5 shadow-[var(--card-shadow)]">
-            <ViewfinderCorners className="hidden sm:block opacity-50 z-20" />
+        {/* Framed Editorial Before/After Showcase */}
+        <motion.div
+          initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.14 }}
+          transition={{ duration: 0.65, ease: KCG_EASE }}
+          className="mt-10 overflow-hidden rounded-[26px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] shadow-[var(--card-shadow)]"
+        >
+          <div className="grid grid-cols-2 sm:grid-cols-3 items-center border-b border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-3.5 sm:px-6 gap-2">
+            <button
+              type="button"
+              onClick={() => setSliderPct(92)}
+              className="inline-flex items-center gap-2.5 text-left group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C25E2C] rounded"
+            >
+              <span className="inline-flex items-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-1 text-xs font-semibold text-[var(--ink-primary)] group-hover:border-[var(--border-strong)] t-surface">
+                Before
+              </span>
+              <span className="hidden sm:inline type-sm text-[var(--ink-secondary)] group-hover:text-[var(--ink-primary)] t-surface">
+                Original site
+              </span>
+            </button>
 
-            <div className="overflow-hidden rounded-[22px] border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
-              <div className="grid grid-cols-2 sm:grid-cols-3 items-center border-b border-[var(--border-hairline)] bg-[var(--bg-glass-track)] px-4 py-3 sm:px-6 gap-2">
-                <button
-                  type="button"
-                  onClick={() => setSliderPct(92)}
-                  className="inline-flex items-center gap-2.5 text-left group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#64C8F0] rounded-full"
-                >
-                  <span className="apple-glass-pill inline-flex items-center rounded-full px-3.5 py-1 text-xs font-semibold text-[var(--ink-primary)]">
-                    Before
-                  </span>
-                  <span className="hidden sm:inline type-sm text-[var(--ink-secondary)] group-hover:text-[var(--ink-primary)] t-surface">
-                    Original site
-                  </span>
-                </button>
+            <span className="hidden sm:block text-center text-xs font-medium text-[var(--ink-muted)]">
+              Drag handle to compare
+            </span>
 
-                <span className="hidden sm:block text-center text-xs font-medium text-[var(--ink-muted)]">
-                  Drag handle to compare
-                </span>
+            <button
+              type="button"
+              onClick={() => setSliderPct(8)}
+              className="inline-flex items-center justify-end gap-2.5 text-right group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C25E2C] rounded"
+            >
+              <span className="hidden sm:inline type-sm font-medium text-[var(--ink-primary)] group-hover:text-[var(--accent-ink)] t-surface">
+                KCG redesign
+              </span>
+              <span className="inline-flex items-center rounded-full bg-[var(--btn-contrast-bg)] px-3 py-1 text-xs font-semibold text-[var(--btn-contrast-text)] group-hover:bg-[#A84E22] group-hover:text-white t-surface">
+                After
+              </span>
+            </button>
+          </div>
 
-                <button
-                  type="button"
-                  onClick={() => setSliderPct(8)}
-                  className="inline-flex items-center justify-end gap-2.5 text-right group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#64C8F0] rounded-full"
-                >
-                  <span className="hidden sm:inline type-sm font-medium text-[var(--ink-primary)] group-hover:text-[var(--accent-ink)] t-surface">
-                    KCG redesign
-                  </span>
-                  <span className="apple-bubble-btn inline-flex items-center rounded-full bg-[var(--accent-copper-btn)] px-3.5 py-1 text-xs font-semibold text-white">
-                    After
-                  </span>
-                </button>
-              </div>
-
-              <div
-                ref={stageRef}
-                role="slider"
-                tabIndex={0}
-                aria-label={`Before and after comparison for ${activeCase.title}`}
-                aria-valuemin={4}
-                aria-valuemax={96}
-                aria-valuenow={Math.round(sliderPct)}
-                onPointerDown={handlePointerDown}
-                onPointerMove={handlePointerMove}
-                onPointerUp={handlePointerUp}
-                onKeyDown={handleKeyDown}
-                className="relative aspect-[16/9] w-full overflow-hidden select-none touch-none cursor-ew-resize focus:outline-none focus-visible:ring-2 focus-visible:ring-[#64C8F0]"
-              >
-                {BEFORE_AFTER_CASES.map((item, idx) => {
-                  const isActive = idx === activeCaseIdx;
-                  return (
-                    <div
-                      key={item.id}
-                      aria-hidden={!isActive}
-                      className={`absolute inset-0 t-surface ${
-                        isActive
-                          ? 'opacity-100 z-10'
-                          : 'opacity-0 z-0 pointer-events-none'
-                      }`}
-                    >
-                      <img
-                        src={item.afterSrc}
-                        alt={item.afterAlt}
-                        draggable={false}
-                        referrerPolicy="no-referrer"
-                        className="h-full w-full object-cover"
-                      />
-                      <div
-                        className="absolute inset-0"
-                        style={{ clipPath: `inset(0 ${100 - sliderPct}% 0 0)` }}
-                      >
-                        <img
-                          src={item.beforeSrc}
-                          alt={item.beforeAlt}
-                          draggable={false}
-                          referrerPolicy="no-referrer"
-                          className="h-full w-full object-cover"
-                        />
-                      </div>
-                    </div>
-                  );
-                })}
-
+          <div
+            ref={stageRef}
+            role="slider"
+            tabIndex={0}
+            aria-label={`Before and after comparison for ${activeCase.title}`}
+            aria-valuemin={4}
+            aria-valuemax={96}
+            aria-valuenow={Math.round(sliderPct)}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUp}
+            onKeyDown={handleKeyDown}
+            className="relative aspect-[16/9] w-full overflow-hidden select-none touch-none cursor-ew-resize focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C25E2C]"
+          >
+            {BEFORE_AFTER_CASES.map((item, idx) => {
+              const isActive = idx === activeCaseIdx;
+              return (
                 <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-y-0 z-30 w-[2px] bg-gradient-to-b from-[#E0633C] via-[#F4F7FA] to-[#3AA7D6] shadow-[0_0_16px_rgba(100,200,240,0.45)]"
-                  style={{ left: `${sliderPct}%` }}
+                  key={item.id}
+                  aria-hidden={!isActive}
+                  className={`absolute inset-0 t-surface ${
+                    isActive
+                      ? 'opacity-100 z-10'
+                      : 'opacity-0 z-0 pointer-events-none'
+                  }`}
                 >
-                  <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full border border-white/40 bg-[#0A0E12]/80 text-[#F4F7FA] shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_10px_28px_rgba(0,0,0,0.5)] backdrop-blur-md">
-                    <MoveHorizontal className="h-4 w-4" />
+                  <img
+                    src={item.afterSrc}
+                    alt={item.afterAlt}
+                    draggable={false}
+                    referrerPolicy="no-referrer"
+                    className="h-full w-full object-cover"
+                  />
+                  <div
+                    className="absolute inset-0"
+                    style={{ clipPath: `inset(0 ${100 - sliderPct}% 0 0)` }}
+                  >
+                    <img
+                      src={item.beforeSrc}
+                      alt={item.beforeAlt}
+                      draggable={false}
+                      referrerPolicy="no-referrer"
+                      className="h-full w-full object-cover"
+                    />
                   </div>
                 </div>
-              </div>
+              );
+            })}
 
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-t border-[var(--border-hairline)] bg-[var(--bg-glass-track)] px-5 py-4 sm:px-6">
-                <p className="type-sm text-[var(--ink-secondary)]">{activeCase.caption}</p>
-                <div className="flex items-center gap-3 sm:w-48 shrink-0">
-                  <label
-                    htmlFor="ba-range"
-                    className="text-xs font-medium text-[var(--ink-secondary)]"
-                  >
-                    Slide
-                  </label>
-                  <input
-                    id="ba-range"
-                    type="range"
-                    min={4}
-                    max={96}
-                    value={Math.round(sliderPct)}
-                    onChange={(event) => setSliderPct(Number(event.target.value))}
-                    className="w-full accent-[#E0633C] cursor-pointer"
-                  />
-                </div>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 z-30 w-[2px] bg-[#18181B] shadow-[0_0_14px_rgba(24,24,27,0.45)]"
+              style={{ left: `${sliderPct}%` }}
+            >
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#C25E2C] bg-[#18181B]/95 text-[#F8F6F1] shadow-lg backdrop-blur-sm">
+                <MoveHorizontal className="h-4 w-4" />
               </div>
             </div>
           </div>
-        </OpticalReveal>
+
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] px-5 py-4 sm:px-6">
+            <p className="type-sm text-[var(--ink-secondary)]">{activeCase.caption}</p>
+            <div className="flex items-center gap-3 sm:w-48 shrink-0">
+              <label
+                htmlFor="ba-range"
+                className="text-xs font-medium text-[var(--ink-secondary)]"
+              >
+                Slide
+              </label>
+              <input
+                id="ba-range"
+                type="range"
+                min={4}
+                max={96}
+                value={Math.round(sliderPct)}
+                onChange={(event) => setSliderPct(Number(event.target.value))}
+                className="w-full accent-[#C25E2C] cursor-pointer"
+              />
+            </div>
+          </div>
+        </motion.div>
 
         <LiveDemoCatalogSection onOpenAllDemos={onOpenAllDemos} />
       </div>

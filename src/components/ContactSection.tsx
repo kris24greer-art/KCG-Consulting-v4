@@ -390,7 +390,7 @@ export function ContactSection({
                   <div
                     role="tablist"
                     aria-label="Inquiry type"
-                    className="apple-glass-track grid grid-cols-2 rounded-full p-1"
+                    className="grid grid-cols-2 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-1"
                   >
                     {(
                       [
@@ -406,7 +406,7 @@ export function ContactSection({
                           role="tab"
                           aria-selected={isSelected}
                           onClick={() => setInquiry(tab.id)}
-                          className={`relative rounded-full py-2.5 px-3 text-[13.5px] font-semibold t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#64C8F0] ${
+                          className={`relative rounded-full py-2.5 px-3 text-[13.5px] font-semibold t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C25E2C] ${
                             isSelected
                               ? 'text-[var(--btn-contrast-text)]'
                               : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -417,7 +417,7 @@ export function ContactSection({
                               layoutId="contact-tab-bubble"
                               transition={BUBBLE_SPRING}
                               aria-hidden="true"
-                              className="absolute inset-0 rounded-full bg-[var(--btn-contrast-bg)] shadow-[0_8px_20px_-10px_rgba(0,0,0,0.45)]"
+                              className="absolute inset-0 rounded-full bg-[var(--btn-contrast-bg)] shadow-[0_8px_20px_-10px_rgba(24,24,27,0.45)]"
                             />
                           )}
                           <span className="relative z-10">{tab.label}</span>
@@ -428,7 +428,7 @@ export function ContactSection({
 
                   {/* Dismissible Attached Plan Summary */}
                   {attachedSelection && (
-                    <div className="mt-5 flex items-start justify-between gap-3 rounded-2xl border border-[var(--border-glass)] bg-white/[0.04] px-4 py-3">
+                    <div className="mt-5 flex items-start justify-between gap-3 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-4 py-3">
                       <div className="text-[13px] leading-snug">
                         <span className="font-semibold text-[var(--accent-ink)] block text-xs">
                           Attached Plan
@@ -465,7 +465,7 @@ export function ContactSection({
                         value={businessName}
                         onChange={(e) => setBusinessName(e.target.value)}
                         placeholder="e.g. Rogue Valley Plumbing"
-                        className="apple-glass-input w-full rounded-xl px-3.5 py-2.5 text-[15px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
+                        className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-[15px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[#C25E2C] focus:outline-none focus:ring-2 focus:ring-[#C25E2C]/20 t-surface"
                       />
                     </div>
 
@@ -484,7 +484,7 @@ export function ContactSection({
                         value={ownerName}
                         onChange={(e) => setOwnerName(e.target.value)}
                         placeholder="First & last name"
-                        className="apple-glass-input w-full rounded-xl px-3.5 py-2.5 text-[15px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
+                        className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-[15px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[#C25E2C] focus:outline-none focus:ring-2 focus:ring-[#C25E2C]/20 t-surface"
                       />
                     </div>
 
@@ -503,7 +503,7 @@ export function ContactSection({
                         value={phone}
                         onChange={(e) => setPhone(formatPhoneInput(e.target.value))}
                         placeholder="(541) 555-0199"
-                        className="apple-glass-input w-full rounded-xl px-3.5 py-2.5 text-[15px] text-[var(--ink-primary)] font-mono-num placeholder:font-sans placeholder:text-[var(--ink-muted)] focus:outline-none"
+                        className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-[15px] text-[var(--ink-primary)] font-mono-num placeholder:font-sans placeholder:text-[var(--ink-muted)] focus:border-[#C25E2C] focus:outline-none focus:ring-2 focus:ring-[#C25E2C]/20 t-surface"
                       />
                     </div>
 
@@ -521,7 +521,7 @@ export function ContactSection({
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@yourbusiness.com"
-                        className="apple-glass-input w-full rounded-xl px-3.5 py-2.5 text-[15px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
+                        className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-[15px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[#C25E2C] focus:outline-none focus:ring-2 focus:ring-[#C25E2C]/20 t-surface"
                       />
                     </div>
                   </div>
@@ -541,7 +541,7 @@ export function ContactSection({
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       placeholder="Current website URL, services to highlight, or AI training goals..."
-                      className="apple-glass-input w-full rounded-xl px-3.5 py-2.5 text-[15px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none resize-y"
+                      className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-[15px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[#C25E2C] focus:outline-none focus:ring-2 focus:ring-[#C25E2C]/20 t-surface resize-y"
                     />
                   </div>
 
@@ -552,7 +552,7 @@ export function ContactSection({
                       type="checkbox"
                       checked={smsConsent}
                       onChange={(e) => setSmsConsent(e.target.checked)}
-                      className="mt-1 h-4 w-4 rounded border-[var(--border-hairline)] accent-[#E0633C] focus:ring-2 focus:ring-[#64C8F0]"
+                      className="mt-1 h-4 w-4 rounded border-[var(--border-hairline)] accent-[#C25E2C] focus:ring-2 focus:ring-[#C25E2C]"
                     />
                     <label
                       htmlFor="contact-sms-consent"
@@ -584,7 +584,7 @@ export function ContactSection({
                   {formError && (
                     <p
                       role="alert"
-                      className="mt-4 rounded-xl border border-[#E0633C]/45 bg-[#E0633C]/12 px-3.5 py-2.5 text-[13.5px] font-medium text-[var(--accent-ink)]"
+                      className="mt-4 rounded-xl border border-[#C25E2C]/45 bg-[#C25E2C]/10 px-3.5 py-2.5 text-[13.5px] font-medium text-[var(--accent-ink)]"
                     >
                       {formError}
                     </p>
@@ -594,10 +594,10 @@ export function ContactSection({
                     <motion.button
                       type="submit"
                       disabled={submitting}
-                      whileHover={prefersReduced ? undefined : { y: -2, scale: 1.03 }}
-                      whileTap={prefersReduced ? undefined : { scale: 0.98 }}
+                      whileHover={prefersReduced ? undefined : { y: -1, scale: 1.02 }}
+                      whileTap={prefersReduced ? undefined : { scale: 0.985 }}
                       transition={LIFT_SPRING}
-                      className="glass-sheen inline-flex items-center justify-center gap-2 rounded-full bg-[var(--accent-copper-btn)] px-7 py-3.5 text-[14.5px] font-semibold text-white hover:bg-[var(--accent-copper-hover)] disabled:opacity-60 t-surface shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_14px_32px_-12px_rgba(224,99,60,0.62)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#64C8F0]"
+                      className="glass-sheen inline-flex items-center justify-center gap-2 rounded-full bg-[#A84E22] px-7 py-3.5 text-[14.5px] font-semibold text-white hover:bg-[#8C3F1B] disabled:opacity-60 t-surface shadow-[0_14px_32px_-14px_rgba(168,78,34,0.62)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C25E2C]"
                     >
                       {submitting
                         ? 'Sending request...'
