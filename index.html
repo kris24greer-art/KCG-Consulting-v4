@@ -1,8 +1,33 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07080A" />
+    <meta name="color-scheme" content="dark light" />
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var theme = 'dark';
+        try {
+          var stored = window.localStorage.getItem('kcg_theme_v2');
+          if (stored === 'light' || stored === 'dark') {
+            theme = stored;
+          }
+        } catch (e) {
+          // Storage blocked — remain on Obsidian Dark default
+        }
+        root.classList.toggle('dark', theme === 'dark');
+        var schemeMeta = document.querySelector('meta[name="color-scheme"]');
+        if (schemeMeta) {
+          schemeMeta.setAttribute('content', theme);
+        }
+        var colorMeta = document.querySelector('meta[name="theme-color"]');
+        if (colorMeta) {
+          colorMeta.setAttribute('content', theme === 'dark' ? '#07080A' : '#F4F1EA');
+        }
+      })();
+    </script>
     <title>KCG Consulting | Websites That Earn the Call</title>
     <meta
       name="description"
@@ -21,7 +46,7 @@
     <meta property="og:url" content="https://kcgconsultingor.com/" />
     <meta
       property="og:image"
-      content="https://kcgconsultingor.com/images/hero-studio.webp"
+      content="https://kcgconsultingor.com/images/demos/roofing-siding-tier-2.webp"
     />
     <link
       rel="icon"
