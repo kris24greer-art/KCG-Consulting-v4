@@ -1,3 +1,4 @@
+import { ArrowUpRight } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 import { NAV_LINKS, SITE_CONFIG, type LegalTab } from '../data/kcgSiteData';
 
@@ -16,23 +17,23 @@ export function FooterSection({ onOpenOwnerHub, onOpenLegal }: FooterSectionProp
             <a href="#top" className="inline-flex items-center gap-3 group">
               <BrandMark variant="dark" className="h-9 w-9" />
               <div>
-                <span className="block font-editorial font-bold text-[20px] leading-none tracking-[-0.02em] text-[#F8F6F1]">
+                <span className="block font-display font-bold text-[19px] leading-none tracking-[-0.025em] text-[#F8F6F1]">
                   {SITE_CONFIG.name}
                 </span>
-                <span className="mt-1 block text-[12px] tracking-[0.06em] uppercase text-[var(--footer-muted)]">
-                  {SITE_CONFIG.region}
+                <span className="mt-1 block text-xs text-[var(--footer-muted)]">
+                  {SITE_CONFIG.city} · {SITE_CONFIG.region}
                 </span>
               </div>
             </a>
             <p className="mt-4 max-w-[360px] text-[14px] leading-relaxed text-[var(--footer-muted)]">
-              Custom websites, automatic missed-call text-back, and practical lead systems for
-              Southern Oregon local businesses.
+              Custom mobile-first websites, automatic 60-second missed-call text-back, and
+              practical AI team training crafted in Southern Oregon.
             </p>
           </div>
 
           {/* Navigation */}
           <div className="md:col-span-3">
-            <p className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[var(--footer-subtle)]">
+            <p className="text-xs font-semibold text-[var(--footer-subtle)]">
               Navigation
             </p>
             <ul className="mt-3.5 space-y-2.5">
@@ -40,18 +41,29 @@ export function FooterSection({ onOpenOwnerHub, onOpenLegal }: FooterSectionProp
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="text-[14px] font-medium text-[#F8F6F1]/85 hover:text-[#E07B47] transition-colors"
+                    target={link.external ? '_blank' : undefined}
+                    rel={link.external ? 'noopener noreferrer' : undefined}
+                    className="inline-flex items-center gap-1 text-[14px] font-medium text-[#F8F6F1]/85 hover:text-[#E07B47] transition-colors"
                   >
-                    {link.label}
+                    <span>{link.label}</span>
+                    {link.external && <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />}
                   </a>
                 </li>
               ))}
+              <li>
+                <a
+                  href="#/demos"
+                  className="text-[14px] font-medium text-[#F8F6F1]/85 hover:text-[#E07B47] transition-colors"
+                >
+                  Live Demo Catalog
+                </a>
+              </li>
             </ul>
           </div>
 
           {/* Direct contact */}
           <div className="md:col-span-4">
-            <p className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[var(--footer-subtle)]">
+            <p className="text-xs font-semibold text-[var(--footer-subtle)]">
               Direct Contact
             </p>
             <div className="mt-3.5 space-y-2.5 text-[14px]">
@@ -60,7 +72,7 @@ export function FooterSection({ onOpenOwnerHub, onOpenLegal }: FooterSectionProp
                   href={SITE_CONFIG.phoneHref}
                   className="font-mono-num font-medium text-[#F8F6F1] hover:text-[#E07B47] transition-colors"
                 >
-                  {SITE_CONFIG.phoneDisplay}
+                  {SITE_CONFIG.phoneDisplay} · Call or text
                 </a>
               </p>
               <p>
@@ -78,7 +90,7 @@ export function FooterSection({ onOpenOwnerHub, onOpenLegal }: FooterSectionProp
 
         {/* Bottom legal & utility bar */}
         <div className="pt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-[13px] text-[var(--footer-muted)]">
-          <p>© 2026 {SITE_CONFIG.name} · Built in {SITE_CONFIG.region}</p>
+          <p>© 2026 {SITE_CONFIG.name}</p>
           <div className="flex flex-wrap items-center gap-5">
             <button
               type="button"

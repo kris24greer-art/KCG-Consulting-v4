@@ -1,14 +1,13 @@
 import {
   CORE_TIERS,
-  OPTIONAL_ADD_ONS,
+  OPERATIONS_AUTOPILOT_ADDON,
   SITE_CONFIG,
   type CoreTierId,
   type LeadRecord,
 } from '../data/kcgSiteData';
 
 export interface SelectedAddOns {
-  aiConcierge: boolean;
-  crmHub: boolean;
+  operationsAutopilot: boolean;
 }
 
 export interface CalculatedPlanSummary {
@@ -34,22 +33,22 @@ export function calculatePlanSelection(
   const tier = CORE_TIERS[tierId];
   const baseSetup = tier.foundingSetup;
   const setupSavings = tier.standardSetup - tier.foundingSetup;
-  const conciergeSetup = addOns.aiConcierge ? OPTIONAL_ADD_ONS.aiConcierge.setupFee : 0;
-  const crmSetup = addOns.crmHub ? OPTIONAL_ADD_ONS.crmHub.setupFee : 0;
-  const setupTotal = baseSetup + conciergeSetup + crmSetup;
+  const autopilotSetup = addOns.operationsAutopilot
+    ? OPERATIONS_AUTOPILOT_ADDON.setupFee
+    : 0;
+  const setupTotal = baseSetup + autopilotSetup;
 
   const monthlyTotal =
     tier.monthlyRate +
-    (addOns.aiConcierge ? OPTIONAL_ADD_ONS.aiConcierge.monthlyRate : 0) +
-    (addOns.crmHub ? OPTIONAL_ADD_ONS.crmHub.monthlyRate : 0);
+    (addOns.operationsAutopilot ? OPERATIONS_AUTOPILOT_ADDON.monthlyRate : 0);
 
   const parts = [tier.shortName];
-  if (addOns.aiConcierge) parts.push('24/7 AI Receptionist');
-  if (addOns.crmHub) parts.push('Lead Pipeline & Two-Way Inbox');
+  if (addOns.operationsAutopilot) parts.push(OPERATIONS_AUTOPILOT_ADDON.name);
 
   const label = parts.join(' + ');
-  const summaryLine = `${label} · $${setupTotal.toLocaleString()} setup (Save $${setupSavings.toLocaleString()}) + $${monthlyTotal}/mo`;
-  const contract6MoValue = setupTotal + monthlyTotal * SITE_CONFIG.initialCommitmentMonths;
+  const summaryLine = `${label} · $${setupTotal.toLocaleString()} Founding setup (Save $${setupSavings.toLocaleString()}) · $${monthlyTotal}/mo`;
+  const contract6MoValue =
+    setupTotal + monthlyTotal * SITE_CONFIG.initialCommitmentMonths;
 
   return {
     setupTotal,
@@ -68,16 +67,25 @@ export function formatBusinessName(customName: string, fallbackName: string): st
 export function getFallbackConciergeReply(prompt: string): string {
   const normalized = prompt.toLowerCase();
   if (
+    /\bai\b/.test(normalized) ||
+    normalized.includes('train') ||
+    normalized.includes('sprint') ||
+    normalized.includes('advisory') ||
+    normalized.includes('guide')
+  ) {
+    return 'AI Team Training works with any existing website: Small Team (1–5 people) is $750 for the 1-Week AI Launch Sprint + $199/mo Monthly AI Advisory; Growing Team (6–15) is $1,495 + $349/mo; Larger (16+) starts at $2,495 + $595/mo. Active Tier 2 or Tier 3 Website clients get $250 off the Launch Sprint and Small Team Advisory for $149/mo.';
+  }
+  if (
     normalized.includes('founding') ||
     normalized.includes('price') ||
     normalized.includes('cost') ||
     normalized.includes('add-on') ||
-    normalized.includes('crm') ||
+    normalized.includes('autopilot') ||
     normalized.includes('pipeline') ||
     normalized.includes('inbox') ||
-    normalized.includes('receptionist')
+    normalized.includes('crm')
   ) {
-    return 'We currently have 5 Founding Local Partner spots open: Tier 1 Essential Website is $495 setup (save $800) + $149/mo, Tier 2 Growth & Lead-Capture is $995 setup (save $1,000) + $349/mo, and Tier 3 Full Local Authority starts at $2,995 setup (save $1,000) + from $895/mo. Optional add-ons are the 24/7 AI Receptionist ($400 setup + $99/mo) and Lead Pipeline & Two-Way Inbox ($500 setup + $149/mo).';
+    return 'Founding Local Partner Rates (5 shared spots total): Tier 1 Essential Website is $495 setup (save $800) + $149/mo, Tier 2 Growth & Lead-Capture is $995 setup (save $1,000) + $349/mo, and Tier 3 Full Local Authority starts at $2,995 setup (save $1,000) + from $895/mo. Optional Operations Autopilot adds +$500 setup and +$149/mo (e.g., Tier 2 + Operations Autopilot is $1,495 Founding setup and $498/mo).';
   }
   if (
     normalized.includes('fast') ||
@@ -85,14 +93,15 @@ export function getFallbackConciergeReply(prompt: string): string {
     normalized.includes('live') ||
     normalized.includes('long')
   ) {
-    return 'Most Tier 1 and Tier 2 websites launch within 5 to 7 business days once we have your logo, photos, and business details. Tier 2 US carrier SMS registration typically clears in 5 to 14 business days.';
+    return 'Most Tier 1 and Tier 2 websites launch in 5 to 7 business days once we have your logo, photos, and business details. Tier 2 US carrier A2P 10DLC SMS registration typically clears in 5 to 14 business days.';
   }
   if (
     normalized.includes('own') ||
     normalized.includes('cancel') ||
-    normalized.includes('term')
+    normalized.includes('term') ||
+    normalized.includes('buyout')
   ) {
-    return 'You own 100% of your domain, logo, and photos from Day 1. Core plans carry a simple 6-month initial term, then roll month-to-month with 30 days notice.';
+    return 'You own 100% of your domain, logo, and photos from Day 1. Core plans have a simple 6-month initial term, then roll month-to-month with 30 days notice. Optional static code buyout is $1,750 after Month 6, or $0 after 24 months.';
   }
   if (
     normalized.includes('60') ||
@@ -102,9 +111,9 @@ export function getFallbackConciergeReply(prompt: string): string {
     normalized.includes('text') ||
     normalized.includes('robot')
   ) {
-    return 'Tier 2 Growth & Lead-Capture includes Instant Lead Reply: an automatic "got your request" email/SMS plus 1–2 polite quote nudges with no dashboard to manage (standard SMS opt-in consent applies), and every lead summary goes straight to your email or CRM. We never put daytime voice robots on your phone line.';
+    return 'Instant Lead Reply (included in Tier 2) sends an automatic verified local text within 60 seconds when you miss a call or receive a web inquiry, alerts your cell immediately, sends 1–2 polite quote nudges, and follows up post-job with a 1-tap Google review request. Zero daytime voice robots.';
   }
-  return `Happy to help. You can compare all plans right in the Pricing section, or call or text Kris directly at ${SITE_CONFIG.phoneDisplay} for a quick live walkthrough.`;
+  return `Happy to help. You can compare Websites and AI Team Training right in the Pricing section, or call or text Kris directly at ${SITE_CONFIG.phoneDisplay}.`;
 }
 
 const ANALYTICS_KEY = 'kcg_site_analytics_v1';

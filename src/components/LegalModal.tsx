@@ -140,6 +140,7 @@ export function LegalModal({ openTab, theme, onChangeTab, onClose }: LegalModalP
                 <p className="mt-1">
                   Clients retain 100% ownership of their domain names, logos, photographs, and
                   business accounts from Day 1. KCG Consulting never holds client domains hostage.
+                  Optional static code buyout is $1,750 after Month 6, and $0 after 24 months.
                 </p>
               </div>
               <div>
@@ -147,10 +148,10 @@ export function LegalModal({ openTab, theme, onChangeTab, onClose }: LegalModalP
                   2. Service Terms &amp; Billing
                 </h3>
                 <p className="mt-1">
-                  Core managed plans (Tier 1 and Tier 2) include an initial 6-month service term
-                  to cover design, build, hosting, and onboarding, followed by month-to-month
-                  billing cancelable with 30 days written notice. Tier 3 Full Suite Overhauls follow
-                  a written scope and milestone schedule.
+                  Core managed website plans (Tier 1 and Tier 2) include a simple 6-month initial
+                  service term to cover custom design, build, hosting, and onboarding, followed by
+                  month-to-month billing cancelable with 30 days written notice. Tier 3 builds and
+                  AI Team Training follow their written scope and schedule.
                 </p>
               </div>
               <div>

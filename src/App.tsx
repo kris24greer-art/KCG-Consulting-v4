@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { MotionConfig } from 'framer-motion';
 import {
   type AgentPrefill,
   type LeadRecord,
@@ -12,12 +13,12 @@ import {
   trackSiteEvent,
 } from './utils/siteLogic';
 import { AboutFaqSection } from './components/AboutFaqSection';
+import { CapabilitiesBentoSection } from './components/CapabilitiesBentoSection';
 import { ConciergeWidget } from './components/ConciergeWidget';
 import { ContactSection } from './components/ContactSection';
 import { DemosPageView } from './components/DemosPageView';
 import { FooterSection } from './components/FooterSection';
 import { HeroSection } from './components/HeroSection';
-import { LeadLossAndAgentSection } from './components/LeadLossAndAgentSection';
 import { LegalModal } from './components/LegalModal';
 import { OwnerHubModal } from './components/OwnerHubModal';
 import { PricingSection } from './components/PricingSection';
@@ -141,49 +142,49 @@ export default function App() {
     }, 40);
   };
 
-  if (isDemosPage) {
-    return (
-      <DemosPageView
-        theme={theme}
-        onToggleTheme={toggleTheme}
-        onBackHome={closeDemosPage}
-      />
-    );
-  }
-
   return (
-    <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--ink-primary)] t-surface">
-      <HeroSection theme={theme} onToggleTheme={toggleTheme} />
-      <main>
-        <LeadLossAndAgentSection />
-        <SelectedWorkSection onOpenAllDemos={openDemosPage} />
-        <PricingSection onSelectPlan={handleSelectPlan} />
-        <AboutFaqSection />
-        <ContactSection
-          attachedSelection={attachedSelection}
-          agentPrefill={agentPrefill}
-          focusNonce={focusNonce}
-          onDismissSelection={() => setAttachedSelection(null)}
-          onNewLeadRecorded={handleLeadRecorded}
-          onOpenLegal={(tab) => setLegalTab(tab)}
+    <MotionConfig reducedMotion="user">
+      {isDemosPage ? (
+        <DemosPageView
+          theme={theme}
+          onToggleTheme={toggleTheme}
+          onBackHome={closeDemosPage}
         />
-      </main>
-      <FooterSection
-        onOpenOwnerHub={() => setOwnerHubOpen(true)}
-        onOpenLegal={(tab) => setLegalTab(tab)}
-      />
-      <ConciergeWidget onJumpToContact={handleConciergeJump} />
-      <LegalModal
-        openTab={legalTab}
-        theme={theme}
-        onChangeTab={(tab) => setLegalTab(tab)}
-        onClose={() => setLegalTab(null)}
-      />
-      <OwnerHubModal
-        open={ownerHubOpen}
-        theme={theme}
-        onClose={() => setOwnerHubOpen(false)}
-      />
-    </div>
+      ) : (
+        <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--ink-primary)] t-surface">
+          <HeroSection theme={theme} onToggleTheme={toggleTheme} />
+          <main>
+            <CapabilitiesBentoSection />
+            <SelectedWorkSection onOpenAllDemos={openDemosPage} />
+            <PricingSection onSelectPlan={handleSelectPlan} />
+            <AboutFaqSection />
+            <ContactSection
+              attachedSelection={attachedSelection}
+              agentPrefill={agentPrefill}
+              focusNonce={focusNonce}
+              onDismissSelection={() => setAttachedSelection(null)}
+              onNewLeadRecorded={handleLeadRecorded}
+              onOpenLegal={(tab) => setLegalTab(tab)}
+            />
+          </main>
+          <FooterSection
+            onOpenOwnerHub={() => setOwnerHubOpen(true)}
+            onOpenLegal={(tab) => setLegalTab(tab)}
+          />
+          <ConciergeWidget onJumpToContact={handleConciergeJump} />
+          <LegalModal
+            openTab={legalTab}
+            theme={theme}
+            onChangeTab={(tab) => setLegalTab(tab)}
+            onClose={() => setLegalTab(null)}
+          />
+          <OwnerHubModal
+            open={ownerHubOpen}
+            theme={theme}
+            onClose={() => setOwnerHubOpen(false)}
+          />
+        </div>
+      )}
+    </MotionConfig>
   );
 }

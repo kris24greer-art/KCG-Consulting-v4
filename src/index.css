@@ -1,18 +1,24 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   /* 60% Base Surfaces (Warm Alabaster Light) */
   --bg-canvas: #f8f6f1;
   --bg-surface: #ffffff;
-  --bg-subtle: #f3efe8;
-  --bg-header: rgba(248, 246, 241, 0.94);
+  --bg-subtle: #f2ede4;
+  --bg-header: rgba(248, 246, 241, 0.72);
+  --bg-glass: rgba(255, 255, 255, 0.68);
+  --bg-glass-strong: rgba(255, 255, 255, 0.84);
   --border-hairline: #e5e0d8;
+  --border-glass: rgba(255, 255, 255, 0.78);
   --border-strong: #18181b;
 
-  /* 30% Structure & Typography (Deep Graphite Charcoal) */
+  /* 30% Structure & Typography (Deep Graphite Charcoal + Refined Slate) */
   --ink-primary: #18181b;
   --ink-secondary: #52525b;
-  --ink-muted: #63636d;
+  --ink-muted: #5c5c66;
+  --slate-accent: #334155;
+  --slate-tint: rgba(51, 65, 85, 0.08);
   --btn-contrast-bg: #18181b;
   --btn-contrast-text: #f8f6f1;
   --footer-bg: #18181b;
@@ -20,34 +26,41 @@
   --footer-muted: #d4d4d8;
   --footer-subtle: #a1a1aa;
 
-  /* 10% Strictly Isolated Action Accent (Terracotta Copper) */
+  /* 10% Strictly Isolated Action Accent (Terracotta Copper — WCAG AA verified) */
   --accent-copper: #c25e2c;
-  --accent-copper-hover: #a84e22;
+  --accent-copper-btn: #a84e22;
+  --accent-copper-hover: #8c3f1b;
   --accent-ink: #9e441a;
 
-  --card-shadow: 0 22px 54px -18px rgba(24, 24, 27, 0.12);
-  --card-shadow-sm: 0 14px 36px -22px rgba(24, 24, 27, 0.14);
+  --card-shadow: 0 24px 60px -24px rgba(24, 24, 27, 0.12), 0 4px 18px -8px rgba(24, 24, 27, 0.05);
+  --card-shadow-sm: 0 14px 36px -22px rgba(24, 24, 27, 0.12);
+  --glass-shadow: 0 16px 44px -18px rgba(24, 24, 27, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85);
 
-  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
-  --font-body: "Inter", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   color-scheme: light;
 }
 
 html.dark {
-  /* 60% Base Surfaces (Warm Editorial Charcoal Dark — Zero Green) */
+  /* 60% Base Surfaces (Warm Editorial Charcoal Dark) */
   --bg-canvas: #121214;
   --bg-surface: #1a1a1e;
-  --bg-subtle: #232328;
-  --bg-header: rgba(18, 18, 20, 0.94);
-  --border-hairline: #2d2d34;
+  --bg-subtle: #232329;
+  --bg-header: rgba(18, 18, 20, 0.72);
+  --bg-glass: rgba(28, 28, 34, 0.66);
+  --bg-glass-strong: rgba(28, 28, 34, 0.86);
+  --border-hairline: #2d2d35;
+  --border-glass: rgba(255, 255, 255, 0.12);
   --border-strong: #f8f6f1;
 
   /* 30% Structure & Typography (Warm Alabaster Ink) */
   --ink-primary: #f8f6f1;
   --ink-secondary: #c7c4bc;
-  --ink-muted: #9e9b93;
+  --ink-muted: #a3a098;
+  --slate-accent: #cbd5e1;
+  --slate-tint: rgba(148, 163, 184, 0.12);
   --btn-contrast-bg: #f8f6f1;
   --btn-contrast-text: #18181b;
   --footer-bg: #0c0c0e;
@@ -57,11 +70,13 @@ html.dark {
 
   /* 10% Strictly Isolated Action Accent */
   --accent-copper: #c25e2c;
-  --accent-copper-hover: #a84e22;
+  --accent-copper-btn: #a84e22;
+  --accent-copper-hover: #8c3f1b;
   --accent-ink: #e07b47;
 
-  --card-shadow: 0 22px 54px -18px rgba(0, 0, 0, 0.55);
+  --card-shadow: 0 24px 60px -22px rgba(0, 0, 0, 0.55);
   --card-shadow-sm: 0 14px 36px -20px rgba(0, 0, 0, 0.45);
+  --glass-shadow: 0 18px 46px -18px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   color-scheme: dark;
 }
 
@@ -81,12 +96,12 @@ body {
   margin: 0;
   overflow-x: clip;
   transition:
-    background-color 0.22s var(--ease-out-expo),
-    color 0.22s var(--ease-out-expo);
+    background-color 0.24s var(--ease-out-expo),
+    color 0.24s var(--ease-out-expo);
 }
 
 section[id] {
-  scroll-margin-top: 84px;
+  scroll-margin-top: 96px;
 }
 
 .font-display,
@@ -109,16 +124,16 @@ section[id] {
 
 .type-heading {
   font-family: var(--font-display);
-  letter-spacing: -0.02em;
-  font-size: clamp(2rem, 3.3vw, 2.85rem);
+  letter-spacing: -0.03em;
+  font-size: clamp(2rem, 3.3vw, 2.95rem);
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.08;
   text-wrap: balance;
 }
 
 .type-subhead {
   font-family: var(--font-body);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.4;
@@ -137,12 +152,120 @@ section[id] {
   line-height: 1.55;
 }
 
+/* Transparent Frosted Glass Surfaces */
+.glass-nav {
+  background: var(--bg-header);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid var(--border-glass);
+  box-shadow:
+    0 14px 38px -18px rgba(24, 24, 27, 0.14),
+    0 0 0 1px var(--border-hairline),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+html.dark .glass-nav {
+  box-shadow:
+    0 18px 44px -18px rgba(0, 0, 0, 0.6),
+    0 0 0 1px var(--border-hairline),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.glass-panel {
+  background: var(--bg-glass);
+  backdrop-filter: blur(20px) saturate(155%);
+  -webkit-backdrop-filter: blur(20px) saturate(155%);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-drawer {
+  background: var(--bg-glass-strong);
+  backdrop-filter: blur(24px) saturate(165%);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--glass-shadow);
+}
+
+/* Specular Glass Sheen Sweep on Hover */
+.glass-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    112deg,
+    transparent 24%,
+    rgba(255, 255, 255, 0.24) 48%,
+    rgba(255, 255, 255, 0.06) 56%,
+    transparent 74%
+  );
+  transform: translateX(-125%);
+  transition: transform 0.62s var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.glass-sheen:hover::after {
+  transform: translateX(125%);
+}
+
+/* Ambient Glass Bubble Drift (GPU-only transform/opacity) */
+@keyframes kcgBubbleFloatA {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -22px, 0) scale(1.045);
+  }
+}
+
+@keyframes kcgBubbleFloatB {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-20px, 16px, 0) scale(0.96);
+  }
+}
+
+@keyframes kcgBubbleFloatC {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(12px, 20px, 0) scale(1.03);
+  }
+}
+
+.bubble-drift-a {
+  animation: kcgBubbleFloatA 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.bubble-drift-b {
+  animation: kcgBubbleFloatB 20s ease-in-out infinite;
+  will-change: transform;
+}
+
+.bubble-drift-c {
+  animation: kcgBubbleFloatC 18s ease-in-out infinite;
+  will-change: transform;
+}
+
 .t-surface {
   transition:
     background-color 0.18s var(--ease-out-expo),
     border-color 0.18s var(--ease-out-expo),
     color 0.18s var(--ease-out-expo),
-    opacity 0.18s var(--ease-out-expo);
+    opacity 0.18s var(--ease-out-expo),
+    box-shadow 0.22s var(--ease-out-expo);
 }
 
 .t-transform {
@@ -157,7 +280,13 @@ section[id] {
   }
   body,
   .t-surface,
-  .t-transform {
+  .t-transform,
+  .glass-sheen::after {
     transition: none;
+  }
+  .bubble-drift-a,
+  .bubble-drift-b,
+  .bubble-drift-c {
+    animation: none;
   }
 }
