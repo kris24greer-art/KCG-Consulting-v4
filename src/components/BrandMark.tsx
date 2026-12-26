@@ -1,57 +1,64 @@
+import type { ReactNode } from 'react';
+
 interface BrandMarkProps {
   className?: string;
+  /** Optional swappable icon mark slot so a final icon mark can be dropped in later. */
+  iconSlot?: ReactNode;
   variant?: 'light' | 'dark';
 }
 
+/**
+ * Refined typographic "KCG Consulting" SVG wordmark slot.
+ * Built so a final custom icon mark can be dropped into `iconSlot` without layout changes.
+ */
 export function BrandMark({
-  className = 'h-8 w-8',
-  variant = 'light',
+  className = '',
+  iconSlot,
 }: BrandMarkProps) {
-  const isDark = variant === 'dark';
-  const strokePrimary = isDark ? '#F4F6F8' : '#141619';
-  const frameClasses = isDark
-    ? 'border-white/15 bg-[#0A0E12]'
-    : 'border-[rgba(20,22,25,0.14)] bg-[#FAF8F4]';
-
   return (
-    <svg
-      viewBox="0 0 64 64"
-      fill="none"
-      aria-hidden="true"
-      className={`${className} shrink-0 rounded-md border ${frameClasses}`}
-    >
-      {/* Interlocking geometric KCG monogram — balanced for 32px+ legibility */}
-      {/* K vertical stem & upper diagonal */}
-      <path
-        d="M11 18v28M11 32l11-14"
-        stroke={strokePrimary}
-        strokeWidth="3.5"
-        strokeLinecap="square"
-        strokeLinejoin="miter"
-      />
-      {/* Single Terracotta Copper #C25E2C accent stroke: K lower diagonal into crisp architectural rule */}
-      <path
-        d="M15.5 28.5L23.5 46H53"
-        stroke="#C25E2C"
-        strokeWidth="3.5"
-        strokeLinecap="square"
-        strokeLinejoin="miter"
-      />
-      {/* Clean geometric C */}
-      <path
-        d="M36 21.5a9.5 9.5 0 1 0 0 16"
-        stroke={strokePrimary}
-        strokeWidth="3.5"
-        strokeLinecap="square"
-      />
-      {/* Clean geometric G */}
-      <path
-        d="M52.5 21.5a9.5 9.5 0 1 0 0 16v-7.5h-6.5"
-        stroke={strokePrimary}
-        strokeWidth="3.5"
-        strokeLinecap="square"
-        strokeLinejoin="miter"
-      />
-    </svg>
+    <span className={`inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 ${className}`}>
+      {iconSlot && <span className="inline-flex shrink-0">{iconSlot}</span>}
+      <svg
+        viewBox="0 0 198 28"
+        fill="none"
+        role="img"
+        aria-label="KCG Consulting"
+        className="h-[22px] w-auto sm:h-[24px] shrink-0"
+      >
+        <text
+          x="0"
+          y="21"
+          fontFamily='"Cormorant Garamond", Georgia, "Times New Roman", serif'
+          fontSize="24"
+          fontWeight="600"
+          letterSpacing="0.06em"
+          fill="#1E1B18"
+        >
+          KCG
+        </text>
+        <line
+          x1="67"
+          y1="6"
+          x2="67"
+          y2="22"
+          stroke="#8C7260"
+          strokeWidth="1.25"
+        />
+        <text
+          x="78"
+          y="18.5"
+          fontFamily='"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif'
+          fontSize="12"
+          fontWeight="500"
+          letterSpacing="0.16em"
+          fill="#564F47"
+        >
+          CONSULTING
+        </text>
+      </svg>
+    </span>
   );
 }
+
+export const KcgWordmark = BrandMark;
+export default BrandMark;

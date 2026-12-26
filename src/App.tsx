@@ -5,7 +5,6 @@ import {
   type LeadRecord,
   type LegalTab,
   type PlanSelection,
-  type ThemeMode,
 } from './data/kcgSiteData';
 import {
   persistLeadLocally,
@@ -13,7 +12,6 @@ import {
   trackSiteEvent,
 } from './utils/siteLogic';
 import { AboutFaqSection } from './components/AboutFaqSection';
-import { BusinessCaseSection } from './components/BusinessCaseSection';
 import { CapabilitiesBentoSection } from './components/CapabilitiesBentoSection';
 import { ConciergeWidget } from './components/ConciergeWidget';
 import { ContactSection } from './components/ContactSection';
@@ -21,27 +19,12 @@ import { DemosPageView } from './components/DemosPageView';
 import { FooterSection } from './components/FooterSection';
 import { HeroSection } from './components/HeroSection';
 import { LegalModal } from './components/LegalModal';
-import { MotionFramesShowcase } from './components/MotionFramesShowcase';
 import { OwnerHubModal } from './components/OwnerHubModal';
 import { PricingSection } from './components/PricingSection';
 import { SelectedWorkSection } from './components/SelectedWorkSection';
 import { isDemosRoute } from './utils/demoCatalog';
 
-const THEME_STORAGE_KEY = 'kcg_theme_v2';
-
-function getInitialTheme(): ThemeMode {
-  if (typeof window === 'undefined') return 'dark';
-  try {
-    const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
-    if (saved === 'dark' || saved === 'light') return saved;
-  } catch {
-    // Ignore storage read errors
-  }
-  return 'dark';
-}
-
 export default function App() {
-  const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
   const [attachedSelection, setAttachedSelection] =
     useState<PlanSelection | null>(null);
   const [agentPrefill, setAgentPrefill] = useState<AgentPrefill | null>(null);
@@ -57,6 +40,18 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    document.documentElement.classList.remove('dark');
+    const colorMeta = document.querySelector('meta[name="theme-color"]');
+    if (colorMeta) {
+      colorMeta.setAttribute('content', '#F5F0EB');
+    }
+    const schemeMeta = document.querySelector('meta[name="color-scheme"]');
+    if (schemeMeta) {
+      schemeMeta.setAttribute('content', 'light');
+    }
+  }, []);
+
+  useEffect(() => {
     const syncRoute = () => {
       setIsDemosPage(isDemosRoute(window.location));
     };
@@ -67,26 +62,6 @@ export default function App() {
       window.removeEventListener('popstate', syncRoute);
     };
   }, []);
-
-  useEffect(() => {
-    const root = document.documentElement;
-    root.classList.toggle('dark', theme === 'dark');
-
-    const colorMeta = document.querySelector('meta[name="theme-color"]');
-    if (colorMeta) {
-      colorMeta.setAttribute('content', theme === 'dark' ? '#07080A' : '#F4F1EA');
-    }
-    const schemeMeta = document.querySelector('meta[name="color-scheme"]');
-    if (schemeMeta) {
-      schemeMeta.setAttribute('content', theme);
-    }
-
-    try {
-      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
-    } catch {
-      // Ignore storage write errors
-    }
-  }, [theme]);
 
   useEffect(() => {
     const handleShortcut = (event: KeyboardEvent) => {
@@ -102,10 +77,6 @@ export default function App() {
     window.addEventListener('keydown', handleShortcut);
     return () => window.removeEventListener('keydown', handleShortcut);
   }, []);
-
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-  };
 
   const scrollToContact = () => {
     setFocusNonce((prev) => prev + 1);
@@ -158,18 +129,16 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       {isDemosPage ? (
         <DemosPageView
-          theme={theme}
-          onToggleTheme={toggleTheme}
+          theme="light"
+          onToggleTheme={() => {}}
           onBackHome={closeDemosPage}
         />
       ) : (
-        <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--ink-primary)] t-surface">
-          <HeroSection theme={theme} onToggleTheme={toggleTheme} />
+        <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
+          <HeroSection />
           <main>
-            <MotionFramesShowcase theme={theme} />
             <CapabilitiesBentoSection />
             <SelectedWorkSection onOpenAllDemos={openDemosPage} />
-            <BusinessCaseSection />
             <PricingSection onSelectPlan={handleSelectPlan} />
             <AboutFaqSection />
             <ContactSection
@@ -188,13 +157,13 @@ export default function App() {
           <ConciergeWidget onJumpToContact={handleConciergeJump} />
           <LegalModal
             openTab={legalTab}
-            theme={theme}
+            theme="light"
             onChangeTab={(tab) => setLegalTab(tab)}
             onClose={() => setLegalTab(null)}
           />
           <OwnerHubModal
             open={ownerHubOpen}
-            theme={theme}
+            theme="light"
             onClose={() => setOwnerHubOpen(false)}
           />
         </div>

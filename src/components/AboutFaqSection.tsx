@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ChevronDown, Phone } from 'lucide-react';
 import { FAQ_ITEMS, SITE_CONFIG } from '../data/kcgSiteData';
+import { GlassCard } from './GlassCard';
 import {
   EditorialReveal,
   HairlineDraw,
@@ -20,23 +21,23 @@ export function AboutFaqSection() {
   return (
     <section
       id="about"
-      className="bg-[var(--bg-surface)] border-b border-[var(--border-hairline)] py-20 sm:py-28 scroll-mt-20 t-surface"
+      className="bg-[var(--bg-canvas)] border-b border-[var(--border-hairline)] py-20 sm:py-28 scroll-mt-20"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        {/* 05 · Who You Work With */}
+        {/* Meet Kris & Charlie's KCG Story */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
           <div className="lg:col-span-5">
             <motion.figure
-              initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 20 }}
+              initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.65, ease: KCG_EASE }}
-              className="glass-panel rounded-[26px] p-2.5"
+              className="glass-panel rounded-[28px] p-3"
             >
-              <div className="aspect-[4/5] w-full overflow-hidden rounded-[20px] bg-[var(--bg-subtle)]">
+              <div className="aspect-[4/5] w-full overflow-hidden rounded-[22px] bg-[var(--bg-subtle)]">
                 <img
                   src={SITE_CONFIG.founderPhotoSrc}
-                  alt={`${SITE_CONFIG.founder}, Founder of ${SITE_CONFIG.name} in ${SITE_CONFIG.city}, ${SITE_CONFIG.region}`}
+                  alt={`${SITE_CONFIG.founder}, Founder of ${SITE_CONFIG.name} in ${SITE_CONFIG.city}, Oregon`}
                   referrerPolicy="no-referrer"
                   className="h-full w-full object-cover object-[50%_14%]"
                 />
@@ -46,7 +47,7 @@ export function AboutFaqSection() {
                   {SITE_CONFIG.founder} · Founder
                 </span>
                 <span className="font-mono-num text-[var(--ink-muted)]">
-                  {SITE_CONFIG.city}, OR
+                  Central Point, OR
                 </span>
               </figcaption>
             </motion.figure>
@@ -54,54 +55,56 @@ export function AboutFaqSection() {
 
           <div className="lg:col-span-7">
             <SectionIndexHeader
-              index="(06) —"
+              index="04"
               label="Who You Work With"
               className="mb-4"
             />
             <EditorialReveal>
               <h2 className="type-heading text-[var(--ink-primary)]">
-                One local partner. Handshake values. Plain talk.
+                Plain-English honesty. Handshake trust.
               </h2>
             </EditorialReveal>
 
             <div className="mt-6 space-y-4 text-[16px] leading-[1.72] text-[var(--ink-secondary)]">
               <p>
-                Based in {SITE_CONFIG.city} in the heart of {SITE_CONFIG.region}, KCG Consulting
-                was built for local owners who want a website and lead system that earns its
-                keep—without agency retainers, bloated software bundles, or tech jargon.
+                <span className="font-semibold text-[var(--ink-primary)]">KCG Consulting</span>{' '}
+                stands for <span className="font-semibold text-[var(--ink-primary)]">Kris &amp; Charlie Greer</span>.
+                Founded in Central Point, Oregon — serving Southern Oregon and the Rogue Valley
+                while expanding statewide — KCG was built on Mississippi roots, plain-English
+                honesty, and treating every local business owner like a neighbor.
               </p>
               <p>
-                You work directly with Kris from kickoff through every update. Need a new job
-                photo posted, seasonal hours adjusted, or a workflow tuned for your crew? Send a
-                quick text or call directly—instead of filing support tickets with an out-of-state
-                agency.
+                We aren&apos;t a loud agency full of buzzwords or high-pressure pitches. Whether we
+                are training your crew to save hours each week with practical AI or building a fast
+                website that catches missed calls, you work directly with Kris from the first
+                conversation onward.
               </p>
             </div>
 
             <div className="mt-8 pt-6 border-t border-[var(--border-hairline)] grid grid-cols-1 sm:grid-cols-3 gap-5">
               <div>
-                <p className="font-display font-bold text-lg text-[var(--ink-primary)]">
-                  Local roots
+                <p className="font-display text-2xl font-semibold text-[var(--ink-primary)]">
+                  Central Point, OR
                 </p>
-                <p className="mt-1 text-[13.5px] text-[var(--ink-secondary)]">
-                  {SITE_CONFIG.city} &amp; {SITE_CONFIG.region} trades, clinics, and offices.
-                </p>
-              </div>
-              <div>
-                <p className="font-display font-bold text-lg text-[var(--ink-primary)]">
-                  Direct line
-                </p>
-                <p className="mt-1 text-[13.5px] text-[var(--ink-secondary)]">
-                  Text or call Kris straight—zero ticket queues or call centers.
+                <p className="mt-1 text-[13px] text-[var(--ink-secondary)]">
+                  Southern Oregon roots, serving statewide.
                 </p>
               </div>
               <div>
-                <p className="font-display font-bold text-lg text-[var(--ink-primary)]">
-                  Call or text
+                <p className="font-display text-2xl font-semibold text-[var(--ink-primary)]">
+                  @kcgconsultingor
+                </p>
+                <p className="mt-1 text-[13px] text-[var(--ink-secondary)]">
+                  Plain-English tips for local owners.
+                </p>
+              </div>
+              <div>
+                <p className="font-display text-2xl font-semibold text-[var(--ink-primary)]">
+                  Direct Line
                 </p>
                 <a
                   href={SITE_CONFIG.phoneHref}
-                  className="mt-1 inline-flex items-center gap-1.5 text-[13.5px] font-semibold font-mono-num text-[var(--accent-ink)] hover:underline"
+                  className="mt-1 inline-flex items-center gap-1.5 text-[13px] font-semibold font-mono-num text-[var(--accent-mocha-deep)] hover:underline whitespace-nowrap"
                 >
                   <Phone className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{SITE_CONFIG.phoneDisplay}</span>
@@ -111,95 +114,81 @@ export function AboutFaqSection() {
           </div>
         </div>
 
-        {/* 07 · Common Questions (Hairline-Ruled Editorial Accordion) */}
+        {/* Common Questions */}
         <div id="faq" className="mt-20 pt-16 scroll-mt-24">
           <HairlineDraw className="mb-14" />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             <div className="lg:col-span-4">
               <SectionIndexHeader
-                index="(07) —"
+                index="05"
                 label="Common Questions"
                 className="mb-4"
               />
-              <EditorialReveal>
-                <h2 className="type-heading text-[var(--ink-primary)]">
-                  Straight answers before we start.
-                </h2>
-              </EditorialReveal>
-              <p className="mt-3 type-sm text-[var(--ink-secondary)]">
-                Clear timelines, domain ownership, and what happens after launch—no fine-print
-                surprises.
+              <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-[-0.02em] leading-[1.08] text-[var(--ink-primary)]">
+                Straight answers before we talk.
+              </h2>
+              <p className="mt-3 text-[14.5px] leading-relaxed text-[var(--ink-secondary)]">
+                Have something specific about your business? Text or call{' '}
+                <a
+                  href={SITE_CONFIG.phoneHref}
+                  className="font-semibold text-[var(--accent-mocha-deep)] hover:underline font-mono-num whitespace-nowrap"
+                >
+                  {SITE_CONFIG.phoneDisplay}
+                </a>
+                .
               </p>
             </div>
 
-            <div className="lg:col-span-8">
-              <div className="border-t border-[var(--border-hairline)] divide-y divide-[var(--border-hairline)]">
+            <GlassCard variant="panel" className="lg:col-span-8 p-2 sm:p-4">
+              <dl className="divide-y divide-[var(--border-hairline)]">
                 {FAQ_ITEMS.map((item, idx) => {
                   const isOpen = openIndex === idx;
-                  const panelId = `faq-panel-${idx}`;
+                  const answerId = `faq-answer-${idx}`;
+
                   return (
-                    <div key={item.question} className="py-5">
-                      <button
-                        type="button"
-                        aria-expanded={isOpen}
-                        aria-controls={panelId}
-                        onClick={() => toggleItem(idx)}
-                        className="w-full flex items-start justify-between gap-4 text-left py-1 rounded-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C25E2C] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-surface)] group"
-                      >
-                        <div className="flex items-baseline gap-3.5">
-                          <span className="font-mono-num text-xs font-semibold text-[var(--accent-ink)] shrink-0">
-                            0{idx + 1}
-                          </span>
-                          <span className="text-[16px] sm:text-[17.5px] font-semibold leading-snug text-[var(--ink-primary)] group-hover:text-[var(--accent-ink)] t-surface">
+                    <div key={item.question} className="px-4 py-4 sm:px-5 sm:py-5">
+                      <dt>
+                        <button
+                          type="button"
+                          aria-expanded={isOpen}
+                          aria-controls={answerId}
+                          onClick={() => toggleItem(idx)}
+                          className="w-full flex items-start justify-between gap-4 text-left py-1 rounded-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)] group"
+                        >
+                          <span className="font-display text-[21px] sm:text-[23px] font-semibold leading-snug text-[var(--ink-primary)] group-hover:text-[var(--accent-mocha-deep)] t-surface">
                             {item.question}
                           </span>
-                        </div>
-                        <span
-                          className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border t-surface ${
-                            isOpen
-                              ? 'border-[var(--btn-contrast-bg)] bg-[var(--btn-contrast-bg)] text-[var(--btn-contrast-text)]'
-                              : 'border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] group-hover:border-[var(--border-strong)] group-hover:text-[var(--ink-primary)]'
-                          }`}
-                          aria-hidden="true"
-                        >
                           <ChevronDown
-                            className={`h-4 w-4 transition-transform duration-200 ${
-                              isOpen ? 'rotate-180' : ''
+                            className={`h-5 w-5 shrink-0 mt-1 text-[var(--stone-deep)] transition-transform duration-300 ${
+                              isOpen ? 'rotate-180 text-[var(--accent-mocha-deep)]' : ''
                             }`}
+                            aria-hidden="true"
                           />
-                        </span>
-                      </button>
+                        </button>
+                      </dt>
 
                       <AnimatePresence initial={false}>
                         {isOpen && (
-                          <motion.div
-                            id={panelId}
-                            initial={
-                              prefersReduced
-                                ? { opacity: 1 }
-                                : { opacity: 0, height: 0 }
-                            }
-                            animate={{ opacity: 1, height: 'auto' }}
-                            exit={
-                              prefersReduced
-                                ? { opacity: 0 }
-                                : { opacity: 0, height: 0 }
-                            }
+                          <motion.dd
+                            id={answerId}
+                            initial={prefersReduced ? { opacity: 1 } : { height: 0, opacity: 0 }}
+                            animate={{ height: 'auto', opacity: 1 }}
+                            exit={prefersReduced ? { opacity: 0 } : { height: 0, opacity: 0 }}
                             transition={{ duration: 0.28, ease: KCG_EASE }}
                             className="overflow-hidden"
                           >
-                            <p className="pt-3 pl-8 pr-10 text-[15px] leading-[1.7] text-[var(--ink-secondary)]">
+                            <p className="pt-3 pr-8 text-[14.5px] leading-[1.7] text-[var(--ink-secondary)]">
                               {item.answer}
                             </p>
-                          </motion.div>
+                          </motion.dd>
                         )}
                       </AnimatePresence>
                     </div>
                   );
                 })}
-              </div>
-            </div>
+              </dl>
+            </GlassCard>
           </div>
         </div>
       </div>

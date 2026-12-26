@@ -5,14 +5,14 @@ export const KCG_EASE = [0.16, 1, 0.3, 1] as const;
 
 export const BUBBLE_SPRING = {
   type: 'spring' as const,
-  stiffness: 420,
-  damping: 34,
-  mass: 0.82,
+  stiffness: 380,
+  damping: 32,
+  mass: 0.85,
 };
 
 export const LIFT_SPRING = {
   type: 'spring' as const,
-  stiffness: 380,
+  stiffness: 340,
   damping: 26,
 };
 
@@ -22,10 +22,6 @@ interface EditorialRevealProps {
   className?: string;
 }
 
-/**
- * Curtain / Mask typography & block reveal with subtle optical focus-pull.
- * Falls back to instant display when prefers-reduced-motion is active.
- */
 export function EditorialReveal({
   children,
   delay = 0,
@@ -38,11 +34,11 @@ export function EditorialReveal({
   }
 
   return (
-    <div className={`overflow-hidden ${className}`}>
+    <div className={className}>
       <motion.div
-        initial={{ opacity: 0, y: 24, filter: 'blur(5px)' }}
-        whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-        viewport={{ once: true, amount: 0.18 }}
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.16 }}
         transition={{ duration: 0.65, delay, ease: KCG_EASE }}
       >
         {children}
@@ -57,9 +53,6 @@ interface SectionIndexHeaderProps {
   className?: string;
 }
 
-/**
- * Architectural numbered editorial index with animated hairline draw.
- */
 export function SectionIndexHeader({
   index,
   label,
@@ -69,7 +62,7 @@ export function SectionIndexHeader({
 
   return (
     <div className={`flex items-center gap-3 ${className}`}>
-      <span className="font-mono-num text-[11.5px] font-semibold tracking-[0.06em] text-[var(--accent-ink)] shrink-0">
+      <span className="font-mono-num text-[11.5px] font-medium tracking-[0.06em] text-[var(--accent-mocha-deep)] shrink-0">
         {index}
       </span>
       <motion.span
@@ -78,9 +71,9 @@ export function SectionIndexHeader({
         whileInView={{ scaleX: 1 }}
         viewport={{ once: true, amount: 0.4 }}
         transition={{ duration: 0.65, ease: KCG_EASE }}
-        className="h-[1px] w-8 origin-left bg-[var(--accent-bronze)]/75 shrink-0"
+        className="h-[1px] w-8 origin-left bg-[var(--stone-line)] shrink-0"
       />
-      <p className="text-[12px] font-semibold tracking-[0.03em] text-[var(--ink-secondary)]">
+      <p className="text-[12px] font-semibold tracking-[0.06em] uppercase text-[var(--ink-secondary)]">
         {label}
       </p>
     </div>
@@ -111,10 +104,79 @@ interface AmbientGlassBubblesProps {
 }
 
 /**
- * Retained for API compatibility across sections.
- * v5 strictly forbids ambient radial blur orbs; architectural depth comes from
- * real Three.js terrain, matte obsidian surfaces, and frosted glass specular rims.
+ * Whisper-quiet translucent linen & warm stone floating bubbles
+ * inspired by upscale luxury tech websites (strictly neutral tones).
  */
-export function AmbientGlassBubbles(_props: AmbientGlassBubblesProps) {
-  return null;
+export function AmbientGlassBubbles({ variant = 'hero' }: AmbientGlassBubblesProps) {
+  if (variant === 'pricing') {
+    return (
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        <div
+          className="bubble-drift-a absolute -top-20 -right-24 h-[380px] w-[380px] rounded-full border border-[rgba(255,255,255,0.65)]"
+          style={{
+            background:
+              'radial-gradient(circle at 35% 30%, rgba(255,255,255,0.62) 0%, rgba(232,223,212,0.28) 55%, rgba(232,223,212,0) 76%)',
+          }}
+        />
+        <div
+          className="bubble-drift-b absolute bottom-12 -left-20 h-[300px] w-[300px] rounded-full border border-[rgba(255,255,255,0.5)]"
+          style={{
+            background:
+              'radial-gradient(circle at 40% 35%, rgba(255,255,255,0.54) 0%, rgba(214,202,188,0.22) 56%, rgba(214,202,188,0) 78%)',
+          }}
+        />
+      </div>
+    );
+  }
+
+  if (variant === 'contact') {
+    return (
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        <div
+          className="bubble-drift-c absolute top-8 right-[8%] h-[280px] w-[280px] rounded-full border border-[rgba(255,255,255,0.58)]"
+          style={{
+            background:
+              'radial-gradient(circle at 35% 30%, rgba(255,255,255,0.56) 0%, rgba(226,216,204,0.24) 55%, rgba(226,216,204,0) 76%)',
+          }}
+        />
+      </div>
+    );
+  }
+
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 overflow-hidden"
+    >
+      <div
+        className="bubble-drift-a absolute -top-16 right-[6%] h-[340px] w-[340px] sm:h-[460px] sm:w-[460px] rounded-full border border-[rgba(255,255,255,0.72)]"
+        style={{
+          background:
+            'radial-gradient(circle at 32% 28%, rgba(255,255,255,0.7) 0%, rgba(235,227,216,0.34) 50%, rgba(235,227,216,0) 76%)',
+          boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.85)',
+        }}
+      />
+      <div
+        className="bubble-drift-b absolute top-[24%] -left-24 h-[260px] w-[260px] sm:h-[360px] sm:w-[360px] rounded-full border border-[rgba(255,255,255,0.62)]"
+        style={{
+          background:
+            'radial-gradient(circle at 36% 32%, rgba(255,255,255,0.64) 0%, rgba(220,209,196,0.26) 52%, rgba(220,209,196,0) 78%)',
+          boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.78)',
+        }}
+      />
+      <div
+        className="bubble-drift-c hidden md:block absolute bottom-[14%] right-[16%] h-[190px] w-[190px] rounded-full border border-[rgba(255,255,255,0.68)]"
+        style={{
+          background:
+            'radial-gradient(circle at 34% 30%, rgba(255,255,255,0.66) 0%, rgba(214,202,188,0.22) 56%, rgba(214,202,188,0) 78%)',
+        }}
+      />
+    </div>
+  );
 }

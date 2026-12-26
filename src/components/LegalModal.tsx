@@ -173,7 +173,7 @@ export function LegalModal({ openTab, theme, onChangeTab, onClose }: LegalModalP
           <button
             type="button"
             onClick={onClose}
-            className="rounded-md bg-[var(--btn-contrast-bg)] px-4 py-2 text-[13.5px] font-semibold text-[var(--btn-contrast-text)] hover:bg-[#A84E22] hover:text-white transition-colors cursor-pointer"
+            className="rounded-md bg-[var(--btn-contrast-bg)] px-4 py-2 text-[13.5px] font-semibold text-[var(--btn-contrast-text)] hover:bg-[#1E1B18] hover:text-[#F5F0EB] transition-colors cursor-pointer"
           >
             Close
           </button>

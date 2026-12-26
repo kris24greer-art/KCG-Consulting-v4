@@ -1,71 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { DEMO_CATALOG, type DemoItem } from '../data/demos';
 import { trackSiteEvent } from '../utils/siteLogic';
 import { DemoViewerModal } from './DemoViewerModal';
+import { SectionIndexHeader } from './MotionPrimitives';
 
 interface AfterscrollDemoStageProps {
   onOpenAllDemos: () => void;
 }
-
-type StageKey = 'cloud' | 'ring' | 'grid';
-
-interface StageDef {
-  key: StageKey;
-  index: string;
-  label: string;
-  jumpProgress: number;
-  subtitle: string;
-}
-
-const STAGES: StageDef[] = [
-  {
-    key: 'cloud',
-    index: '01',
-    label: 'Cloud',
-    jumpProgress: 0.12,
-    subtitle: 'Depth-layered orbital overview of all 12 live builds',
-  },
-  {
-    key: 'ring',
-    index: '02',
-    label: 'Ring',
-    jumpProgress: 0.5,
-    subtitle: 'Scroll to rotate the 3D carousel and inspect each industry',
-  },
-  {
-    key: 'grid',
-    index: '03',
-    label: 'Grid',
-    jumpProgress: 0.88,
-    subtitle: 'Architectural 4×3 layout — click any build to preview live',
-  },
-];
-
-// Deterministic orbital scatter positions in normalized units (-1 .. 1)
-// Carefully balanced so all 12 panels frame the viewport without piling up.
-const CLOUD_SLOTS: ReadonlyArray<{
-  x: number;
-  y: number;
-  z: number;
-  rx: number;
-  ry: number;
-  rz: number;
-  scale: number;
-}> = [
-  { x: -0.92, y: -0.68, z: 40, rx: 6, ry: 12, rz: -4, scale: 0.84 },
-  { x: -0.26, y: -0.82, z: -150, rx: 9, ry: -6, rz: 2, scale: 0.72 },
-  { x: 0.42, y: -0.74, z: 75, rx: -5, ry: -11, rz: 3, scale: 0.88 },
-  { x: 0.96, y: -0.52, z: -90, rx: 7, ry: -16, rz: -2, scale: 0.76 },
-  { x: -0.98, y: 0.04, z: -120, rx: -4, ry: 18, rz: 3, scale: 0.75 },
-  { x: -0.34, y: -0.08, z: 125, rx: 2, ry: 5, rz: -1, scale: 0.95 },
-  { x: 0.34, y: 0.1, z: 105, rx: -2, ry: -6, rz: 1.5, scale: 0.93 },
-  { x: 0.98, y: 0.12, z: -70, rx: 4, ry: -14, rz: -3, scale: 0.78 },
-  { x: -0.86, y: 0.7, z: 55, rx: -7, ry: 13, rz: 2.5, scale: 0.85 },
-  { x: -0.18, y: 0.78, z: -135, rx: -8, ry: 4, rz: -2, scale: 0.73 },
-  { x: 0.44, y: 0.72, z: 30, rx: 5, ry: -8, rz: 3, scale: 0.82 },
-  { x: 0.92, y: 0.68, z: -105, rx: -6, ry: -12, rz: -3.5, scale: 0.74 },
-];
 
 function clamp(v: number, min: number, max: number): number {
   return v < min ? min : v > max ? max : v;
@@ -75,120 +17,11 @@ function lerp(a: number, b: number, t: number): number {
   return a + (b - a) * t;
 }
 
-function smoothstep(edge0: number, edge1: number, x: number): number {
-  const t = clamp((x - edge0) / (edge1 - edge0), 0, 1);
-  return t * t * (3 - 2 * t);
-}
-
-interface CardTransform {
-  x: number;
-  y: number;
-  z: number;
-  rx: number;
-  ry: number;
-  rz: number;
-  scale: number;
-  opacity: number;
-  zIndex: number;
-}
-
-function computeCardTransform(
-  index: number,
-  total: number,
-  progress: number,
-  stageWidth: number,
-  stageHeight: number,
-  cardWidth: number,
-  cardHeight: number,
-): CardTransform {
-  const p = clamp(progress, 0, 1);
-
-  // Morph weights: Cloud (0..0.33) -> Ring (0.33..0.66) -> Isometric Grid (0.66..1.0)
-  const wCloudToRing = smoothstep(0.24, 0.38, p);
-  const wRingToGrid = smoothstep(0.60, 0.74, p);
-  const wCloud = 1 - wCloudToRing;
-  const wRing = wCloudToRing * (1 - wRingToGrid);
-  const wGrid = wRingToGrid;
-
-  // Stage 1: Scattered 3D Cloud (gentle vertical parallax drift across 0..0.35)
-  const cloud = CLOUD_SLOTS[index % CLOUD_SLOTS.length];
-  const cloudDrift = (p - 0.14) * 38;
-  const cloudSpreadX = stageWidth < 820 ? Math.max(160, stageWidth * 0.38) : Math.max(180, stageWidth * 0.42);
-  const cloudSpreadY = Math.max(115, stageHeight * 0.32);
-  const cX = cloud.x * cloudSpreadX;
-  const cY = cloud.y * cloudSpreadY + cloudDrift * (index % 2 === 0 ? -0.6 : 0.6);
-  const cZ = cloud.z;
-  const cRx = cloud.rx;
-  const cRy = cloud.ry;
-  const cRz = cloud.rz;
-  const cScale = cloud.scale;
-  const cOpacity = clamp(0.76 + (cloud.z + 150) / 420, 0.68, 1);
-
-  // Stage 2: 3D Cylindrical Ring rotating smoothly around Y axis
-  const ringProgress = clamp((p - 0.3) / 0.38, 0, 1);
-  const ringRotationDeg = ringProgress * 300;
-  const baseAngleDeg = (index / total) * 360 + ringRotationDeg;
-  const rad = (baseAngleDeg * Math.PI) / 180;
-  const radius = clamp(stageWidth * 0.36, 250, 460);
-  const rX = Math.sin(rad) * radius;
-  const rZ = Math.cos(rad) * radius - radius * 0.45;
-  const rY = Math.sin(rad * 2) * 10;
-  const rRx = 0;
-  const rRy = baseAngleDeg;
-  const rRz = 0;
-  const depthNorm = (Math.cos(rad) + 1) * 0.5; // 1 = front, 0 = back
-  const rScale = lerp(0.68, 1.0, depthNorm);
-  const rOpacity = lerp(0.42, 1.0, depthNorm);
-
-  // Stage 3: Clean 4x3 Architectural Isometric Grid settling upright
-  const cols = 4;
-  const rows = 3;
-  const col = index % cols;
-  const row = Math.floor(index / cols);
-  const gapX = clamp(stageWidth * 0.02, 12, 22);
-  const gapY = clamp(stageHeight * 0.024, 12, 20);
-  const maxGridW = stageWidth - 36;
-  const maxGridH = stageHeight - 28;
-  const fitScaleW = maxGridW / (cols * cardWidth + (cols - 1) * gapX);
-  const fitScaleH = maxGridH / (rows * cardHeight + (rows - 1) * gapY);
-  const gridScale = clamp(Math.min(fitScaleW, fitScaleH, 1.02), 0.56, 1.02);
-
-  const cellW = cardWidth * gridScale + gapX;
-  const cellH = cardHeight * gridScale + gapY;
-  const gX = (col - (cols - 1) / 2) * cellW;
-  const gY = (row - (rows - 1) / 2) * cellH;
-  const settle = smoothstep(0.74, 0.94, p);
-  const gZ = 0;
-  const gRx = lerp(16, 4, settle);
-  const gRy = lerp(-8, 0, settle);
-  const gRz = lerp(-2.5, 0, settle);
-  const gOpacity = 1;
-
-  // Blend cleanly across all 3 stages
-  const x = cX * wCloud + rX * wRing + gX * wGrid;
-  const y = cY * wCloud + rY * wRing + gY * wGrid;
-  const z = cZ * wCloud + rZ * wRing + gZ * wGrid;
-  const rx = cRx * wCloud + rRx * wRing + gRx * wGrid;
-  const ry = cRy * wCloud + rRy * wRing + gRy * wGrid;
-  const rz = cRz * wCloud + rRz * wRing + gRz * wGrid;
-  const scale = cScale * wCloud + rScale * wRing + gridScale * wGrid;
-  const opacity = cOpacity * wCloud + rOpacity * wRing + gOpacity * wGrid;
-  const zIndex = Math.round(
-    (wCloud * (cloud.z + 200) + wRing * (depthNorm * 240 + 60) + wGrid * (20 + index)) * 1,
-  );
-
-  return { x, y, z, rx, ry, rz, scale, opacity, zIndex };
-}
-
 /**
- * Pinned pure-GPU 3D scroll morph showcase for ALL 12 DEMO_CATALOG builds:
- *   Stage 1 (0.00-0.33): Scattered 3D Cloud
- *   Stage 2 (0.33-0.66): 3D Cylindrical Ring
- *   Stage 3 (0.66-1.00): Tilted Isometric 4x3 Grid
- *
- * Uses strictly compositor-friendly transforms (`transform`, `opacity`).
- * Ancestors MUST use `overflow-x: clip` (never `overflow: hidden`) so
- * `position: sticky` pins cleanly across the runway.
+ * Pure Scroll-Pinned 3D Cylindrical Carousel showcasing the 12 fictional live demos.
+ * Cards are generously spaced around a wide cylinder (`radius >= cardW * 2.75`)
+ * so adjacent front cards have ~100px+ of open breathing room and never touch.
+ * Includes click arrows & counter so visitors of any age can step easily.
  */
 export function AfterscrollDemoStage({
   onOpenAllDemos,
@@ -203,11 +36,11 @@ export function AfterscrollDemoStage({
   const rafRef = useRef<number | null>(null);
   const triggerElRef = useRef<HTMLElement | null>(null);
 
-  const [activeStage, setActiveStage] = useState<StageKey>('cloud');
+  const [activeIndex, setActiveIndex] = useState(0);
   const [activeDemoId, setActiveDemoId] = useState<string | null>(null);
   const [isCompact, setIsCompact] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
-  const [stageSize, setStageSize] = useState({ width: 1080, height: 560 });
+  const [stageSize, setStageSize] = useState({ width: 1080, height: 500 });
 
   const stageSizeRef = useRef(stageSize);
   stageSizeRef.current = stageSize;
@@ -217,7 +50,6 @@ export function AfterscrollDemoStage({
     [activeDemoId],
   );
 
-  // Track viewport & reduced-motion state
   useEffect(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return;
     const mqMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -235,7 +67,6 @@ export function AfterscrollDemoStage({
     };
   }, []);
 
-  // Measure pinned stage box
   useEffect(() => {
     if (isCompact || reducedMotion) return;
     const node = stageRef.current;
@@ -243,7 +74,7 @@ export function AfterscrollDemoStage({
     const measure = () => {
       setStageSize({
         width: Math.max(320, node.clientWidth),
-        height: Math.max(360, node.clientHeight),
+        height: Math.max(340, node.clientHeight),
       });
     };
     measure();
@@ -256,28 +87,61 @@ export function AfterscrollDemoStage({
     return () => window.removeEventListener('resize', measure);
   }, [isCompact, reducedMotion]);
 
-  const applyTransforms = useCallback((progress: number) => {
-    const { width, height } = stageSizeRef.current;
-    const cardW = clamp(width * 0.215, 190, 250);
-    const cardH = cardW * 0.84;
+  const applyCylinderTransforms = useCallback((progress: number) => {
+    const { width } = stageSizeRef.current;
+    const total = DEMO_CATALOG.length;
+
+    // Sized so adjacent cards on the front arc ALWAYS have generous open air (>100px on desktop)
+    const cardW = clamp(width * 0.19, 175, 228);
+    const radius = Math.max(cardW * 2.75, width * 0.56);
+    const maxRotationDeg = ((total - 1) / total) * 360; // 330° across 12 demos
+    const rotationDeg = clamp(progress, 0, 1) * maxRotationDeg;
 
     if (progressBarRef.current) {
-      progressBarRef.current.style.transform = `scaleX(${Math.max(0.02, progress).toFixed(4)})`;
+      progressBarRef.current.style.transform = `scaleX(${Math.max(0.04, progress).toFixed(4)})`;
     }
 
-    const total = DEMO_CATALOG.length;
+    let closestIdx = 0;
+    let maxCos = -2;
+
     for (let i = 0; i < total; i += 1) {
       const el = cardRefs.current[i];
       if (!el) continue;
-      const t = computeCardTransform(i, total, progress, width, height, cardW, cardH);
+
+      const angleDeg = (i / total) * 360 - rotationDeg;
+      const rad = (angleDeg * Math.PI) / 180;
+      const cosVal = Math.cos(rad);
+      const sinVal = Math.sin(rad);
+
+      if (cosVal > maxCos) {
+        maxCos = cosVal;
+        closestIdx = i;
+      }
+
+      const x = sinVal * radius;
+      const z = cosVal * radius - radius * 0.84;
+      const y = Math.abs(sinVal) * 10; // Whisper-subtle horizon curve
+      const ry = angleDeg;
+
+      // Front arc stays crisp and interactive; back half gently fades so nothing crowds
+      const frontNorm = clamp((cosVal + 0.15) / 1.15, 0, 1);
+      const isInteractive = cosVal > 0.25;
+      const scale = lerp(0.76, 1.04, frontNorm);
+      const opacity = isInteractive
+        ? lerp(0.68, 1, clamp((cosVal - 0.25) / 0.75, 0, 1))
+        : lerp(0.08, 0.34, clamp((cosVal + 1) / 1.25, 0, 1));
+      const zIndex = Math.round((cosVal + 1) * 100);
+
       el.style.width = `${cardW.toFixed(1)}px`;
-      el.style.transform = `translate3d(${t.x.toFixed(1)}px, ${t.y.toFixed(1)}px, ${t.z.toFixed(1)}px) rotateX(${t.rx.toFixed(2)}deg) rotateY(${t.ry.toFixed(2)}deg) rotateZ(${t.rz.toFixed(2)}deg) scale(${t.scale.toFixed(3)})`;
-      el.style.opacity = t.opacity.toFixed(3);
-      el.style.zIndex = String(t.zIndex);
+      el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+      el.style.opacity = opacity.toFixed(3);
+      el.style.zIndex = String(zIndex);
+      el.style.pointerEvents = isInteractive ? 'auto' : 'none';
     }
+
+    setActiveIndex((prev) => (prev === closestIdx ? prev : closestIdx));
   }, []);
 
-  // Scroll-linked rAF smoother for 60fps pure GPU morph
   useEffect(() => {
     if (isCompact || reducedMotion) return;
 
@@ -285,18 +149,10 @@ export function AfterscrollDemoStage({
       const cur = progressRef.current;
       const target = targetProgressRef.current;
       const next = cur + (target - cur) * 0.14;
-      const settled = Math.abs(target - next) < 0.0008;
+      const settled = Math.abs(target - next) < 0.0005;
       progressRef.current = settled ? target : next;
 
-      applyTransforms(progressRef.current);
-
-      const nextStage: StageKey =
-        progressRef.current < 0.33
-          ? 'cloud'
-          : progressRef.current < 0.66
-            ? 'ring'
-            : 'grid';
-      setActiveStage((prev) => (prev === nextStage ? prev : nextStage));
+      applyCylinderTransforms(progressRef.current);
 
       if (settled) {
         rafRef.current = null;
@@ -319,7 +175,7 @@ export function AfterscrollDemoStage({
       }
     };
 
-    applyTransforms(progressRef.current);
+    applyCylinderTransforms(progressRef.current);
     syncScroll();
     window.addEventListener('scroll', syncScroll, { passive: true });
     window.addEventListener('resize', syncScroll, { passive: true });
@@ -332,11 +188,15 @@ export function AfterscrollDemoStage({
         rafRef.current = null;
       }
     };
-  }, [isCompact, reducedMotion, applyTransforms, stageSize]);
+  }, [isCompact, reducedMotion, applyCylinderTransforms, stageSize]);
 
-  const jumpToStage = (stage: StageDef) => {
+  const jumpToIndex = (nextIdx: number) => {
+    const total = DEMO_CATALOG.length;
+    const clampedIdx = clamp(nextIdx, 0, total - 1);
+    const targetProgress = clampedIdx / (total - 1);
+    setActiveIndex(clampedIdx);
+
     const runway = runwayRef.current;
-    setActiveStage(stage.key);
     if (!runway || isCompact || reducedMotion) return;
     const rect = runway.getBoundingClientRect();
     const runwayTop = rect.top + window.scrollY;
@@ -345,7 +205,7 @@ export function AfterscrollDemoStage({
     const stickyHeight = stickyBox ? stickyBox.offsetHeight : window.innerHeight - stickyTop;
     const scrollable = Math.max(1, runway.offsetHeight - stickyHeight);
     window.scrollTo({
-      top: runwayTop - stickyTop + scrollable * stage.jumpProgress,
+      top: runwayTop - stickyTop + scrollable * targetProgress,
       behavior: 'smooth',
     });
   };
@@ -356,22 +216,25 @@ export function AfterscrollDemoStage({
     trackSiteEvent('demo_click', demo.title);
   };
 
-  const activeStageMeta = STAGES.find((s) => s.key === activeStage) ?? STAGES[0];
+  const activeDemoItem = DEMO_CATALOG[activeIndex] ?? DEMO_CATALOG[0];
 
   return (
-    <div id="demos" className="mt-20 pt-16 border-t border-[var(--border-hairline)] scroll-mt-24">
-      {/* Header Row */}
+    <div id="demos" className="scroll-mt-24">
+      {/* Calm Header Row */}
       <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-        <div className="max-w-xl">
-          <p className="font-mono-num text-xs font-semibold tracking-[0.06em] text-[var(--accent-ink)]">
-            All {DEMO_CATALOG.length} Live Builds · Interactive 3D Stage
-          </p>
-          <h3 className="mt-2 font-display text-3xl sm:text-[38px] font-bold tracking-[-0.03em] text-[var(--ink-primary)] leading-[1.08]">
-            Cloud to carousel to architectural grid.
-          </h3>
-          <p className="mt-3 type-sm text-[var(--ink-secondary)]">
-            Scroll through every live industry build across three choreographed 3D formations, or
-            jump straight to a stage. Click any panel to open the full desktop/mobile preview.
+        <div className="max-w-2xl">
+          <SectionIndexHeader
+            index="02"
+            label={`Interactive Portfolio · ${DEMO_CATALOG.length} Fictional Demos`}
+            className="mb-4"
+          />
+          <h2 className="type-heading text-[var(--ink-primary)]">
+            Scroll the wheel to explore every live demo.
+          </h2>
+          <p className="mt-3 type-body text-[var(--ink-secondary)]">
+            Browse all {DEMO_CATALOG.length} sample builds made for Southern Oregon industries.
+            Scroll gently or use the arrows below, then click any site to preview both desktop and
+            mobile views.
           </p>
         </div>
 
@@ -381,70 +244,69 @@ export function AfterscrollDemoStage({
             event.preventDefault();
             onOpenAllDemos();
           }}
-          className="apple-glass-pill inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-[13.5px] font-semibold text-[var(--ink-primary)] whitespace-nowrap shrink-0 self-start sm:self-auto focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-bronze)]"
+          className="apple-glass-pill inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-[13.5px] font-semibold text-[var(--ink-primary)] whitespace-nowrap shrink-0 self-start sm:self-auto focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
         >
           <span>Full catalog</span>
-          <ArrowUpRight className="h-4 w-4 text-[var(--accent-ink)]" aria-hidden="true" />
+          <ArrowUpRight className="h-4 w-4 text-[var(--accent-mocha-deep)]" aria-hidden="true" />
         </a>
       </div>
 
-      {/* Desktop Pinned GPU 3D Morph Runway */}
+      {/* Desktop Scroll-Pinned 3D Cylindrical Carousel */}
       {!isCompact && !reducedMotion ? (
         <div
           ref={runwayRef}
-          className="relative mt-10 min-h-[280vh]"
+          className="relative mt-10 min-h-[340vh]"
           data-testid="afterscroll-demo-runway"
         >
           <div
             ref={stickyBoxRef}
             data-testid="afterscroll-demo-sticky"
-            className="sticky top-[84px] flex h-[calc(100dvh-104px)] min-h-[min(500px,calc(100dvh-104px))] max-h-[820px] flex-col justify-between rounded-[28px] glass-panel viewfinder-corner p-4 sm:p-6 overflow-clip"
+            className="sticky top-[84px] flex h-[calc(100dvh-104px)] min-h-[min(520px,calc(100dvh-104px))] max-h-[820px] flex-col justify-between rounded-[30px] glass-panel viewfinder-corner p-5 sm:p-7 overflow-clip"
           >
             <span aria-hidden="true" className="viewfinder-bracket viewfinder-bracket-tl" />
             <span aria-hidden="true" className="viewfinder-bracket viewfinder-bracket-tr" />
             <span aria-hidden="true" className="viewfinder-bracket viewfinder-bracket-bl" />
             <span aria-hidden="true" className="viewfinder-bracket viewfinder-bracket-br" />
 
-            {/* Top Stage Selector Controls */}
+            {/* Top Bar: Active Demo Readout + Previous / Next Click Arrows */}
             <div className="relative z-20 flex flex-wrap items-center justify-between gap-3">
-              <div
-                role="tablist"
-                aria-label="3D demo showcase formation"
-                className="apple-glass-track inline-flex items-center gap-1 rounded-full p-1"
-              >
-                {STAGES.map((stage) => {
-                  const selected = activeStage === stage.key;
-                  return (
-                    <button
-                      key={stage.key}
-                      type="button"
-                      role="tab"
-                      aria-selected={selected}
-                      onClick={() => jumpToStage(stage)}
-                      className={`rounded-full px-4 py-1.5 text-[12.5px] font-semibold whitespace-nowrap cursor-pointer t-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-bronze)] ${
-                        selected
-                          ? 'bg-[var(--btn-contrast-bg)] text-[var(--btn-contrast-text)]'
-                          : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-                      }`}
-                    >
-                      <span className="font-mono-num mr-1.5 opacity-75">{stage.index}</span>
-                      {stage.label}
-                    </button>
-                  );
-                })}
+              <div className="min-w-0">
+                <p className="font-mono-num text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--accent-mocha-deep)]">
+                  {String(activeIndex + 1).padStart(2, '0')} / {String(DEMO_CATALOG.length).padStart(2, '0')} · {activeDemoItem.category}
+                </p>
+                <p className="mt-0.5 truncate font-display text-2xl font-semibold leading-tight text-[var(--ink-primary)]">
+                  {activeDemoItem.title}
+                </p>
               </div>
 
-              <p className="hidden md:block text-[12.5px] text-[var(--ink-secondary)]">
-                {activeStageMeta.subtitle}
-              </p>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => jumpToIndex(activeIndex - 1)}
+                  disabled={activeIndex === 0}
+                  aria-label="Previous demo"
+                  className="apple-glass-pill flex h-10 w-10 items-center justify-center rounded-full text-[var(--ink-primary)] disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
+                >
+                  <ChevronLeft className="h-4.5 w-4.5" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => jumpToIndex(activeIndex + 1)}
+                  disabled={activeIndex === DEMO_CATALOG.length - 1}
+                  aria-label="Next demo"
+                  className="apple-glass-pill flex h-10 w-10 items-center justify-center rounded-full text-[var(--ink-primary)] disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
+                >
+                  <ChevronRight className="h-4.5 w-4.5" aria-hidden="true" />
+                </button>
+              </div>
             </div>
 
-            {/* Pinned 3D Perspective Stage */}
+            {/* Pinned 3D Cylindrical Wheel Stage (NO overflow:hidden on preserve-3d layer) */}
             <div
               ref={stageRef}
-              className="relative flex-1 w-full flex items-center justify-center my-3"
+              className="relative flex-1 w-full flex items-center justify-center my-4"
               style={{
-                perspective: '1320px',
+                perspective: '1650px',
                 perspectiveOrigin: '50% 48%',
               }}
             >
@@ -461,15 +323,16 @@ export function AfterscrollDemoStage({
                     type="button"
                     onClick={(event) => openPreview(demo, event.currentTarget)}
                     aria-label={`Open live preview for ${demo.title}`}
+                    data-demo-index={index}
                     style={{
                       position: 'absolute',
                       transformStyle: 'preserve-3d',
-                      backfaceVisibility: 'visible',
+                      backfaceVisibility: 'hidden',
                       willChange: 'transform, opacity',
                     }}
-                    className="group rounded-[16px] border border-[var(--border-hairline)] bg-[var(--bg-glass-strong)] p-1.5 text-left shadow-[var(--glass-shadow)] hover:border-[var(--accent-bronze)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-bronze)]"
+                    className="group rounded-[20px] border border-[var(--border-hairline)] bg-white/92 p-2.5 text-left shadow-[0_20px_44px_-22px_rgba(30,27,24,0.22),inset_0_1px_0_rgba(255,255,255,0.95)] hover:border-[var(--accent-mocha)] cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
                   >
-                    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[11px] bg-[var(--bg-subtle)]">
+                    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[14px] bg-[var(--bg-subtle)]">
                       {demo.previewImage && (
                         <img
                           src={demo.previewImage}
@@ -481,20 +344,16 @@ export function AfterscrollDemoStage({
                           className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                         />
                       )}
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/60 via-black/15 to-transparent"
-                      />
-                      <span className="pointer-events-none absolute left-2 top-2 rounded-full border border-white/20 bg-black/55 px-2 py-0.5 text-[10px] font-medium text-[#F4F6F8] backdrop-blur-md">
+                      <span className="pointer-events-none absolute left-2 top-2 rounded-full border border-white/70 bg-[#F5F0EB]/90 px-2.5 py-0.5 text-[10px] font-semibold text-[#1E1B18] backdrop-blur-md">
                         {demo.tier.replace(' Essential', '').replace(' Growth', '')}
                       </span>
                     </div>
 
-                    <div className="px-1.5 pt-2 pb-1">
-                      <p className="truncate text-[11.5px] font-semibold leading-tight text-[var(--ink-primary)] group-hover:text-[var(--accent-ink)] t-surface">
+                    <div className="px-1.5 pt-3 pb-1">
+                      <p className="truncate font-display text-[17px] font-semibold leading-tight text-[var(--ink-primary)] group-hover:text-[var(--accent-mocha-deep)] t-surface">
                         {demo.title}
                       </p>
-                      <p className="mt-0.5 truncate text-[10.5px] text-[var(--ink-muted)]">
+                      <p className="mt-0.5 truncate text-[11px] text-[var(--ink-muted)]">
                         {demo.category}
                       </p>
                     </div>
@@ -503,18 +362,18 @@ export function AfterscrollDemoStage({
               </div>
             </div>
 
-            {/* Bottom Progress Hairline */}
-            <div className="relative z-20 flex items-center justify-between gap-4">
+            {/* Bottom Scroll Progress Hairline */}
+            <div className="relative z-20 flex flex-wrap items-center justify-between gap-4">
               <div className="h-[1.5px] flex-1 max-w-[320px] overflow-hidden rounded-full bg-[var(--border-hairline)]">
                 <div
                   ref={progressBarRef}
-                  className="h-full w-full origin-left bg-[var(--accent-bronze)]"
-                  style={{ transform: 'scaleX(0.12)' }}
+                  className="h-full w-full origin-left bg-[var(--accent-mocha)]"
+                  style={{ transform: 'scaleX(0.04)' }}
                 />
               </div>
 
               <span className="font-mono-num text-[11.5px] text-[var(--ink-muted)]">
-                {DEMO_CATALOG.length} live builds · Click any frame
+                Scroll gently or use arrows · Click any card for Desktop / Mobile preview
               </span>
             </div>
           </div>
@@ -530,9 +389,9 @@ export function AfterscrollDemoStage({
               key={demo.id}
               type="button"
               onClick={(event) => openPreview(demo, event.currentTarget)}
-              className="group glass-panel rounded-[18px] p-2 text-left hover:border-[var(--accent-bronze)] cursor-pointer t-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-bronze)]"
+              className="group glass-panel rounded-[20px] p-2.5 text-left hover:border-[var(--accent-mocha)] cursor-pointer t-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
             >
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[12px] bg-[var(--bg-subtle)]">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[13px] bg-[var(--bg-subtle)]">
                 {demo.previewImage && (
                   <img
                     src={demo.previewImage}
@@ -544,12 +403,12 @@ export function AfterscrollDemoStage({
                     className="h-full w-full object-cover object-top"
                   />
                 )}
-                <span className="pointer-events-none absolute left-2 top-2 rounded-full border border-white/20 bg-black/60 px-2.5 py-0.5 text-[10.5px] font-medium text-[#F4F6F8] backdrop-blur-md">
+                <span className="pointer-events-none absolute left-2 top-2 rounded-full border border-white/70 bg-[#F5F0EB]/90 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#1E1B18] backdrop-blur-md">
                   {demo.tier.replace(' Essential', '').replace(' Growth', '')}
                 </span>
               </div>
-              <div className="px-1.5 pt-2.5 pb-1">
-                <p className="text-[13px] font-semibold leading-snug text-[var(--ink-primary)] group-hover:text-[var(--accent-ink)] t-surface">
+              <div className="px-1.5 pt-3 pb-1">
+                <p className="font-display text-[19px] font-semibold leading-snug text-[var(--ink-primary)] group-hover:text-[var(--accent-mocha-deep)] t-surface">
                   {demo.title}
                 </p>
                 <p className="mt-0.5 text-[11.5px] text-[var(--ink-muted)]">{demo.category}</p>
@@ -567,14 +426,14 @@ export function AfterscrollDemoStage({
             event.preventDefault();
             onOpenAllDemos();
           }}
-          className="glass-sheen glass-panel inline-flex h-12 items-center justify-center gap-2.5 rounded-full px-7 text-sm font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-bronze)] hover:bg-[var(--accent-copper-btn)] hover:text-white t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-bronze)]"
+          className="apple-glass-pill inline-flex h-12 items-center justify-center gap-2.5 rounded-full border-[#A89880] px-7 text-sm font-semibold text-[var(--ink-primary)] hover:bg-[#1E1B18] hover:text-[#F5F0EB] t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
         >
-          <span>Explore All {DEMO_CATALOG.length} Fictional Builds</span>
+          <span>View All {DEMO_CATALOG.length} Fictional Demos</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </a>
       </div>
 
-      {/* Shared Live Preview Modal with Full 12-Demo Array for Prev/Next Wrapping */}
+      {/* Live Preview Modal with Desktop/Mobile Toggle */}
       <DemoViewerModal
         demo={activeDemo}
         demos={DEMO_CATALOG}
