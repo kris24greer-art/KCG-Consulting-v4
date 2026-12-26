@@ -359,7 +359,7 @@ export function ContactSection({
                   <div className="mt-6 flex flex-wrap gap-3">
                     <a
                       href={`sms:+15414145546?&body=${encodeURIComponent(buildSummaryText(submitted))}`}
-                      className="glass-sheen inline-flex items-center justify-center gap-2 rounded-full bg-[#1E1B18] px-5 py-3 text-[13.5px] font-semibold text-[#EFEAE1] hover:bg-[#342F2A] t-surface"
+                      className="glass-sheen inline-flex items-center justify-center gap-2 rounded-full bg-[#1B4D3E] px-5 py-3 text-[13.5px] font-semibold text-[#F2F6F4] hover:bg-[#13392E] t-surface"
                     >
                       <MessageSquare className="h-4 w-4" aria-hidden="true" />
                       Text Kris now
@@ -419,7 +419,7 @@ export function ContactSection({
                           onClick={() => setInquiry(tab.id)}
                           className={`relative rounded-full py-2.5 px-3 text-[13.5px] font-semibold t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)] ${
                             isSelected
-                              ? 'text-[#EFEAE1]'
+                              ? 'text-[#F2F6F4]'
                               : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                           }`}
                         >
@@ -428,7 +428,7 @@ export function ContactSection({
                               layoutId="contact-tab-bubble"
                               transition={BUBBLE_SPRING}
                               aria-hidden="true"
-                              className="absolute inset-0 rounded-full bg-[#1E1B18] shadow-[0_8px_18px_-10px_rgba(30,27,24,0.4)]"
+                              className="absolute inset-0 rounded-full bg-[#1B4D3E] shadow-[0_8px_18px_-10px_rgba(27,77,62,0.34)]"
                             />
                           )}
                           <span className="relative z-10">{tab.label}</span>
@@ -553,7 +553,7 @@ export function ContactSection({
                       type="checkbox"
                       checked={smsConsent}
                       onChange={(e) => setSmsConsent(e.target.checked)}
-                      className="mt-1 h-4 w-4 rounded border-[var(--border-strong)] accent-[#8C7260]"
+                      className="mt-1 h-4 w-4 rounded border-[var(--border-strong)] accent-[#1B4D3E]"
                     />
                     <span>
                       I agree to receive text messages from KCG Consulting regarding my inquiry
@@ -594,7 +594,7 @@ export function ContactSection({
                       whileHover={prefersReduced ? undefined : { y: -2 }}
                       whileTap={prefersReduced ? undefined : { y: 0 }}
                       transition={LIFT_SPRING}
-                      className="glass-sheen inline-flex items-center justify-center gap-2 rounded-full bg-[#1E1B18] px-7 py-3.5 text-[14.5px] font-semibold text-[#EFEAE1] hover:bg-[#342F2A] disabled:opacity-60 whitespace-nowrap t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
+                      className="glass-sheen inline-flex items-center justify-center gap-2 rounded-full bg-[#1B4D3E] px-7 py-3.5 text-[14.5px] font-semibold text-[#F2F6F4] hover:bg-[#13392E] disabled:opacity-60 whitespace-nowrap t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
                     >
                       <span>
                         {submitting

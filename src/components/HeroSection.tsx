@@ -144,7 +144,7 @@ export function HeroSection() {
                         layoutId="nav-glass-bubble"
                         transition={BUBBLE_SPRING}
                         aria-hidden="true"
-                        className="absolute inset-0 z-0 rounded-full bg-[rgba(252,250,246,0.82)] border border-white/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_4px_12px_-6px_rgba(30,27,24,0.18)]"
+                        className="absolute inset-0 z-0 rounded-full bg-[rgba(252,255,253,0.88)] border border-white/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_4px_12px_-6px_rgba(19,29,25,0.16)]"
                       />
                     )}
                     <span className="relative z-10 inline-flex items-center gap-1">
@@ -172,7 +172,7 @@ export function HeroSection() {
                 whileHover={prefersReduced ? undefined : { y: -2 }}
                 whileTap={prefersReduced ? undefined : { y: 0 }}
                 transition={LIFT_SPRING}
-                className="glass-sheen inline-flex h-10 items-center justify-center rounded-full bg-[#1E1B18] px-5 text-[13px] font-semibold text-[#EFEAE1] hover:bg-[#342F2A] whitespace-nowrap shrink-0 t-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)]"
+                className="glass-sheen inline-flex h-10 items-center justify-center rounded-full bg-[#1B4D3E] px-5 text-[13px] font-semibold text-[#F2F6F4] hover:bg-[#13392E] whitespace-nowrap shrink-0 t-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)]"
               >
                 Book a Quick Chat
               </motion.a>
@@ -203,7 +203,7 @@ export function HeroSection() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22 }}
-            className="fixed inset-0 z-50 h-[100dvh] bg-[#1E1B18]/28 backdrop-blur-lg p-4 sm:p-6 flex flex-col lg:hidden"
+            className="fixed inset-0 z-50 h-[100dvh] bg-[#131D19]/30 backdrop-blur-lg p-4 sm:p-6 flex flex-col lg:hidden"
           >
             <motion.div
               initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: -12 }}
@@ -255,7 +255,7 @@ export function HeroSection() {
                 <a
                   href="#contact"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="glass-sheen flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#1E1B18] px-6 text-sm font-semibold text-[#EFEAE1] hover:bg-[#342F2A] t-surface"
+                  className="glass-sheen flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#1B4D3E] px-6 text-sm font-semibold text-[#F2F6F4] hover:bg-[#13392E] t-surface"
                 >
                   <span>Book a Quick Chat</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -277,7 +277,7 @@ export function HeroSection() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setOverviewOpen(false)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E1B18]/45 backdrop-blur-md p-4 sm:p-6"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#131D19]/48 backdrop-blur-md p-4 sm:p-6"
           >
             <motion.div
               initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 14 }}
@@ -346,7 +346,7 @@ export function HeroSection() {
                 <a
                   href="#contact"
                   onClick={() => setOverviewOpen(false)}
-                  className="glass-sheen inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#1E1B18] px-6 text-[13.5px] font-semibold text-[#EFEAE1] hover:bg-[#342F2A] t-surface"
+                  className="glass-sheen inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#1B4D3E] px-6 text-[13.5px] font-semibold text-[#F2F6F4] hover:bg-[#13392E] t-surface"
                 >
                   <span>Book a Quick Chat</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -360,7 +360,7 @@ export function HeroSection() {
       {/* Dimmed Open-View Editorial Hero */}
       <section
         id="top"
-        className="relative overflow-hidden bg-[var(--bg-canvas)] text-[var(--ink-primary)] border-b border-[var(--border-hairline)] pt-24 pb-16 sm:pt-28 sm:pb-22"
+        className="relative overflow-hidden bg-[var(--bg-canvas)] topo-surface text-[var(--ink-primary)] border-b border-[var(--border-hairline)] pt-24 pb-16 sm:pt-28 sm:pb-22"
       >
         <AmbientGlassBubbles variant="hero" />
 
@@ -413,7 +413,7 @@ export function HeroSection() {
                 whileHover={prefersReduced ? undefined : { y: -2 }}
                 whileTap={prefersReduced ? undefined : { y: 0 }}
                 transition={LIFT_SPRING}
-                className="glass-sheen inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#1E1B18] px-7 text-[14px] font-semibold text-[#EFEAE1] hover:bg-[#342F2A] whitespace-nowrap t-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)]"
+                className="glass-sheen inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#1B4D3E] px-7 text-[14px] font-semibold text-[#F2F6F4] hover:bg-[#13392E] whitespace-nowrap t-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)]"
               >
                 <span>Book a Quick Chat</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -421,7 +421,7 @@ export function HeroSection() {
 
               <a
                 href="#demos"
-                className="apple-glass-pill inline-flex h-12 items-center justify-center rounded-full px-7 text-[14px] font-semibold text-[#1E1B18] whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
+                className="apple-glass-pill inline-flex h-12 items-center justify-center rounded-full px-7 text-[14px] font-semibold text-[#131D19] whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
               >
                 Explore Demos
               </a>
@@ -440,10 +440,10 @@ export function HeroSection() {
                 type="button"
                 onClick={() => setOverviewOpen(true)}
                 aria-label="Open 2-minute overview of how KCG Consulting works"
-                className="group relative block aspect-[16/9] w-full overflow-hidden rounded-[22px] border border-[rgba(255,252,247,0.52)] text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
+                className="group relative block aspect-[16/9] w-full overflow-hidden rounded-[22px] border border-[rgba(255,255,255,0.64)] text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
                 style={{
                   background:
-                    'linear-gradient(155deg, rgba(226,219,208,0.88) 0%, rgba(208,198,184,0.84) 55%, rgba(194,181,164,0.86) 100%)',
+                    'linear-gradient(155deg, rgba(218,228,223,0.92) 0%, rgba(196,210,203,0.90) 56%, rgba(176,194,186,0.92) 100%)',
                 }}
               >
                 <MountainRidgeContours
@@ -451,20 +451,11 @@ export function HeroSection() {
                   className="absolute inset-x-0 bottom-0 h-[58%] opacity-85"
                 />
 
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -top-12 right-[18%] h-52 w-52 rounded-full opacity-55"
-                  style={{
-                    background:
-                      'radial-gradient(circle, rgba(255,253,248,0.75) 0%, rgba(255,253,248,0) 74%)',
-                  }}
-                />
-
                 {/* Centered Translucent Frosted Play Button */}
-                <div className="absolute inset-0 z-10 flex items-center justify-center">
-                  <span className="flex h-20 w-20 sm:h-22 sm:w-22 items-center justify-center rounded-full border border-white/75 bg-[rgba(250,247,242,0.46)] backdrop-blur-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_20px_42px_-16px_rgba(30,27,24,0.28)] transition-[transform,background-color,box-shadow] duration-250 group-hover:-translate-y-1 group-hover:bg-[rgba(252,250,246,0.68)]">
+                <div className="absolute inset-0 z-10 flex items-center justify-center pb-6 sm:pb-0">
+                  <span className="flex h-14 w-14 sm:h-20 sm:w-20 items-center justify-center rounded-full border border-white/75 bg-[rgba(248,252,250,0.56)] backdrop-blur-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_20px_42px_-16px_rgba(19,29,25,0.22)] transition-[transform,background-color,box-shadow] duration-250 group-hover:-translate-y-1 group-hover:bg-[rgba(252,255,253,0.78)]">
                     <Play
-                      className="h-7 w-7 sm:h-8 sm:w-8 translate-x-0.5 fill-[#1E1B18]/12 text-[#1E1B18]"
+                      className="h-5 w-5 sm:h-7 sm:w-7 translate-x-0.5 fill-[#1B4D3E]/15 text-[#131D19]"
                       strokeWidth={1.6}
                       aria-hidden="true"
                     />
@@ -472,8 +463,8 @@ export function HeroSection() {
                 </div>
 
                 {/* Single Quiet Editorial Caption at Bottom */}
-                <div className="absolute inset-x-0 bottom-0 z-10 px-6 pb-5 pt-10 flex items-center justify-center">
-                  <span className="text-[12.5px] font-medium tracking-[0.02em] text-[#3A332C]">
+                <div className="absolute inset-x-0 bottom-0 z-10 px-4 pb-3 sm:px-6 sm:pb-5 pt-6 flex items-center justify-center text-center">
+                  <span className="text-[11px] sm:text-[12.5px] font-medium tracking-[0.02em] text-[#25362F]">
                     How KCG Consulting Works · 2-Minute Overview
                   </span>
                 </div>

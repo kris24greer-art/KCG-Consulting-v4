@@ -9,7 +9,7 @@ interface BrandMarkProps {
 
 /**
  * Refined typographic "KCG Consulting" SVG wordmark slot.
- * Built so a final custom icon mark can be dropped into `iconSlot` without layout changes.
+ * Grounded Southern Oregon palette: Deep Basalt serif KCG, Table Rock Cedar hairline, Slate Pine CONSULTING.
  */
 export function BrandMark({
   className = '',
@@ -32,7 +32,7 @@ export function BrandMark({
           fontSize="24"
           fontWeight="600"
           letterSpacing="0.06em"
-          fill="#1E1B18"
+          fill="#131D19"
         >
           KCG
         </text>
@@ -41,17 +41,17 @@ export function BrandMark({
           y1="6"
           x2="67"
           y2="22"
-          stroke="#8C7260"
-          strokeWidth="1.25"
+          stroke="#9A5230"
+          strokeWidth="1.5"
         />
         <text
           x="78"
           y="18.5"
           fontFamily='"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif'
           fontSize="12"
-          fontWeight="500"
+          fontWeight="600"
           letterSpacing="0.16em"
-          fill="#564F47"
+          fill="#3A4B44"
         >
           CONSULTING
         </text>

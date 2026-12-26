@@ -325,7 +325,7 @@ export function AfterscrollDemoStage({
                       transformStyle: 'preserve-3d',
                       backfaceVisibility: 'hidden',
                     }}
-                    className="group aspect-[16/10] overflow-hidden rounded-[24px] border border-[rgba(255,252,247,0.72)] bg-[#D9D0C3] text-left shadow-[0_28px_60px_-22px_rgba(30,27,24,0.34)] hover:border-white cursor-pointer transition-[border-color,box-shadow] duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
+                    className="group aspect-[16/10] overflow-hidden rounded-[24px] border border-[rgba(255,255,255,0.76)] bg-[#DCE3DF] text-left shadow-[0_28px_60px_-22px_rgba(19,29,25,0.28)] hover:border-white cursor-pointer transition-[border-color,box-shadow] duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
                   >
                     {demo.previewImage && (
                       <img
@@ -340,16 +340,16 @@ export function AfterscrollDemoStage({
                     )}
 
                     {/* Subtle top-left frosted tier pill */}
-                    <span className="pointer-events-none absolute left-3 top-3 rounded-full border border-white/70 bg-[#EFEAE1]/78 px-3 py-1 text-[10.5px] font-semibold text-[#1E1B18] backdrop-blur-md">
+                    <span className="pointer-events-none absolute left-3 top-3 rounded-full border border-white/70 bg-[#EDF2EF]/84 px-3 py-1 text-[10.5px] font-semibold text-[#131D19] backdrop-blur-md">
                       {demo.tier.replace(' Essential', '').replace(' Growth', '')}
                     </span>
 
                     {/* Full-bleed frosted bottom caption bar */}
-                    <div className="pointer-events-none absolute inset-x-0 bottom-0 border-t border-white/60 bg-[#EFE9E0]/76 px-4 py-3 backdrop-blur-xl">
-                      <p className="truncate font-display text-[20px] font-semibold leading-tight text-[#1E1B18]">
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 border-t border-white/60 bg-[#EDF2EF]/80 px-4 py-3 backdrop-blur-xl">
+                      <p className="truncate font-display text-[20px] font-semibold leading-tight text-[#131D19]">
                         {demo.title}
                       </p>
-                      <p className="mt-0.5 truncate text-[11.5px] font-medium text-[#4A433B]">
+                      <p className="mt-0.5 truncate text-[11.5px] font-medium text-[#3A4B44]">
                         {demo.category}
                       </p>
                     </div>
@@ -386,7 +386,7 @@ export function AfterscrollDemoStage({
               key={demo.id}
               type="button"
               onClick={(event) => openPreview(demo, event.currentTarget)}
-              className="group relative aspect-[16/10] w-full overflow-hidden rounded-[22px] border border-[rgba(255,252,247,0.68)] bg-[#D9D0C3] text-left shadow-[var(--glass-shadow)] hover:border-white cursor-pointer t-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
+              className="group relative aspect-[16/10] w-full overflow-hidden rounded-[22px] border border-[rgba(255,255,255,0.74)] bg-[#DCE3DF] text-left shadow-[var(--glass-shadow)] hover:border-white cursor-pointer t-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
             >
               {demo.previewImage && (
                 <img
@@ -399,14 +399,14 @@ export function AfterscrollDemoStage({
                   className="h-full w-full object-cover object-top"
                 />
               )}
-              <span className="pointer-events-none absolute left-3 top-3 rounded-full border border-white/70 bg-[#EFEAE1]/80 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#1E1B18] backdrop-blur-md">
+              <span className="pointer-events-none absolute left-3 top-3 rounded-full border border-white/70 bg-[#EDF2EF]/84 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#131D19] backdrop-blur-md">
                 {demo.tier.replace(' Essential', '').replace(' Growth', '')}
               </span>
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 border-t border-white/60 bg-[#EFE9E0]/78 px-4 py-2.5 backdrop-blur-xl">
-                <p className="truncate font-display text-[19px] font-semibold leading-tight text-[#1E1B18]">
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 border-t border-white/60 bg-[#EDF2EF]/82 px-4 py-2.5 backdrop-blur-xl">
+                <p className="truncate font-display text-[19px] font-semibold leading-tight text-[#131D19]">
                   {demo.title}
                 </p>
-                <p className="mt-0.5 truncate text-[11px] font-medium text-[#4A433B]">
+                <p className="mt-0.5 truncate text-[11px] font-medium text-[#3A4B44]">
                   {demo.category}
                 </p>
               </div>
@@ -423,7 +423,7 @@ export function AfterscrollDemoStage({
             event.preventDefault();
             onOpenAllDemos();
           }}
-          className="apple-glass-pill inline-flex h-12 items-center justify-center gap-2.5 rounded-full px-7 text-sm font-semibold text-[var(--ink-primary)] hover:bg-[#1E1B18] hover:text-[#EFEAE1] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
+          className="apple-glass-pill inline-flex h-12 items-center justify-center gap-2.5 rounded-full px-7 text-sm font-semibold text-[var(--ink-primary)] hover:bg-[#1B4D3E] hover:text-[#F2F6F4] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
         >
           <span>View All {DEMO_CATALOG.length} Live Demos</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />

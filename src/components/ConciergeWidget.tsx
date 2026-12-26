@@ -159,7 +159,7 @@ export function ConciergeWidget({ onJumpToContact }: ConciergeWidgetProps) {
             className="glass-drawer mb-3 w-[min(390px,calc(100vw-2rem))] rounded-[24px] overflow-hidden flex flex-col origin-bottom-right"
           >
             {/* Header */}
-            <div className="flex items-center justify-between gap-3 bg-[#1E1B18]/95 px-5 py-4 text-[#F5F0EB] border-b border-white/10">
+            <div className="flex items-center justify-between gap-3 bg-[#131D19]/95 px-5 py-4 text-[#F2F6F4] border-b border-white/10">
               <div>
                 <p className="font-display font-bold text-[16px] leading-tight tracking-[-0.02em]">
                   Ask KCG Consulting
@@ -172,7 +172,7 @@ export function ConciergeWidget({ onJumpToContact }: ConciergeWidgetProps) {
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close Ask KCG chat"
-                className="rounded-full p-1.5 text-[#EAE5DF] hover:bg-white/10 hover:text-[#F5F0EB] transition-colors cursor-pointer"
+                className="rounded-full p-1.5 text-[#EAE5DF] hover:bg-white/10 hover:text-[#F2F6F4] transition-colors cursor-pointer"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -215,7 +215,7 @@ export function ConciergeWidget({ onJumpToContact }: ConciergeWidgetProps) {
                       key={prompt}
                       type="button"
                       onClick={() => void sendPrompt(prompt)}
-                      className="text-left rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)]/90 px-3.5 py-2 text-[12.5px] font-medium text-[var(--ink-primary)] hover:border-[#8C7260] hover:text-[var(--accent-ink)] t-surface cursor-pointer"
+                      className="text-left rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)]/90 px-3.5 py-2 text-[12.5px] font-medium text-[var(--ink-primary)] hover:border-[#1B4D3E] hover:text-[var(--accent-ink)] t-surface cursor-pointer"
                     >
                       {prompt}
                     </button>
@@ -258,7 +258,7 @@ export function ConciergeWidget({ onJumpToContact }: ConciergeWidgetProps) {
                 type="submit"
                 disabled={!input.trim() || loading}
                 aria-label="Send message"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1E1B18] text-[#F5F0EB] hover:bg-[#342F2A] disabled:opacity-45 t-surface cursor-pointer"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1B4D3E] text-[#F2F6F4] hover:bg-[#13392E] disabled:opacity-45 t-surface cursor-pointer"
               >
                 <Send className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -276,9 +276,9 @@ export function ConciergeWidget({ onJumpToContact }: ConciergeWidgetProps) {
         whileHover={prefersReduced ? undefined : { y: -2, scale: 1.03 }}
         whileTap={prefersReduced ? undefined : { scale: 0.97 }}
         transition={LIFT_SPRING}
-        className="group glass-nav glass-sheen inline-flex items-center gap-2 rounded-full px-4 py-3 text-[13.5px] font-semibold text-[var(--ink-primary)] hover:border-[#1E1B18] hover:bg-[#1E1B18] hover:text-[#F5F0EB] t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8C7260]"
+        className="group glass-nav glass-sheen inline-flex items-center gap-2 rounded-full px-4 py-3 text-[13.5px] font-semibold text-[var(--ink-primary)] hover:border-[#1B4D3E] hover:bg-[#1B4D3E] hover:text-[#F2F6F4] t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1B4D3E]"
       >
-        <MessageSquare className="h-4 w-4 text-[var(--accent-ink)] group-hover:text-[#F5F0EB]" aria-hidden="true" />
+        <MessageSquare className="h-4 w-4 text-[var(--accent-ink)] group-hover:text-[#F2F6F4]" aria-hidden="true" />
         <span>Ask KCG</span>
       </motion.button>
     </div>

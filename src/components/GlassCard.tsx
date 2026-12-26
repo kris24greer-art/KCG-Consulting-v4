@@ -18,10 +18,10 @@ export interface GlassCardProps extends React.HTMLAttributes<HTMLElement> {
 const VARIANT_CLASSES: Record<GlassCardVariant, string> = {
   panel: 'glass-panel rounded-[24px]',
   subtle:
-    'rounded-[20px] border border-[rgba(255,252,247,0.52)] bg-[rgba(246,241,234,0.36)] backdrop-blur-[24px] [-webkit-backdrop-filter:blur(24px)_saturate(160%)] [backdrop-filter:blur(24px)_saturate(160%)] shadow-[inset_0_1px_0_rgba(255,253,250,0.72),0_14px_32px_-20px_rgba(30,27,24,0.18)]',
+    'rounded-[20px] border border-[rgba(255,255,255,0.62)] bg-[rgba(246,250,248,0.44)] backdrop-blur-[24px] [-webkit-backdrop-filter:blur(24px)_saturate(160%)] [backdrop-filter:blur(24px)_saturate(160%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_14px_32px_-20px_rgba(19,29,25,0.16)]',
   pill: 'apple-glass-pill rounded-full',
   bordered:
-    'rounded-[24px] border border-[rgba(255,252,247,0.68)] bg-[rgba(250,247,242,0.52)] backdrop-blur-[28px] [-webkit-backdrop-filter:blur(28px)_saturate(170%)] [backdrop-filter:blur(28px)_saturate(170%)] shadow-[var(--glass-shadow)]',
+    'rounded-[24px] border border-[rgba(255,255,255,0.78)] bg-[rgba(248,252,250,0.64)] backdrop-blur-[28px] [-webkit-backdrop-filter:blur(28px)_saturate(170%)] [backdrop-filter:blur(28px)_saturate(170%)] shadow-[var(--glass-shadow)]',
 };
 
 /**

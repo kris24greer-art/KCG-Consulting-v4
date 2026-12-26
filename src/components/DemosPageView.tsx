@@ -93,7 +93,7 @@ export function DemosPageView({
 <button
               type="button"
               onClick={() => onBackHome(true)}
-              className="inline-flex h-9 items-center justify-center rounded-full bg-[var(--accent-copper-btn)] px-4 text-xs font-semibold text-[#F5F0EB] hover:bg-[var(--accent-copper-hover)] t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-bronze)]"
+              className="inline-flex h-9 items-center justify-center rounded-full bg-[var(--accent-copper-btn)] px-4 text-xs font-semibold text-[#F2F6F4] hover:bg-[var(--accent-copper-hover)] t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-bronze)]"
             >
               Book a Quick Chat
             </button>
@@ -123,7 +123,7 @@ export function DemosPageView({
               aria-expanded={filtersOpen}
               aria-controls="demo-filters-panel"
               onClick={() => setFiltersOpen((prev) => !prev)}
-              className={`inline-flex h-10 items-center gap-2 rounded-full border px-5 text-xs font-semibold t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8C7260] ${
+              className={`inline-flex h-10 items-center gap-2 rounded-full border px-5 text-xs font-semibold t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1B4D3E] ${
                 filtersOpen || hasActiveFilters
                   ? 'border-[var(--border-strong)] bg-[var(--btn-contrast-bg)] text-[var(--btn-contrast-text)]'
                   : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:border-[var(--border-strong)]'
@@ -149,7 +149,7 @@ export function DemosPageView({
               <button
                 type="button"
                 onClick={resetToAll}
-                className="text-xs font-semibold text-[var(--accent-ink)] underline underline-offset-4 hover:opacity-80 t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8C7260] rounded"
+                className="text-xs font-semibold text-[var(--accent-ink)] underline underline-offset-4 hover:opacity-80 t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1B4D3E] rounded"
               >
                 Reset
               </button>
@@ -178,7 +178,7 @@ export function DemosPageView({
                         type="button"
                         aria-pressed={isActive}
                         onClick={() => setSelectedField(pill.label)}
-                        className={`rounded-full px-4 py-2 text-xs font-semibold t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8C7260] ${
+                        className={`rounded-full px-4 py-2 text-xs font-semibold t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1B4D3E] ${
                           isActive
                             ? 'bg-[var(--btn-contrast-bg)] text-[var(--btn-contrast-text)]'
                             : 'border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] hover:border-[var(--border-strong)]'
@@ -210,9 +210,9 @@ export function DemosPageView({
                         type="button"
                         aria-pressed={isActive}
                         onClick={() => setSelectedTier(option.value)}
-                        className={`rounded-full px-4 py-1.5 text-xs font-semibold whitespace-nowrap t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8C7260] ${
+                        className={`rounded-full px-4 py-1.5 text-xs font-semibold whitespace-nowrap t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1B4D3E] ${
                           isActive
-                            ? 'bg-[#1E1B18] text-[#F5F0EB]'
+                            ? 'bg-[#1B4D3E] text-[#F2F6F4]'
                             : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                         }`}
                       >
@@ -251,7 +251,7 @@ export function DemosPageView({
                 <button
                   type="button"
                   onClick={() => onBackHome(true)}
-                  className="inline-flex h-10 items-center justify-center rounded-md bg-[#1E1B18] px-5 text-xs font-semibold text-[#F5F0EB] hover:bg-[#342F2A] t-surface cursor-pointer"
+                  className="inline-flex h-10 items-center justify-center rounded-md bg-[#1B4D3E] px-5 text-xs font-semibold text-[#F2F6F4] hover:bg-[#13392E] t-surface cursor-pointer"
                 >
                   Request Custom Concept
                 </button>

@@ -84,7 +84,7 @@ export function CapabilitiesBentoSection() {
                 className="flex"
               >
                 <GlassCard as="article" variant="panel" className="w-full p-7">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/60 bg-[rgba(250,247,242,0.52)] text-[var(--accent-mocha-deep)]">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/60 bg-[rgba(248,252,250,0.62)] text-[var(--accent-mocha-deep)]">
                     <Icon className="h-4.5 w-4.5" strokeWidth={1.6} aria-hidden="true" />
                   </span>
                   <h3 className="mt-4 font-display text-[25px] font-semibold leading-tight text-[var(--ink-primary)]">
@@ -124,7 +124,7 @@ export function CapabilitiesBentoSection() {
                 <span className="text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[var(--accent-mocha-deep)]">
                   Path 1 · Lead Focus
                 </span>
-                <span className="rounded-full border border-white/60 bg-[rgba(250,247,242,0.48)] px-3 py-0.5 text-[11.5px] font-medium text-[var(--ink-secondary)]">
+                <span className="rounded-full border border-white/60 bg-[rgba(248,252,250,0.58)] px-3 py-0.5 text-[11.5px] font-medium text-[var(--ink-secondary)]">
                   Works with any existing site
                 </span>
               </div>
@@ -157,7 +157,7 @@ export function CapabilitiesBentoSection() {
             <div className="mt-8 pt-5 border-t border-[var(--border-hairline)] flex flex-wrap items-center gap-3">
               <a
                 href="#pricing-path-1"
-                className="glass-sheen inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#1E1B18] px-5 text-[13.5px] font-semibold text-[#EFEAE1] hover:bg-[#342F2A] t-surface"
+                className="glass-sheen inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#1B4D3E] px-5 text-[13.5px] font-semibold text-[#F2F6F4] hover:bg-[#13392E] t-surface"
               >
                 <span>See Path 1 Pricing</span>
                 <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
@@ -185,7 +185,7 @@ export function CapabilitiesBentoSection() {
                 <span className="text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[var(--ink-secondary)]">
                   Path 2 · Companion Service
                 </span>
-                <span className="rounded-full border border-white/60 bg-[rgba(250,247,242,0.48)] px-3 py-0.5 text-[11.5px] font-medium text-[var(--ink-secondary)]">
+                <span className="rounded-full border border-white/60 bg-[rgba(248,252,250,0.58)] px-3 py-0.5 text-[11.5px] font-medium text-[var(--ink-secondary)]">
                   5 to 7 day launch
                 </span>
               </div>

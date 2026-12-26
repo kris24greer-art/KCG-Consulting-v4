@@ -148,7 +148,7 @@ export function DemoViewerModal({
                   type="button"
                   onClick={() => prevId && onSelectDemo(prevId)}
                   aria-label="Previous demo"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] hover:border-[var(--border-strong)] t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8C7260]"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] hover:border-[var(--border-strong)] t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1B4D3E]"
                 >
                   <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -156,7 +156,7 @@ export function DemoViewerModal({
                   type="button"
                   onClick={() => nextId && onSelectDemo(nextId)}
                   aria-label="Next demo"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] hover:border-[var(--border-strong)] t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8C7260]"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] hover:border-[var(--border-strong)] t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1B4D3E]"
                 >
                   <ChevronRight className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -181,7 +181,7 @@ export function DemoViewerModal({
                 type="button"
                 aria-pressed={viewport === 'desktop'}
                 onClick={() => setViewport('desktop')}
-                className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1.5 text-xs font-semibold t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8C7260] ${
+                className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1.5 text-xs font-semibold t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1B4D3E] ${
                   viewport === 'desktop'
                     ? 'bg-[var(--btn-contrast-bg)] text-[var(--btn-contrast-text)]'
                     : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -194,7 +194,7 @@ export function DemoViewerModal({
                 type="button"
                 aria-pressed={viewport === 'mobile'}
                 onClick={() => setViewport('mobile')}
-                className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1.5 text-xs font-semibold t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8C7260] ${
+                className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1.5 text-xs font-semibold t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1B4D3E] ${
                   viewport === 'mobile'
                     ? 'bg-[var(--btn-contrast-bg)] text-[var(--btn-contrast-text)]'
                     : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -209,7 +209,7 @@ export function DemoViewerModal({
               href={demo.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--border-strong)] t-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8C7260]"
+              className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--border-strong)] t-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1B4D3E]"
             >
               <span>Open Live Site</span>
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -220,7 +220,7 @@ export function DemoViewerModal({
               type="button"
               onClick={onClose}
               aria-label="Close live preview"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] hover:border-[var(--border-strong)] hover:bg-[var(--btn-contrast-bg)] hover:text-[var(--btn-contrast-text)] t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8C7260]"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] hover:border-[var(--border-strong)] hover:bg-[var(--btn-contrast-bg)] hover:text-[var(--btn-contrast-text)] t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1B4D3E]"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>

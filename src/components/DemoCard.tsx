@@ -29,7 +29,7 @@ export function DemoCard({
             className="h-full w-full object-cover object-top"
           />
         )}
-        <span className="pointer-events-none absolute left-3 top-3 rounded-full border border-white/70 bg-[#EFEAE1]/80 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#1E1B18] backdrop-blur-md">
+        <span className="pointer-events-none absolute left-3 top-3 rounded-full border border-white/70 bg-[#EDF2EF]/84 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#131D19] backdrop-blur-md">
           {demo.category} · {demo.tier}
         </span>
       </div>
@@ -48,7 +48,7 @@ export function DemoCard({
           <button
             type="button"
             onClick={(event) => onOpenPreview(demo, event.currentTarget)}
-            className="glass-sheen inline-flex h-10 flex-1 items-center justify-center rounded-full bg-[#1E1B18] px-4 text-xs font-semibold text-[#EFEAE1] hover:bg-[#342F2A] t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
+            className="glass-sheen inline-flex h-10 flex-1 items-center justify-center rounded-full bg-[#1B4D3E] px-4 text-xs font-semibold text-[#F2F6F4] hover:bg-[#13392E] t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
           >
             Live Preview
           </button>
@@ -59,7 +59,7 @@ export function DemoCard({
             rel="noopener noreferrer"
             aria-label={`Open ${demo.title} in a new tab`}
             onClick={() => trackSiteEvent('demo_click', `${demo.title} (external)`)}
-            className="apple-glass-pill inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#1E1B18] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
+            className="apple-glass-pill inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#131D19] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
           >
             <ExternalLink className="h-4 w-4" aria-hidden="true" />
           </a>

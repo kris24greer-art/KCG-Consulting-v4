@@ -106,7 +106,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
   return (
     <section
       id="pricing"
-      className="relative overflow-hidden bg-[var(--bg-surface)] text-[var(--ink-primary)] border-b border-[var(--border-hairline)] py-20 sm:py-28"
+      className="relative overflow-hidden bg-[var(--bg-surface)] topo-surface text-[var(--ink-primary)] border-b border-[var(--border-hairline)] py-20 sm:py-28"
     >
       <AmbientGlassBubbles variant="pricing" />
 
@@ -216,7 +216,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
                   transition={LIFT_SPRING}
                   className={`mt-7 flex h-11 w-full items-center justify-center gap-2 rounded-full text-[13.5px] font-semibold t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)] ${
                     tier.recommended
-                      ? 'glass-sheen bg-[#1E1B18] text-[#EFEAE1] hover:bg-[#342F2A]'
+                      ? 'glass-sheen bg-[#1B4D3E] text-[#F2F6F4] hover:bg-[#13392E]'
                       : 'apple-glass-pill text-[var(--ink-primary)]'
                   }`}
                 >
@@ -469,7 +469,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
                   onClick={() => setIncludeAutopilot((prev) => !prev)}
                   className={`inline-flex h-11 items-center gap-2 rounded-full px-5 text-[13px] font-semibold whitespace-nowrap shrink-0 cursor-pointer t-surface self-start md:self-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)] ${
                     includeAutopilot
-                      ? 'bg-[#1E1B18] text-[#EFEAE1]'
+                      ? 'bg-[#1B4D3E] text-[#F2F6F4]'
                       : 'apple-glass-pill text-[var(--ink-primary)]'
                   }`}
                 >
@@ -508,7 +508,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
                   whileHover={prefersReduced ? undefined : { y: -2 }}
                   whileTap={prefersReduced ? undefined : { y: 0 }}
                   transition={LIFT_SPRING}
-                  className="glass-sheen inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#1E1B18] px-6 text-[13.5px] font-semibold text-[#EFEAE1] hover:bg-[#342F2A] whitespace-nowrap shrink-0 cursor-pointer t-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
+                  className="glass-sheen inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#1B4D3E] px-6 text-[13.5px] font-semibold text-[#F2F6F4] hover:bg-[#13392E] whitespace-nowrap shrink-0 cursor-pointer t-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
                 >
                   <span>Choose this plan</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -524,7 +524,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
             const Icon = card.icon;
             return (
               <GlassCard key={card.title} as="article" variant="panel" className="p-6">
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/60 bg-[rgba(250,247,242,0.52)] text-[var(--accent-mocha-deep)]">
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/60 bg-[rgba(248,252,250,0.62)] text-[var(--accent-mocha-deep)]">
                   <Icon className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
                 </span>
                 <p className="mt-3.5 text-[14.5px] font-semibold text-[var(--ink-primary)]">
