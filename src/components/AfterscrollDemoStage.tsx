@@ -4,6 +4,7 @@ import { DEMO_CATALOG, type DemoItem } from '../data/demos';
 import { trackSiteEvent } from '../utils/siteLogic';
 import { DemoViewerModal } from './DemoViewerModal';
 import { SectionIndexHeader } from './MotionPrimitives';
+import { MountainRidgeContours } from './MountainRidgeContours';
 
 interface AfterscrollDemoStageProps {
   onOpenAllDemos: () => void;
@@ -18,10 +19,9 @@ function lerp(a: number, b: number, t: number): number {
 }
 
 /**
- * Pure Scroll-Pinned 3D Cylindrical Carousel showcasing the 12 fictional live demos.
- * Cards are generously spaced around a wide cylinder (`radius >= cardW * 2.75`)
- * so adjacent front cards have ~100px+ of open breathing room and never touch.
- * Includes click arrows & counter so visitors of any age can step easily.
+ * Frameless, full-width scroll-pinned 3D cylindrical arc of large full-bleed demo cards.
+ * Showcases all 12 fictional live builds directly over the dimmed warm linen canvas
+ * with Apple frosted-glass bottom caption bars and generous spacing between cards.
  */
 export function AfterscrollDemoStage({
   onOpenAllDemos,
@@ -40,7 +40,7 @@ export function AfterscrollDemoStage({
   const [activeDemoId, setActiveDemoId] = useState<string | null>(null);
   const [isCompact, setIsCompact] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
-  const [stageSize, setStageSize] = useState({ width: 1080, height: 500 });
+  const [stageSize, setStageSize] = useState({ width: 1440, height: 520 });
 
   const stageSizeRef = useRef(stageSize);
   stageSizeRef.current = stageSize;
@@ -74,7 +74,7 @@ export function AfterscrollDemoStage({
     const measure = () => {
       setStageSize({
         width: Math.max(320, node.clientWidth),
-        height: Math.max(340, node.clientHeight),
+        height: Math.max(320, node.clientHeight),
       });
     };
     measure();
@@ -91,10 +91,10 @@ export function AfterscrollDemoStage({
     const { width } = stageSizeRef.current;
     const total = DEMO_CATALOG.length;
 
-    // Sized so adjacent cards on the front arc ALWAYS have generous open air (>100px on desktop)
-    const cardW = clamp(width * 0.19, 175, 228);
-    const radius = Math.max(cardW * 2.75, width * 0.56);
-    const maxRotationDeg = ((total - 1) / total) * 360; // 330° across 12 demos
+    // Large full-bleed cards spinning along a wide frameless arc with generous open space
+    const cardW = clamp(width * 0.30, 280, 420);
+    const radius = Math.max(cardW * 2.52, width * 0.68);
+    const maxRotationDeg = ((total - 1) / total) * 360;
     const rotationDeg = clamp(progress, 0, 1) * maxRotationDeg;
 
     if (progressBarRef.current) {
@@ -119,17 +119,16 @@ export function AfterscrollDemoStage({
       }
 
       const x = sinVal * radius;
-      const z = cosVal * radius - radius * 0.84;
-      const y = Math.abs(sinVal) * 10; // Whisper-subtle horizon curve
+      const z = cosVal * radius - radius * 0.90;
+      const y = Math.abs(sinVal) * 14;
       const ry = angleDeg;
 
-      // Front arc stays crisp and interactive; back half gently fades so nothing crowds
-      const frontNorm = clamp((cosVal + 0.15) / 1.15, 0, 1);
+      const frontNorm = clamp((cosVal + 0.1) / 1.1, 0, 1);
       const isInteractive = cosVal > 0.25;
-      const scale = lerp(0.76, 1.04, frontNorm);
+      const scale = lerp(0.76, 1.0, frontNorm);
       const opacity = isInteractive
-        ? lerp(0.68, 1, clamp((cosVal - 0.25) / 0.75, 0, 1))
-        : lerp(0.08, 0.34, clamp((cosVal + 1) / 1.25, 0, 1));
+        ? lerp(0.74, 1, clamp((cosVal - 0.25) / 0.75, 0, 1))
+        : lerp(0.08, 0.28, clamp((cosVal + 1) / 1.25, 0, 1));
       const zIndex = Math.round((cosVal + 1) * 100);
 
       el.style.width = `${cardW.toFixed(1)}px`;
@@ -166,8 +165,8 @@ export function AfterscrollDemoStage({
       if (!runway) return;
       const rect = runway.getBoundingClientRect();
       const stickyBox = stickyBoxRef.current;
-      const stickyTop = stickyBox ? parseFloat(getComputedStyle(stickyBox).top) || 84 : 84;
-      const stickyHeight = stickyBox ? stickyBox.offsetHeight : window.innerHeight - stickyTop;
+      const stickyTop = stickyBox ? parseFloat(getComputedStyle(stickyBox).top) || 0 : 0;
+      const stickyHeight = stickyBox ? stickyBox.offsetHeight : window.innerHeight;
       const scrollable = Math.max(1, rect.height - stickyHeight);
       targetProgressRef.current = clamp((stickyTop - rect.top) / scrollable, 0, 1);
       if (rafRef.current === null) {
@@ -201,8 +200,8 @@ export function AfterscrollDemoStage({
     const rect = runway.getBoundingClientRect();
     const runwayTop = rect.top + window.scrollY;
     const stickyBox = stickyBoxRef.current;
-    const stickyTop = stickyBox ? parseFloat(getComputedStyle(stickyBox).top) || 84 : 84;
-    const stickyHeight = stickyBox ? stickyBox.offsetHeight : window.innerHeight - stickyTop;
+    const stickyTop = stickyBox ? parseFloat(getComputedStyle(stickyBox).top) || 0 : 0;
+    const stickyHeight = stickyBox ? stickyBox.offsetHeight : window.innerHeight;
     const scrollable = Math.max(1, runway.offsetHeight - stickyHeight);
     window.scrollTo({
       top: runwayTop - stickyTop + scrollable * targetProgress,
@@ -220,21 +219,16 @@ export function AfterscrollDemoStage({
 
   return (
     <div id="demos" className="scroll-mt-24">
-      {/* Calm Header Row */}
-      <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+      {/* Intro Header (centered container) */}
+      <div className="mx-auto max-w-6xl px-5 sm:px-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div className="max-w-2xl">
-          <SectionIndexHeader
-            index="02"
-            label={`Interactive Portfolio · ${DEMO_CATALOG.length} Fictional Demos`}
-            className="mb-4"
-          />
+          <SectionIndexHeader label="Selected Demos" className="mb-4" />
           <h2 className="type-heading text-[var(--ink-primary)]">
-            Scroll the wheel to explore every live demo.
+            Explore twelve live sample sites.
           </h2>
           <p className="mt-3 type-body text-[var(--ink-secondary)]">
-            Browse all {DEMO_CATALOG.length} sample builds made for Southern Oregon industries.
-            Scroll gently or use the arrows below, then click any site to preview both desktop and
-            mobile views.
+            Scroll gently to spin the full-width carousel, or use the arrows. Click any site to
+            open the interactive desktop and mobile preview.
           </p>
         </div>
 
@@ -251,32 +245,34 @@ export function AfterscrollDemoStage({
         </a>
       </div>
 
-      {/* Desktop Scroll-Pinned 3D Cylindrical Carousel */}
+      {/* Frameless Full-Width Scroll-Pinned 3D Cylindrical Arc */}
       {!isCompact && !reducedMotion ? (
         <div
           ref={runwayRef}
-          className="relative mt-10 min-h-[340vh]"
+          className="relative mt-6 min-h-[340vh]"
           data-testid="afterscroll-demo-runway"
         >
           <div
             ref={stickyBoxRef}
             data-testid="afterscroll-demo-sticky"
-            className="sticky top-[84px] flex h-[calc(100dvh-104px)] min-h-[min(520px,calc(100dvh-104px))] max-h-[820px] flex-col justify-between rounded-[30px] glass-panel viewfinder-corner p-5 sm:p-7 overflow-clip"
+            className="sticky top-0 flex h-[100dvh] w-full flex-col justify-between pt-[98px] pb-7 overflow-x-clip"
           >
-            <span aria-hidden="true" className="viewfinder-bracket viewfinder-bracket-tl" />
-            <span aria-hidden="true" className="viewfinder-bracket viewfinder-bracket-tr" />
-            <span aria-hidden="true" className="viewfinder-bracket viewfinder-bracket-bl" />
-            <span aria-hidden="true" className="viewfinder-bracket viewfinder-bracket-br" />
+            {/* Subtle mountain contour waves floating behind the open carousel */}
+            <MountainRidgeContours
+              variant="hero"
+              className="pointer-events-none absolute inset-x-0 bottom-0 z-0 opacity-75"
+            />
 
-            {/* Top Bar: Active Demo Readout + Previous / Next Click Arrows */}
-            <div className="relative z-20 flex flex-wrap items-center justify-between gap-3">
-              <div className="min-w-0">
-                <p className="font-mono-num text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--accent-mocha-deep)]">
-                  {String(activeIndex + 1).padStart(2, '0')} / {String(DEMO_CATALOG.length).padStart(2, '0')} · {activeDemoItem.category}
-                </p>
-                <p className="mt-0.5 truncate font-display text-2xl font-semibold leading-tight text-[var(--ink-primary)]">
+            {/* Top Active Readout & Prev/Next Frosted Controls */}
+            <div className="relative z-20 mx-auto w-full max-w-6xl px-5 sm:px-8 flex flex-wrap items-center justify-between gap-4">
+              <div className="glass-panel rounded-full px-5 py-2.5 flex items-center gap-3 min-w-0 max-w-full">
+                <span className="font-mono-num text-[11px] font-medium text-[var(--accent-mocha-deep)] shrink-0">
+                  {String(activeIndex + 1).padStart(2, '0')} / {String(DEMO_CATALOG.length).padStart(2, '0')}
+                </span>
+                <span aria-hidden="true" className="h-3.5 w-[1px] bg-[var(--border-strong)] shrink-0" />
+                <span className="truncate font-display text-[20px] font-semibold leading-none text-[var(--ink-primary)]">
                   {activeDemoItem.title}
-                </p>
+                </span>
               </div>
 
               <div className="flex items-center gap-2 shrink-0">
@@ -285,7 +281,7 @@ export function AfterscrollDemoStage({
                   onClick={() => jumpToIndex(activeIndex - 1)}
                   disabled={activeIndex === 0}
                   aria-label="Previous demo"
-                  className="apple-glass-pill flex h-10 w-10 items-center justify-center rounded-full text-[var(--ink-primary)] disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
+                  className="apple-glass-pill flex h-11 w-11 items-center justify-center rounded-full text-[var(--ink-primary)] disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
                 >
                   <ChevronLeft className="h-4.5 w-4.5" aria-hidden="true" />
                 </button>
@@ -294,19 +290,19 @@ export function AfterscrollDemoStage({
                   onClick={() => jumpToIndex(activeIndex + 1)}
                   disabled={activeIndex === DEMO_CATALOG.length - 1}
                   aria-label="Next demo"
-                  className="apple-glass-pill flex h-10 w-10 items-center justify-center rounded-full text-[var(--ink-primary)] disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
+                  className="apple-glass-pill flex h-11 w-11 items-center justify-center rounded-full text-[var(--ink-primary)] disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
                 >
                   <ChevronRight className="h-4.5 w-4.5" aria-hidden="true" />
                 </button>
               </div>
             </div>
 
-            {/* Pinned 3D Cylindrical Wheel Stage (NO overflow:hidden on preserve-3d layer) */}
+            {/* Open Full-Width 3D Perspective Arc (NO outer box, NO frame) */}
             <div
               ref={stageRef}
-              className="relative flex-1 w-full flex items-center justify-center my-4"
+              className="relative z-10 flex-1 w-full flex items-center justify-center"
               style={{
-                perspective: '1650px',
+                perspective: '1950px',
                 perspectiveOrigin: '50% 48%',
               }}
             >
@@ -328,32 +324,32 @@ export function AfterscrollDemoStage({
                       position: 'absolute',
                       transformStyle: 'preserve-3d',
                       backfaceVisibility: 'hidden',
-                      willChange: 'transform, opacity',
                     }}
-                    className="group rounded-[20px] border border-[var(--border-hairline)] bg-white/92 p-2.5 text-left shadow-[0_20px_44px_-22px_rgba(30,27,24,0.22),inset_0_1px_0_rgba(255,255,255,0.95)] hover:border-[var(--accent-mocha)] cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
+                    className="group aspect-[16/10] overflow-hidden rounded-[24px] border border-[rgba(255,252,247,0.72)] bg-[#D9D0C3] text-left shadow-[0_28px_60px_-22px_rgba(30,27,24,0.34)] hover:border-white cursor-pointer transition-[border-color,box-shadow] duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
                   >
-                    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[14px] bg-[var(--bg-subtle)]">
-                      {demo.previewImage && (
-                        <img
-                          src={demo.previewImage}
-                          alt={`${demo.title} preview`}
-                          width={960}
-                          height={720}
-                          loading="lazy"
-                          decoding="async"
-                          className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                        />
-                      )}
-                      <span className="pointer-events-none absolute left-2 top-2 rounded-full border border-white/70 bg-[#F5F0EB]/90 px-2.5 py-0.5 text-[10px] font-semibold text-[#1E1B18] backdrop-blur-md">
-                        {demo.tier.replace(' Essential', '').replace(' Growth', '')}
-                      </span>
-                    </div>
+                    {demo.previewImage && (
+                      <img
+                        src={demo.previewImage}
+                        alt={`${demo.title} preview`}
+                        width={960}
+                        height={600}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover object-top"
+                      />
+                    )}
 
-                    <div className="px-1.5 pt-3 pb-1">
-                      <p className="truncate font-display text-[17px] font-semibold leading-tight text-[var(--ink-primary)] group-hover:text-[var(--accent-mocha-deep)] t-surface">
+                    {/* Subtle top-left frosted tier pill */}
+                    <span className="pointer-events-none absolute left-3 top-3 rounded-full border border-white/70 bg-[#EFEAE1]/78 px-3 py-1 text-[10.5px] font-semibold text-[#1E1B18] backdrop-blur-md">
+                      {demo.tier.replace(' Essential', '').replace(' Growth', '')}
+                    </span>
+
+                    {/* Full-bleed frosted bottom caption bar */}
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 border-t border-white/60 bg-[#EFE9E0]/76 px-4 py-3 backdrop-blur-xl">
+                      <p className="truncate font-display text-[20px] font-semibold leading-tight text-[#1E1B18]">
                         {demo.title}
                       </p>
-                      <p className="mt-0.5 truncate text-[11px] text-[var(--ink-muted)]">
+                      <p className="mt-0.5 truncate text-[11.5px] font-medium text-[#4A433B]">
                         {demo.category}
                       </p>
                     </div>
@@ -362,26 +358,27 @@ export function AfterscrollDemoStage({
               </div>
             </div>
 
-            {/* Bottom Scroll Progress Hairline */}
-            <div className="relative z-20 flex flex-wrap items-center justify-between gap-4">
-              <div className="h-[1.5px] flex-1 max-w-[320px] overflow-hidden rounded-full bg-[var(--border-hairline)]">
-                <div
-                  ref={progressBarRef}
-                  className="h-full w-full origin-left bg-[var(--accent-mocha)]"
-                  style={{ transform: 'scaleX(0.04)' }}
-                />
+            {/* Bottom Frosted Pill Progress Dock */}
+            <div className="relative z-20 mx-auto max-w-6xl px-5 sm:px-8 w-full flex justify-center">
+              <div className="glass-panel rounded-full px-5 py-2.5 flex items-center gap-4">
+                <div className="h-[2px] w-36 sm:w-52 overflow-hidden rounded-full bg-[var(--border-hairline)]">
+                  <div
+                    ref={progressBarRef}
+                    className="h-full w-full origin-left bg-[var(--accent-mocha-deep)]"
+                    style={{ transform: 'scaleX(0.04)' }}
+                  />
+                </div>
+                <span className="font-mono-num text-[11px] text-[var(--ink-secondary)] whitespace-nowrap">
+                  Scroll to spin · Click to preview
+                </span>
               </div>
-
-              <span className="font-mono-num text-[11.5px] text-[var(--ink-muted)]">
-                Scroll gently or use arrows · Click any card for Desktop / Mobile preview
-              </span>
             </div>
           </div>
         </div>
       ) : (
-        /* Accessible Static / Reduced-Motion / Mobile 12-Build Grid */
+        /* Accessible Full-Bleed Mobile / Reduced-Motion Grid */
         <div
-          className="mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"
+          className="mx-auto max-w-6xl px-5 sm:px-8 mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
           data-testid="afterscroll-demo-grid-fallback"
         >
           {DEMO_CATALOG.map((demo) => (
@@ -389,29 +386,29 @@ export function AfterscrollDemoStage({
               key={demo.id}
               type="button"
               onClick={(event) => openPreview(demo, event.currentTarget)}
-              className="group glass-panel rounded-[20px] p-2.5 text-left hover:border-[var(--accent-mocha)] cursor-pointer t-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
+              className="group relative aspect-[16/10] w-full overflow-hidden rounded-[22px] border border-[rgba(255,252,247,0.68)] bg-[#D9D0C3] text-left shadow-[var(--glass-shadow)] hover:border-white cursor-pointer t-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
             >
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[13px] bg-[var(--bg-subtle)]">
-                {demo.previewImage && (
-                  <img
-                    src={demo.previewImage}
-                    alt={`${demo.title} preview`}
-                    width={960}
-                    height={720}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover object-top"
-                  />
-                )}
-                <span className="pointer-events-none absolute left-2 top-2 rounded-full border border-white/70 bg-[#F5F0EB]/90 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#1E1B18] backdrop-blur-md">
-                  {demo.tier.replace(' Essential', '').replace(' Growth', '')}
-                </span>
-              </div>
-              <div className="px-1.5 pt-3 pb-1">
-                <p className="font-display text-[19px] font-semibold leading-snug text-[var(--ink-primary)] group-hover:text-[var(--accent-mocha-deep)] t-surface">
+              {demo.previewImage && (
+                <img
+                  src={demo.previewImage}
+                  alt={`${demo.title} preview`}
+                  width={960}
+                  height={600}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover object-top"
+                />
+              )}
+              <span className="pointer-events-none absolute left-3 top-3 rounded-full border border-white/70 bg-[#EFEAE1]/80 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#1E1B18] backdrop-blur-md">
+                {demo.tier.replace(' Essential', '').replace(' Growth', '')}
+              </span>
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 border-t border-white/60 bg-[#EFE9E0]/78 px-4 py-2.5 backdrop-blur-xl">
+                <p className="truncate font-display text-[19px] font-semibold leading-tight text-[#1E1B18]">
                   {demo.title}
                 </p>
-                <p className="mt-0.5 text-[11.5px] text-[var(--ink-muted)]">{demo.category}</p>
+                <p className="mt-0.5 truncate text-[11px] font-medium text-[#4A433B]">
+                  {demo.category}
+                </p>
               </div>
             </button>
           ))}
@@ -419,21 +416,21 @@ export function AfterscrollDemoStage({
       )}
 
       {/* Bottom Catalog Link */}
-      <div className="mt-10 flex justify-center">
+      <div className="mt-10 flex justify-center px-5">
         <a
           href="#/demos"
           onClick={(event) => {
             event.preventDefault();
             onOpenAllDemos();
           }}
-          className="apple-glass-pill inline-flex h-12 items-center justify-center gap-2.5 rounded-full border-[#A89880] px-7 text-sm font-semibold text-[var(--ink-primary)] hover:bg-[#1E1B18] hover:text-[#F5F0EB] t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
+          className="apple-glass-pill inline-flex h-12 items-center justify-center gap-2.5 rounded-full px-7 text-sm font-semibold text-[var(--ink-primary)] hover:bg-[#1E1B18] hover:text-[#EFEAE1] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
         >
-          <span>View All {DEMO_CATALOG.length} Fictional Demos</span>
+          <span>View All {DEMO_CATALOG.length} Live Demos</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </a>
       </div>
 
-      {/* Live Preview Modal with Desktop/Mobile Toggle */}
+      {/* Interactive Live Preview Modal with Desktop/Mobile Toggle */}
       <DemoViewerModal
         demo={activeDemo}
         demos={DEMO_CATALOG}

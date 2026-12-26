@@ -27,7 +27,7 @@ const OVERVIEW_SLIDES = [
     index: '01',
     title: 'Practical AI Team Training',
     summary:
-      'We help your existing team turn repetitive emails, quotes, and daily admin into simple, private shortcuts — so people get more done and keep their weekends back.',
+      'We help your existing team turn repetitive emails, quotes, and daily admin into simple, private shortcuts so people get more done and keep their weekends back.',
     note: 'Works with any website · Private business AI plans',
   },
   {
@@ -98,11 +98,11 @@ export function HeroSection() {
 
   return (
     <>
-      {/* Floating Frosted-Glass Pill Navigation */}
+      {/* Floating Apple Frosted-Glass Pill Navigation */}
       <div className="fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-6 sm:pt-4 pointer-events-none">
         <header
           className={`pointer-events-auto mx-auto max-w-6xl rounded-full glass-nav t-surface ${
-            scrolled ? 'bg-[var(--bg-glass-strong)]' : ''
+            scrolled ? 'border-white/75' : ''
           }`}
         >
           <div className="flex h-[62px] items-center justify-between gap-3 px-4 sm:px-6">
@@ -114,11 +114,11 @@ export function HeroSection() {
               <BrandMark />
             </a>
 
-            {/* Center Nav with Apple Liquid-Bubble Gliding Pill */}
+            {/* Center Nav with Gliding Frosted Bubble */}
             <nav
               aria-label="Primary navigation"
               onMouseLeave={() => setHoveredNav(null)}
-              className="hidden lg:flex items-center gap-0.5 rounded-full bg-[var(--bg-glass-subtle)] border border-[var(--border-hairline)] p-1"
+              className="hidden lg:flex items-center gap-0.5 rounded-full apple-glass-track p-1"
             >
               {NAV_LINKS.map((link) => {
                 const isPillTarget = highlightedNav === link.href;
@@ -144,7 +144,7 @@ export function HeroSection() {
                         layoutId="nav-glass-bubble"
                         transition={BUBBLE_SPRING}
                         aria-hidden="true"
-                        className="absolute inset-0 z-0 rounded-full bg-white/90 border border-[var(--border-hairline)] shadow-[var(--rim-specular),0_4px_12px_-6px_rgba(30,27,24,0.16)]"
+                        className="absolute inset-0 z-0 rounded-full bg-[rgba(252,250,246,0.82)] border border-white/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_4px_12px_-6px_rgba(30,27,24,0.18)]"
                       />
                     )}
                     <span className="relative z-10 inline-flex items-center gap-1">
@@ -169,10 +169,10 @@ export function HeroSection() {
 
               <motion.a
                 href="#contact"
-                whileHover={prefersReduced ? undefined : { y: -1, scale: 1.02 }}
-                whileTap={prefersReduced ? undefined : { scale: 0.98 }}
+                whileHover={prefersReduced ? undefined : { y: -2 }}
+                whileTap={prefersReduced ? undefined : { y: 0 }}
                 transition={LIFT_SPRING}
-                className="glass-sheen inline-flex h-10 items-center justify-center rounded-full bg-[#1E1B18] px-5 text-[13px] font-semibold text-[#F5F0EB] hover:bg-[#342F2A] whitespace-nowrap shrink-0 t-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)]"
+                className="glass-sheen inline-flex h-10 items-center justify-center rounded-full bg-[#1E1B18] px-5 text-[13px] font-semibold text-[#EFEAE1] hover:bg-[#342F2A] whitespace-nowrap shrink-0 t-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)]"
               >
                 Book a Quick Chat
               </motion.a>
@@ -203,12 +203,12 @@ export function HeroSection() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22 }}
-            className="fixed inset-0 z-50 h-[100dvh] bg-[#F5F0EB]/82 backdrop-blur-xl p-4 sm:p-6 flex flex-col lg:hidden"
+            className="fixed inset-0 z-50 h-[100dvh] bg-[#1E1B18]/28 backdrop-blur-lg p-4 sm:p-6 flex flex-col lg:hidden"
           >
             <motion.div
-              initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: -12, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.98 }}
+              initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: -12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -8 }}
               transition={BUBBLE_SPRING}
               className="glass-drawer flex-1 rounded-[28px] p-6 flex flex-col justify-between overflow-y-auto"
             >
@@ -232,7 +232,7 @@ export function HeroSection() {
                     target={link.external ? '_blank' : undefined}
                     rel={link.external ? 'noopener noreferrer' : undefined}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center justify-between rounded-2xl px-4 py-3 font-display text-[28px] font-semibold tracking-[-0.02em] text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]/75 t-surface"
+                    className="flex items-center justify-between rounded-2xl px-4 py-3 font-display text-[28px] font-semibold tracking-[-0.02em] text-[var(--ink-primary)] hover:bg-white/35 t-surface"
                   >
                     <span>{link.label}</span>
                     {link.external ? (
@@ -255,7 +255,7 @@ export function HeroSection() {
                 <a
                   href="#contact"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="glass-sheen flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#1E1B18] px-6 text-sm font-semibold text-[#F5F0EB] hover:bg-[#342F2A] t-surface"
+                  className="glass-sheen flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#1E1B18] px-6 text-sm font-semibold text-[#EFEAE1] hover:bg-[#342F2A] t-surface"
                 >
                   <span>Book a Quick Chat</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -266,7 +266,7 @@ export function HeroSection() {
         )}
       </AnimatePresence>
 
-      {/* Hero Overview Lightbox Modal (triggered by centered frosted Play button) */}
+      {/* Hero Overview Lightbox Modal */}
       <AnimatePresence>
         {overviewOpen && (
           <motion.div
@@ -277,24 +277,24 @@ export function HeroSection() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setOverviewOpen(false)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E1B18]/45 backdrop-blur-sm p-4 sm:p-6"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E1B18]/45 backdrop-blur-md p-4 sm:p-6"
           >
             <motion.div
-              initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 16, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.97 }}
+              initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 8 }}
               transition={BUBBLE_SPRING}
               onClick={(event) => event.stopPropagation()}
               className="glass-drawer w-full max-w-3xl rounded-[28px] p-6 sm:p-9 max-h-[90vh] overflow-y-auto"
             >
               <div className="flex items-start justify-between gap-4 border-b border-[var(--border-hairline)] pb-5">
                 <div>
-                  <p className="font-mono-num text-[11px] font-medium uppercase tracking-[0.08em] text-[var(--accent-mocha-deep)]">
-                    2-Minute Overview · How KCG Works
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent-mocha-deep)]">
+                    KCG Consulting · Overview
                   </p>
                   <h2
                     id="overview-modal-title"
-                    className="mt-1.5 font-display text-3xl sm:text-4xl font-semibold tracking-[-0.02em] text-[var(--ink-primary)]"
+                    className="mt-1.5 font-display text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-[var(--ink-primary)]"
                   >
                     Calm tools built for real local teams.
                   </h2>
@@ -313,7 +313,7 @@ export function HeroSection() {
                 {OVERVIEW_SLIDES.map((slide) => (
                   <div
                     key={slide.index}
-                    className="rounded-[20px] border border-[var(--border-hairline)] bg-white/75 p-5 flex flex-col justify-between"
+                    className="glass-panel rounded-[20px] p-5 flex flex-col justify-between"
                   >
                     <div>
                       <span className="font-mono-num text-[11px] font-medium text-[var(--accent-mocha-deep)]">
@@ -346,7 +346,7 @@ export function HeroSection() {
                 <a
                   href="#contact"
                   onClick={() => setOverviewOpen(false)}
-                  className="glass-sheen inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#1E1B18] px-6 text-[13.5px] font-semibold text-[#F5F0EB] hover:bg-[#342F2A] t-surface"
+                  className="glass-sheen inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#1E1B18] px-6 text-[13.5px] font-semibold text-[#EFEAE1] hover:bg-[#342F2A] t-surface"
                 >
                   <span>Book a Quick Chat</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -357,17 +357,16 @@ export function HeroSection() {
         )}
       </AnimatePresence>
 
-      {/* Lighter Open-View Editorial Hero */}
+      {/* Dimmed Open-View Editorial Hero */}
       <section
         id="top"
-        className="relative overflow-hidden bg-[var(--bg-canvas)] text-[var(--ink-primary)] border-b border-[var(--border-hairline)] pt-24 pb-16 sm:pt-28 sm:pb-20"
+        className="relative overflow-hidden bg-[var(--bg-canvas)] text-[var(--ink-primary)] border-b border-[var(--border-hairline)] pt-24 pb-16 sm:pt-28 sm:pb-22"
       >
         <AmbientGlassBubbles variant="hero" />
 
-        {/* Signature Southern Oregon Mountain Ridge Contour Waves Along Lower Horizon */}
         <MountainRidgeContours
           variant="hero"
-          className="absolute inset-x-0 bottom-0 z-0 opacity-90"
+          className="absolute inset-x-0 bottom-0 z-0 opacity-85"
         />
 
         <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
@@ -380,41 +379,41 @@ export function HeroSection() {
             >
               <span>Central Point, Oregon</span>
               <span aria-hidden="true" className="text-[var(--stone-line)]">·</span>
-              <span>Serving Southern Oregon &amp; Statewide</span>
+              <span>Southern Oregon &amp; Statewide</span>
             </motion.p>
 
             <motion.h1
-              initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 16 }}
+              initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.72, delay: 0.05, ease: KCG_EASE }}
-              className="mt-4 font-display text-[clamp(2.6rem,5.2vw,4.35rem)] font-semibold leading-[1.03] tracking-[-0.025em] text-[var(--ink-primary)] text-balance"
+              className="mt-5 font-display text-[clamp(2.7rem,5.4vw,4.5rem)] font-medium leading-[1.03] tracking-[-0.025em] text-[var(--ink-primary)] text-balance"
             >
               Practical AI training and sites built to book more work.
             </motion.h1>
 
             <motion.p
-              initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 16 }}
+              initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.68, delay: 0.12, ease: KCG_EASE }}
-              className="mx-auto mt-4 max-w-2xl text-[15.5px] sm:text-[16.5px] leading-[1.64] text-[var(--ink-secondary)]"
+              className="mx-auto mt-4 max-w-2xl text-[15.5px] sm:text-[16.5px] leading-[1.66] text-[var(--ink-secondary)]"
             >
               Plain-English AI training that helps your team get more done and keep their weekends
-              back — paired with fast websites and instant lead follow-up. You own 100% of your
+              back, paired with fast websites and instant lead follow-up. You own 100% of your
               domain and brand.
             </motion.p>
 
             <motion.div
-              initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 14 }}
+              initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.18, ease: KCG_EASE }}
-              className="mt-6 flex flex-wrap items-center justify-center gap-3.5"
+              className="mt-7 flex flex-wrap items-center justify-center gap-3.5"
             >
               <motion.a
                 href="#contact"
-                whileHover={prefersReduced ? undefined : { y: -1, scale: 1.02 }}
-                whileTap={prefersReduced ? undefined : { scale: 0.98 }}
+                whileHover={prefersReduced ? undefined : { y: -2 }}
+                whileTap={prefersReduced ? undefined : { y: 0 }}
                 transition={LIFT_SPRING}
-                className="glass-sheen inline-flex h-11.5 items-center justify-center gap-2 rounded-full bg-[#1E1B18] px-7 text-[14px] font-semibold text-[#F5F0EB] hover:bg-[#342F2A] whitespace-nowrap t-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)]"
+                className="glass-sheen inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#1E1B18] px-7 text-[14px] font-semibold text-[#EFEAE1] hover:bg-[#342F2A] whitespace-nowrap t-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)]"
               >
                 <span>Book a Quick Chat</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -422,83 +421,72 @@ export function HeroSection() {
 
               <a
                 href="#demos"
-                className="apple-glass-pill inline-flex h-11.5 items-center justify-center rounded-full border-[#A89880] px-7 text-[14px] font-semibold text-[#1E1B18] whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
+                className="apple-glass-pill inline-flex h-12 items-center justify-center rounded-full px-7 text-[14px] font-semibold text-[#1E1B18] whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
               >
                 Explore Demos
               </a>
             </motion.div>
           </div>
 
-          {/* Widescreen 16:9 Frosted-Glass Video Preview Frame with Centered Play Button */}
+          {/* Widescreen 16:9 Frosted-Glass Preview Frame with Centered Play Button */}
           <motion.div
-            initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 22 }}
+            initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.78, delay: 0.24, ease: KCG_EASE }}
-            className="mx-auto mt-8 sm:mt-10 max-w-3xl"
+            className="mx-auto mt-9 sm:mt-11 max-w-3xl"
           >
-            <div className="glass-panel rounded-[30px] p-2.5 sm:p-3.5">
+            <div className="glass-panel rounded-[30px] p-2.5 sm:p-3">
               <button
                 type="button"
                 onClick={() => setOverviewOpen(true)}
-                aria-label="Play 2-minute overview of how KCG Consulting works"
-                className="group relative block aspect-[16/9] w-full overflow-hidden rounded-[22px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
+                aria-label="Open 2-minute overview of how KCG Consulting works"
+                className="group relative block aspect-[16/9] w-full overflow-hidden rounded-[22px] border border-[rgba(255,252,247,0.52)] text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
                 style={{
                   background:
-                    'linear-gradient(145deg, #FAF7F3 0%, #F0EAE1 54%, #E7DFD3 100%)',
+                    'linear-gradient(155deg, rgba(226,219,208,0.88) 0%, rgba(208,198,184,0.84) 55%, rgba(194,181,164,0.86) 100%)',
                 }}
               >
-                {/* Gentle top-left studio label */}
-                <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-5 pt-4 sm:px-7 sm:pt-6">
-                  <span className="font-mono-num text-[11px] font-medium tracking-[0.06em] uppercase text-[var(--ink-secondary)]">
-                    KCG Consulting · Studio Overview
-                  </span>
-                  <span className="font-mono-num text-[11px] text-[var(--ink-muted)]">
-                    3 Short Steps
-                  </span>
-                </div>
-
-                {/* Delicate stacked contour lines inside the preview frame */}
                 <MountainRidgeContours
                   variant="divider"
-                  className="absolute inset-x-0 bottom-0 h-[55%] opacity-80 transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  className="absolute inset-x-0 bottom-0 h-[58%] opacity-85"
                 />
 
-                {/* Soft frosted glass light reflection */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -top-16 left-1/4 h-56 w-56 rounded-full opacity-70"
+                  className="pointer-events-none absolute -top-12 right-[18%] h-52 w-52 rounded-full opacity-55"
                   style={{
                     background:
-                      'radial-gradient(circle, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0) 72%)',
+                      'radial-gradient(circle, rgba(255,253,248,0.75) 0%, rgba(255,253,248,0) 74%)',
                   }}
                 />
 
-                {/* Centered Translucent Frosted-Glass Play Button */}
-                <div className="absolute inset-0 z-10 flex flex-col items-center justify-center px-6 text-center">
-                  <span className="apple-glass-pill flex h-18 w-18 sm:h-22 sm:w-22 items-center justify-center rounded-full border-white/90 bg-white/62 text-[#1E1B18] shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_18px_40px_-14px_rgba(30,27,24,0.22)] group-hover:scale-108">
+                {/* Centered Translucent Frosted Play Button */}
+                <div className="absolute inset-0 z-10 flex items-center justify-center">
+                  <span className="flex h-20 w-20 sm:h-22 sm:w-22 items-center justify-center rounded-full border border-white/75 bg-[rgba(250,247,242,0.46)] backdrop-blur-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_20px_42px_-16px_rgba(30,27,24,0.28)] transition-[transform,background-color,box-shadow] duration-250 group-hover:-translate-y-1 group-hover:bg-[rgba(252,250,246,0.68)]">
                     <Play
-                      className="h-7 w-7 sm:h-8 sm:w-8 translate-x-0.5 fill-[#1E1B18]/10 text-[#1E1B18]"
+                      className="h-7 w-7 sm:h-8 sm:w-8 translate-x-0.5 fill-[#1E1B18]/12 text-[#1E1B18]"
                       strokeWidth={1.6}
                       aria-hidden="true"
                     />
                   </span>
-                  <span className="mt-4 font-display text-xl sm:text-2xl font-semibold text-[var(--ink-primary)]">
-                    See how KCG helps local teams in 2 minutes
-                  </span>
-                  <span className="mt-1 text-[12.5px] text-[var(--ink-secondary)]">
-                    Plain-English overview · Zero sales pitch
+                </div>
+
+                {/* Single Quiet Editorial Caption at Bottom */}
+                <div className="absolute inset-x-0 bottom-0 z-10 px-6 pb-5 pt-10 flex items-center justify-center">
+                  <span className="text-[12.5px] font-medium tracking-[0.02em] text-[#3A332C]">
+                    How KCG Consulting Works · 2-Minute Overview
                   </span>
                 </div>
               </button>
             </div>
           </motion.div>
 
-          {/* Quiet 3-Column Proof Strip */}
+          {/* Quiet 3-Column Frosted Proof Strip */}
           <motion.div
             initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.3, ease: KCG_EASE }}
-            className="mx-auto mt-8 max-w-4xl glass-panel rounded-[22px] px-6 py-5"
+            className="mx-auto mt-8 max-w-3xl glass-panel rounded-[24px] px-6 py-5"
           >
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-[var(--border-hairline)]">
               {HERO_PROOF_ITEMS.map((item, idx) => (

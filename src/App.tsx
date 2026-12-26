@@ -43,7 +43,7 @@ export default function App() {
     document.documentElement.classList.remove('dark');
     const colorMeta = document.querySelector('meta[name="theme-color"]');
     if (colorMeta) {
-      colorMeta.setAttribute('content', '#F5F0EB');
+      colorMeta.setAttribute('content', '#E2DBD0');
     }
     const schemeMeta = document.querySelector('meta[name="color-scheme"]');
     if (schemeMeta) {

@@ -11,6 +11,7 @@ import {
 import { SITE_CONFIG } from '../data/kcgSiteData';
 import { GlassCard } from './GlassCard';
 import {
+  AmbientGlassBubbles,
   EditorialReveal,
   KCG_EASE,
   SectionIndexHeader,
@@ -22,7 +23,7 @@ const WHY_NOW_PILLARS = [
     icon: Sparkles,
     title: 'Keep your people, cut the busywork',
     detail:
-      'Give your existing team simple shortcuts for estimates, emails, and daily paperwork — so good people spend less time chasing admin and get their weekends back.',
+      'Give your existing team simple shortcuts for estimates, emails, and daily paperwork so good people spend less time chasing admin and get their weekends back.',
   },
   {
     icon: ShieldCheck,
@@ -44,50 +45,46 @@ export function CapabilitiesBentoSection() {
   return (
     <section
       id="capabilities"
-      className="relative bg-[var(--bg-surface)] text-[var(--ink-primary)] border-b border-[var(--border-hairline)] py-20 sm:py-28"
+      className="relative overflow-hidden bg-[var(--bg-surface)] text-[var(--ink-primary)] border-b border-[var(--border-hairline)] py-20 sm:py-28"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <AmbientGlassBubbles variant="capabilities" />
+
+      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
         {/* Warm, Encouraging "Why Start Now" Header */}
         <div className="mx-auto max-w-2xl text-center">
           <SectionIndexHeader
-            index="01"
             label="Why Start Now"
             className="justify-center mb-4"
           />
           <EditorialReveal>
             <h2 className="type-heading text-[var(--ink-primary)]">
-              Help your team work calmer today — without losing the human touch.
+              Help your team work calmer today without losing the human touch.
             </h2>
           </EditorialReveal>
           <EditorialReveal delay={0.06}>
             <p className="mt-4 type-body text-[var(--ink-secondary)]">
-              Starting with practical AI now isn&apos;t about replacing great people or chasing
-              tech hype. It&apos;s about taking repetitive office work off your shoulders so your
-              business runs smoothly in a digital age — and you keep your evenings back.
+              Starting with practical AI now is never about replacing great people or chasing tech
+              hype. It clears repetitive office work off your plate so your business runs smoothly
+              and you keep your evenings back.
             </p>
           </EditorialReveal>
         </div>
 
-        {/* 3 Quiet Frosted Reassurance Tiles */}
+        {/* 3 Transparent Apple Frosted-Glass Pillars (NO tilt, razor-sharp hover text) */}
         <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
           {WHY_NOW_PILLARS.map((pillar, idx) => {
             const Icon = pillar.icon;
             return (
               <motion.div
                 key={pillar.title}
-                initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 16 }}
+                initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.16 }}
                 transition={{ duration: 0.55, delay: idx * 0.06, ease: KCG_EASE }}
                 className="flex"
               >
-                <GlassCard
-                  as="article"
-                  variant="panel"
-                  tilt
-                  className="w-full p-6 sm:p-7 hover:border-[var(--stone-line)]"
-                >
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--accent-mocha-deep)]">
+                <GlassCard as="article" variant="panel" className="w-full p-7">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/60 bg-[rgba(250,247,242,0.52)] text-[var(--accent-mocha-deep)]">
                     <Icon className="h-4.5 w-4.5" strokeWidth={1.6} aria-hidden="true" />
                   </span>
                   <h3 className="mt-4 font-display text-[25px] font-semibold leading-tight text-[var(--ink-primary)]">
@@ -103,44 +100,42 @@ export function CapabilitiesBentoSection() {
         </div>
 
         {/* Subtle Southern Oregon Contour Divider */}
-        <MountainRidgeContours variant="divider" className="my-12 sm:my-16" />
+        <MountainRidgeContours variant="divider" className="my-14 sm:my-16" />
 
-        {/* Two Simple Paths — Leading with Path 1 */}
+        {/* Two Clear Paths — Leading with Path 1 */}
         <div className="mx-auto max-w-2xl text-center mb-10">
-          <p className="font-mono-num text-[11px] font-medium uppercase tracking-[0.08em] text-[var(--accent-mocha-deep)]">
-            Two Clear Ways We Help
+          <p className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[var(--accent-mocha-deep)]">
+            Two Ways We Help
           </p>
-          <h3 className="mt-2 font-display text-3xl sm:text-[42px] font-semibold leading-[1.08] tracking-[-0.02em] text-[var(--ink-primary)]">
+          <h3 className="mt-2 font-display text-3xl sm:text-[42px] font-medium leading-[1.06] tracking-[-0.02em] text-[var(--ink-primary)]">
             Start with training, a new site, or both.
           </h3>
         </div>
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 items-stretch">
-          {/* Path 1 — LEAD OFFER */}
+          {/* Path 1 — Lead Offer */}
           <GlassCard
             as="article"
-            variant="panel"
-            corners
-            tilt
-            className="p-7 sm:p-9 border-[var(--accent-mocha)]/60 flex flex-col justify-between"
+            variant="bordered"
+            className="p-7 sm:p-9 flex flex-col justify-between"
           >
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono-num text-[11px] font-medium uppercase tracking-[0.08em] text-[var(--accent-mocha-deep)]">
+                <span className="text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[var(--accent-mocha-deep)]">
                   Path 1 · Lead Focus
                 </span>
-                <span className="rounded-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-0.5 text-[11.5px] font-medium text-[var(--ink-secondary)]">
+                <span className="rounded-full border border-white/60 bg-[rgba(250,247,242,0.48)] px-3 py-0.5 text-[11.5px] font-medium text-[var(--ink-secondary)]">
                   Works with any existing site
                 </span>
               </div>
 
-              <h3 className="mt-3 font-display text-3xl sm:text-[34px] font-semibold leading-[1.1] tracking-[-0.02em] text-[var(--ink-primary)]">
+              <h3 className="mt-3 font-display text-3xl sm:text-[34px] font-medium leading-[1.08] tracking-[-0.02em] text-[var(--ink-primary)]">
                 Practical AI Team Training &amp; Workflows
               </h3>
               <p className="mt-3 text-[15px] leading-relaxed text-[var(--ink-secondary)]">
-                Hands-on, plain-English training that fits how your business already works. We set
-                up a private workspace, build custom prompt playbooks, and guide your team month by
-                month — without confusing jargon.
+                Hands-on training tailored to how your business already works. We set up a private
+                workspace, build custom prompt playbooks, and guide your team month by month in
+                plain English.
               </p>
 
               <ul className="mt-6 space-y-3 border-t border-[var(--border-hairline)] pt-6 text-[14px] text-[var(--ink-primary)]">
@@ -154,7 +149,7 @@ export function CapabilitiesBentoSection() {
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-mocha-deep)]" aria-hidden="true" />
-                  <span>Monthly advisory check-ins as tools evolve — honest guidance before you buy</span>
+                  <span>Monthly advisory check-ins with honest guidance before you buy any tool</span>
                 </li>
               </ul>
             </div>
@@ -162,7 +157,7 @@ export function CapabilitiesBentoSection() {
             <div className="mt-8 pt-5 border-t border-[var(--border-hairline)] flex flex-wrap items-center gap-3">
               <a
                 href="#pricing-path-1"
-                className="glass-sheen inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#1E1B18] px-5 text-[13.5px] font-semibold text-[#F5F0EB] hover:bg-[#342F2A] t-surface"
+                className="glass-sheen inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#1E1B18] px-5 text-[13.5px] font-semibold text-[#EFEAE1] hover:bg-[#342F2A] t-surface"
               >
                 <span>See Path 1 Pricing</span>
                 <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
@@ -179,38 +174,35 @@ export function CapabilitiesBentoSection() {
             </div>
           </GlassCard>
 
-          {/* Path 2 — COMPANION OFFER */}
+          {/* Path 2 — Companion Offer */}
           <GlassCard
             as="article"
             variant="panel"
-            corners
-            tilt
-            className="p-7 sm:p-9 hover:border-[var(--stone-line)] flex flex-col justify-between"
+            className="p-7 sm:p-9 flex flex-col justify-between"
           >
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono-num text-[11px] font-medium uppercase tracking-[0.08em] text-[var(--ink-secondary)]">
+                <span className="text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[var(--ink-secondary)]">
                   Path 2 · Companion Service
                 </span>
-                <span className="rounded-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-0.5 text-[11.5px] font-medium text-[var(--ink-secondary)]">
+                <span className="rounded-full border border-white/60 bg-[rgba(250,247,242,0.48)] px-3 py-0.5 text-[11.5px] font-medium text-[var(--ink-secondary)]">
                   5 to 7 day launch
                 </span>
               </div>
 
-              <h3 className="mt-3 font-display text-3xl sm:text-[34px] font-semibold leading-[1.1] tracking-[-0.02em] text-[var(--ink-primary)]">
+              <h3 className="mt-3 font-display text-3xl sm:text-[34px] font-medium leading-[1.08] tracking-[-0.02em] text-[var(--ink-primary)]">
                 Done-For-You Websites &amp; Lead Follow-Up
               </h3>
               <p className="mt-3 text-[15px] leading-relaxed text-[var(--ink-secondary)]">
-                A calm, fast website designed around your trade or office — paired with automatic
-                text-back so missed calls and quote forms get answered before callers dial the next
-                listing.
+                A calm, fast website designed around your business, paired with automatic text-back
+                so missed calls and quote forms get answered before callers dial the next listing.
               </p>
 
               <ul className="mt-6 space-y-3 border-t border-[var(--border-hairline)] pt-6 text-[14px] text-[var(--ink-primary)]">
                 <li className="flex items-start gap-2.5">
                   <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-mocha-deep)]" aria-hidden="true" />
                   <span>
-                    Instant Lead Reply for missed calls &amp; forms — respects{' '}
+                    Instant Lead Reply for missed calls &amp; forms respecting{' '}
                     <span className="font-semibold">Oregon HB 3865 quiet hours (8:30 AM–7:30 PM PT)</span>
                   </span>
                 </li>
@@ -228,7 +220,7 @@ export function CapabilitiesBentoSection() {
             <div className="mt-8 pt-5 border-t border-[var(--border-hairline)] flex flex-wrap items-center gap-3">
               <a
                 href="#demos"
-                className="apple-glass-pill inline-flex h-11 items-center justify-center gap-2 rounded-full border-[#A89880] px-5 text-[13.5px] font-semibold text-[var(--ink-primary)]"
+                className="apple-glass-pill inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-[13.5px] font-semibold text-[var(--ink-primary)]"
               >
                 <span>Explore 12 Live Demos</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

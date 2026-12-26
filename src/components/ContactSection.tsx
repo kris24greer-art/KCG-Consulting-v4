@@ -245,11 +245,7 @@ export function ContactSection({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
           {/* Direct Local Human Contact Column */}
           <div className="lg:col-span-5">
-            <SectionIndexHeader
-              index="06"
-              label="Book a Quick Chat"
-              className="mb-4"
-            />
+            <SectionIndexHeader label="Book a Quick Chat" className="mb-4" />
             <EditorialReveal>
               <h2 className="type-heading text-[var(--ink-primary)]">
                 Let&apos;s have a quick, plain-English chat.
@@ -260,21 +256,21 @@ export function ContactSection({
               pressure, no corporate scripts — just an honest conversation with Kris.
             </p>
 
-            {/* Real Human Credibility Card */}
-            <GlassCard variant="panel" corners className="mt-7 p-4 sm:p-5">
+            {/* Human Credibility Card */}
+            <GlassCard variant="panel" className="mt-7 p-4 sm:p-5">
               <div className="flex items-start gap-4">
                 <img
                   src={SITE_CONFIG.founderPhotoSrc}
                   alt={`${SITE_CONFIG.founder}, Founder of ${SITE_CONFIG.name}`}
                   referrerPolicy="no-referrer"
-                  className="h-20 w-20 rounded-2xl object-cover object-[50%_14%] shrink-0 border border-[var(--border-hairline)]"
+                  className="h-20 w-20 rounded-2xl object-cover object-[50%_14%] shrink-0 border border-white/60"
                 />
                 <div className="min-w-0">
                   <p className="text-[14.5px] font-semibold text-[var(--ink-primary)] leading-snug">
                     {SITE_CONFIG.founder} · Founder
                   </p>
                   <p className="mt-0.5 text-[12px] text-[var(--ink-muted)]">
-                    Central Point, OR · Serving Southern Oregon &amp; Statewide
+                    Central Point, OR · Southern Oregon &amp; Statewide
                   </p>
                   <a
                     href={SITE_CONFIG.phoneHref}
@@ -287,42 +283,45 @@ export function ContactSection({
               </div>
             </GlassCard>
 
-            <div className="mt-6 space-y-3.5 border-t border-[var(--border-hairline)] pt-6 text-[14.5px]">
-              <a href={SITE_CONFIG.emailHref} className="flex items-center gap-3 group">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-white/80 text-[var(--ink-primary)] group-hover:border-[var(--accent-mocha)] t-surface">
-                  <Mail className="h-4 w-4" aria-hidden="true" />
-                </span>
-                <span className="font-medium text-[var(--ink-primary)] group-hover:text-[var(--accent-mocha-deep)] t-surface break-all">
-                  {SITE_CONFIG.email}
-                </span>
+            {/* Frosted Contact Detail Cards */}
+            <div className="mt-4 space-y-3">
+              <a href={SITE_CONFIG.emailHref} className="block group">
+                <GlassCard variant="subtle" className="px-4 py-3.5">
+                  <div className="flex items-center gap-3">
+                    <Mail className="h-4 w-4 shrink-0 text-[var(--accent-mocha-deep)]" aria-hidden="true" />
+                    <span className="text-[14px] font-medium text-[var(--ink-primary)] group-hover:text-[var(--accent-mocha-deep)] t-surface break-all">
+                      {SITE_CONFIG.email}
+                    </span>
+                  </div>
+                </GlassCard>
               </a>
 
-              <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-white/80 text-[var(--ink-primary)]">
-                  <AtSign className="h-4 w-4" aria-hidden="true" />
-                </span>
-                <span className="font-medium text-[var(--ink-secondary)]">
-                  @kcgconsultingor
-                </span>
-              </div>
+              <GlassCard variant="subtle" className="px-4 py-3.5">
+                <div className="flex items-center gap-3">
+                  <AtSign className="h-4 w-4 shrink-0 text-[var(--accent-mocha-deep)]" aria-hidden="true" />
+                  <span className="text-[14px] font-medium text-[var(--ink-secondary)]">
+                    @kcgconsultingor
+                  </span>
+                </div>
+              </GlassCard>
 
-              <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-white/80 text-[var(--ink-primary)]">
-                  <Clock className="h-4 w-4" aria-hidden="true" />
-                </span>
-                <span className="text-[14px] text-[var(--ink-secondary)]">
-                  {SITE_CONFIG.hours}
-                </span>
-              </div>
+              <GlassCard variant="subtle" className="px-4 py-3.5">
+                <div className="flex items-center gap-3">
+                  <Clock className="h-4 w-4 shrink-0 text-[var(--accent-mocha-deep)]" aria-hidden="true" />
+                  <span className="text-[13.5px] text-[var(--ink-secondary)]">
+                    {SITE_CONFIG.hours}
+                  </span>
+                </div>
+              </GlassCard>
             </div>
           </div>
 
-          {/* Frosted-Glass Intake Card */}
+          {/* Frosted-Glass Intake Form Card */}
           <div className="lg:col-span-7">
             <div className="glass-drawer rounded-[28px] p-6 sm:p-8">
               {submitted ? (
                 <div className="py-2">
-                  <p className="text-xs font-semibold uppercase tracking-[0.06em] text-[var(--accent-mocha-deep)]">
+                  <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--accent-mocha-deep)]">
                     Request received
                   </p>
                   <h3 className="mt-2 font-display font-semibold text-3xl leading-tight text-[var(--ink-primary)]">
@@ -336,7 +335,7 @@ export function ContactSection({
                     ({submitted.planLabel}).
                   </p>
 
-                  <div className="mt-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4 text-[13.5px] text-[var(--ink-secondary)] space-y-1.5">
+                  <div className="mt-6 glass-panel rounded-2xl p-4 text-[13.5px] text-[var(--ink-secondary)] space-y-1.5">
                     <p>
                       <span className="font-semibold text-[var(--ink-primary)]">Business:</span>{' '}
                       {submitted.businessName}
@@ -360,7 +359,7 @@ export function ContactSection({
                   <div className="mt-6 flex flex-wrap gap-3">
                     <a
                       href={`sms:+15414145546?&body=${encodeURIComponent(buildSummaryText(submitted))}`}
-                      className="glass-sheen inline-flex items-center justify-center gap-2 rounded-full bg-[#1E1B18] px-5 py-3 text-[13.5px] font-semibold text-[#F5F0EB] hover:bg-[#342F2A] t-surface"
+                      className="glass-sheen inline-flex items-center justify-center gap-2 rounded-full bg-[#1E1B18] px-5 py-3 text-[13.5px] font-semibold text-[#EFEAE1] hover:bg-[#342F2A] t-surface"
                     >
                       <MessageSquare className="h-4 w-4" aria-hidden="true" />
                       Text Kris now
@@ -420,7 +419,7 @@ export function ContactSection({
                           onClick={() => setInquiry(tab.id)}
                           className={`relative rounded-full py-2.5 px-3 text-[13.5px] font-semibold t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)] ${
                             isSelected
-                              ? 'text-[#F5F0EB]'
+                              ? 'text-[#EFEAE1]'
                               : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                           }`}
                         >
@@ -440,7 +439,7 @@ export function ContactSection({
 
                   {/* Dismissible Attached Plan Summary */}
                   {attachedSelection && (
-                    <div className="mt-5 flex items-start justify-between gap-3 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-4 py-3">
+                    <div className="mt-5 flex items-start justify-between gap-3 rounded-2xl glass-panel px-4 py-3">
                       <div className="text-[13px] leading-snug">
                         <span className="font-semibold text-[var(--accent-mocha-deep)] block text-xs">
                           Selected Plan
@@ -592,10 +591,10 @@ export function ContactSection({
                     <motion.button
                       type="submit"
                       disabled={submitting}
-                      whileHover={prefersReduced ? undefined : { y: -1, scale: 1.02 }}
-                      whileTap={prefersReduced ? undefined : { scale: 0.985 }}
+                      whileHover={prefersReduced ? undefined : { y: -2 }}
+                      whileTap={prefersReduced ? undefined : { y: 0 }}
                       transition={LIFT_SPRING}
-                      className="glass-sheen inline-flex items-center justify-center gap-2 rounded-full bg-[#1E1B18] px-7 py-3.5 text-[14.5px] font-semibold text-[#F5F0EB] hover:bg-[#342F2A] disabled:opacity-60 whitespace-nowrap t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
+                      className="glass-sheen inline-flex items-center justify-center gap-2 rounded-full bg-[#1E1B18] px-7 py-3.5 text-[14.5px] font-semibold text-[#EFEAE1] hover:bg-[#342F2A] disabled:opacity-60 whitespace-nowrap t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
                     >
                       <span>
                         {submitting
