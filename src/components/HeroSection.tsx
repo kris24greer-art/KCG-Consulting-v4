@@ -448,7 +448,7 @@ export function HeroSection() {
                 }}
               >
                 {/* Gentle top-left studio label */}
-                <div className="relative z-10 flex items-center justify-between px-5 pt-4 sm:px-7 sm:pt-6">
+                <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-5 pt-4 sm:px-7 sm:pt-6">
                   <span className="font-mono-num text-[11px] font-medium tracking-[0.06em] uppercase text-[var(--ink-secondary)]">
                     KCG Consulting · Studio Overview
                   </span>
