@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Check } from 'lucide-react';
 import {
   HOW_IT_WORKS_STEPS,
   PRACTICAL_WORKFLOWS,
@@ -9,10 +9,109 @@ import {
 import { EditorialReveal, KCG_EASE } from './MotionPrimitives';
 import { MountainRidgeContours } from './MountainRidgeContours';
 
+interface WorkbenchScenario {
+  id: string;
+  label: string;
+  trigger: string;
+  beforeTitle: string;
+  beforeLines: string[];
+  beforeTime: string;
+  afterTitle: string;
+  afterLines: string[];
+  afterTime: string;
+  humanControl: string;
+}
+
+const WORKBENCH_SCENARIOS: readonly WorkbenchScenario[] = [
+  {
+    id: 'leads',
+    label: 'Lead Follow-Up',
+    trigger: 'New web inquiry arrives at 2:14 PM while your team is with clients',
+    beforeTitle: 'Before: Manual inbox scramble',
+    beforeLines: [
+      'Inquiry sits unread in a shared inbox until 7:30 PM',
+      'Owner types a rushed reply from the couch after dinner',
+      'No follow-up reminder set if the prospect goes quiet',
+    ],
+    beforeTime: '5+ hours delay · 25 min admin',
+    afterTitle: 'After: Core Workflow active',
+    afterLines: [
+      'Instant natural reply sent in your voice within 60 seconds',
+      'Lead summary & next step organized into your team tracker',
+      'Polite 48-hour follow-up drafted for one-click approval',
+    ],
+    afterTime: 'Under 60 sec · Zero evening catch-up',
+    humanControl: 'You approve outgoing templates; zero daytime voice bots.',
+  },
+  {
+    id: 'quotes',
+    label: 'Quote Requests',
+    trigger: 'Customer sends 4 photos, a voicemail, and two scattered texts',
+    beforeTitle: 'Before: Re-typing from scratch',
+    beforeLines: [
+      'Office staff hunts across email, texts, and sticky notes',
+      'Estimate rebuilt manually in Word or a spreadsheet',
+      'Quote goes out 3 days later after a competitor already booked',
+    ],
+    beforeTime: '45 min per quote · 3-day lag',
+    afterTitle: 'After: Core Workflow active',
+    afterLines: [
+      'Notes & details extracted into your exact estimate format',
+      'Scope, line items, and follow-up email drafted in 2 minutes',
+      'Estimator reviews numbers, adjusts if needed, and sends same day',
+    ],
+    afterTime: '4 min review · Same-day turnaround',
+    humanControl: 'Runs inside your paid business AI account; pricing stays human-checked.',
+  },
+  {
+    id: 'missed-call',
+    label: 'Missed-Call Text',
+    trigger: 'Prospect calls while hands are full on a job or in a meeting',
+    beforeTitle: 'Before: Voicemail dead end',
+    beforeLines: [
+      'Caller hits voicemail and immediately dials the next company',
+      'Owner listens to muffled message hours later on the drive home',
+      'Callback goes unanswered and the job quietly disappears',
+    ],
+    beforeTime: 'Lost lead · Manual callback tag',
+    afterTitle: 'After: Core Workflow active',
+    afterLines: [
+      'Automatic local text checks in immediately during quiet hours',
+      'Customer replies with what they need in plain text',
+      'Clean job summary & contact details ping straight to your cell',
+    ],
+    afterTime: '15 sec response · Quiet hours respected',
+    humanControl: 'Strictly respects Oregon HB 3865 quiet hours (8:30 AM–7:30 PM PT).',
+  },
+  {
+    id: 'files',
+    label: 'Client File Audit',
+    trigger: 'Monthly intake packets, invoices, and job folders pile up',
+    beforeTitle: 'Before: Digging through folders',
+    beforeLines: [
+      'Missing signatures or unpaid invoices caught weeks too late',
+      'Every team member names and files documents differently',
+      'Friday afternoon disappears into tedious folder checks',
+    ],
+    beforeTime: '3+ hours weekly admin',
+    afterTitle: 'After: Core Workflow active',
+    afterLines: [
+      'Standardized naming & checklist audit flags missing items fast',
+      'Polite invoice reminders & handoff notes drafted automatically',
+      'Anyone in the office sees job status in 10 seconds flat',
+    ],
+    afterTime: '12 min weekly review',
+    humanControl: '100% inside your own business workspace; data never trains public AI.',
+  },
+];
+
 export function CapabilitiesBentoSection() {
+  const [activeScenarioId, setActiveScenarioId] = useState<string>(WORKBENCH_SCENARIOS[0].id);
   const [selectedWorkflowId, setSelectedWorkflowId] = useState<string>(PRACTICAL_WORKFLOWS[0].id);
   const prefersReduced = useReducedMotion();
 
+  const activeScenario =
+    WORKBENCH_SCENARIOS.find((item) => item.id === activeScenarioId) ?? WORKBENCH_SCENARIOS[0];
   const activeWorkflow =
     PRACTICAL_WORKFLOWS.find((w) => w.id === selectedWorkflowId) ?? PRACTICAL_WORKFLOWS[0];
 
@@ -22,7 +121,194 @@ export function CapabilitiesBentoSection() {
       className="relative bg-[var(--bg-surface)] text-[var(--ink-primary)] border-b border-[var(--border-hairline)] py-20 sm:py-28"
     >
       <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
-        {/* Part 1: Asymmetric Sticky Editorial Sequence (How It Works — 3 Simple Steps) */}
+        {/* Chapter 2A: Verified Late-2026 "Dabbling vs. Workflow Gap" Visual Data Story */}
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-6">
+            <EditorialReveal>
+              <h2 className="type-heading text-[var(--ink-primary)]">
+                Most businesses are dabbling. Very few have real workflows.
+              </h2>
+            </EditorialReveal>
+            <p className="mt-4 max-w-[48ch] text-[15.5px] leading-[1.68] text-[var(--ink-secondary)]">
+              The opportunity right now isn&apos;t chasing shiny apps — it&apos;s turning the tools
+              you already pay for into repeatable daily habits so your whole team grows together.
+            </p>
+          </div>
+
+          {/* Visual Proportion Comparison Bars */}
+          <div className="lg:col-span-6 space-y-6">
+            <div>
+              <div className="flex items-baseline justify-between gap-4">
+                <span className="text-[14.5px] font-medium text-[var(--ink-primary)]">
+                  Small businesses using AI in some area
+                </span>
+                <span className="font-display text-[2rem] font-medium leading-none text-[var(--ink-primary)] tabular">
+                  66%–74%
+                </span>
+              </div>
+              <div className="mt-2.5 h-2.5 w-full overflow-hidden rounded-full bg-[rgba(168,152,128,0.22)]">
+                <motion.div
+                  initial={prefersReduced ? { scaleX: 0.72 } : { scaleX: 0 }}
+                  whileInView={{ scaleX: 0.72 }}
+                  viewport={{ once: true, amount: 0.5 }}
+                  transition={{ duration: 0.9, ease: KCG_EASE }}
+                  className="h-full w-full origin-left rounded-full bg-[var(--stone-line)]"
+                />
+              </div>
+            </div>
+
+            <div>
+              <div className="flex items-baseline justify-between gap-4">
+                <span className="text-[14.5px] font-medium text-[var(--ink-primary)]">
+                  Workers automating full daily workflows
+                </span>
+                <span className="font-display text-[2rem] font-medium leading-none text-[var(--accent-mocha-deep)] tabular">
+                  Only 6%
+                </span>
+              </div>
+              <div className="mt-2.5 h-2.5 w-full overflow-hidden rounded-full bg-[rgba(168,152,128,0.22)]">
+                <motion.div
+                  initial={prefersReduced ? { scaleX: 0.08 } : { scaleX: 0 }}
+                  whileInView={{ scaleX: 0.08 }}
+                  viewport={{ once: true, amount: 0.5 }}
+                  transition={{ duration: 0.9, delay: 0.12, ease: KCG_EASE }}
+                  className="h-full w-full origin-left rounded-full bg-[#1E1B18]"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-6 pt-4 border-t border-[var(--border-hairline)]">
+              <div>
+                <p className="font-display text-[1.9rem] font-medium leading-none text-[var(--ink-primary)] tabular">
+                  89% vs. 82%
+                </p>
+                <p className="mt-1.5 text-[13.5px] leading-snug text-[var(--ink-secondary)]">
+                  Sales growth for AI adopters (+7-pt lead · U.S. Chamber 2026)
+                </p>
+              </div>
+              <div>
+                <p className="font-display text-[1.9rem] font-medium leading-none text-[var(--ink-primary)] tabular">
+                  4× More Hiring
+                </p>
+                <p className="mt-1.5 text-[13.5px] leading-snug text-[var(--ink-secondary)]">
+                  Firms use AI to support &amp; grow staff (Intuit QuickBooks 2026)
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Chapter 2B: Interactive Before / After Workflow Workbench */}
+        <div className="mt-12 glass-panel rounded-[28px] p-5 sm:p-8">
+          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between pb-6 border-b border-[var(--border-hairline)]">
+            <p className="text-[14.5px] font-medium text-[var(--ink-primary)]">
+              Inspect a live daily workflow transformation:
+            </p>
+            <div
+              role="tablist"
+              aria-label="Workflow transformations"
+              className="inline-flex flex-wrap items-center gap-1 rounded-full apple-glass-track p-1 self-start md:self-auto"
+            >
+              {WORKBENCH_SCENARIOS.map((scenario) => {
+                const isSelected = scenario.id === activeScenario.id;
+                return (
+                  <button
+                    key={scenario.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    onClick={() => setActiveScenarioId(scenario.id)}
+                    className={`relative rounded-full px-3.5 py-1.5 text-[13px] font-medium cursor-pointer t-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)] ${
+                      isSelected
+                        ? 'text-[var(--ink-primary)]'
+                        : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                    }`}
+                  >
+                    {isSelected && (
+                      <motion.span
+                        layoutId="workbench-tab-pill"
+                        transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                        className="absolute inset-0 -z-10 rounded-full bg-[rgba(255,253,250,0.92)] border border-white/85 shadow-[0_4px_12px_-6px_rgba(30,27,24,0.16)]"
+                      />
+                    )}
+                    {scenario.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeScenario.id}
+              initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -6 }}
+              transition={{ duration: 0.24, ease: KCG_EASE }}
+              className="pt-6"
+            >
+              <p className="text-[14.5px] font-medium text-[var(--ink-primary)]">
+                <span className="text-[var(--accent-mocha)]">Scenario:</span>{' '}
+                {activeScenario.trigger}
+              </p>
+
+              <div className="mt-5 grid gap-6 md:grid-cols-2 md:divide-x md:divide-[var(--border-hairline)]">
+                <div className="md:pr-6">
+                  <div className="flex items-baseline justify-between gap-3 pb-3 border-b border-[var(--border-hairline)]">
+                    <h3 className="text-[15px] font-semibold text-[var(--ink-muted)]">
+                      {activeScenario.beforeTitle}
+                    </h3>
+                    <span className="tabular text-[13px] text-[var(--ink-muted)]">
+                      {activeScenario.beforeTime}
+                    </span>
+                  </div>
+                  <ul className="mt-4 space-y-3 text-[15px] leading-[1.6] text-[var(--ink-muted)]">
+                    {activeScenario.beforeLines.map((line) => (
+                      <li key={line} className="flex items-start gap-2.5">
+                        <span
+                          aria-hidden="true"
+                          className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--stone-line)]"
+                        />
+                        <span>{line}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="md:pl-6">
+                  <div className="flex items-baseline justify-between gap-3 pb-3 border-b border-[var(--border-hairline)]">
+                    <h3 className="text-[15px] font-semibold text-[var(--ink-primary)]">
+                      {activeScenario.afterTitle}
+                    </h3>
+                    <span className="tabular text-[13px] font-semibold text-[var(--accent-mocha-deep)]">
+                      {activeScenario.afterTime}
+                    </span>
+                  </div>
+                  <ul className="mt-4 space-y-3 text-[15px] leading-[1.6] text-[var(--ink-primary)]">
+                    {activeScenario.afterLines.map((line) => (
+                      <li key={line} className="flex items-start gap-2.5">
+                        <Check
+                          className="mt-1 h-4 w-4 shrink-0 text-[var(--accent-mocha)]"
+                          aria-hidden="true"
+                        />
+                        <span>{line}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <p className="mt-6 pt-4 border-t border-[var(--border-hairline)] text-[13.5px] text-[var(--ink-secondary)]">
+                {activeScenario.humanControl}
+              </p>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        {/* Mountain Ridge Horizon Transition */}
+        <MountainRidgeContours variant="divider" className="my-16 sm:my-20 h-12 opacity-80" />
+
+        {/* Chapter 2C: Asymmetric Sticky How It Works Sequence */}
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-5 lg:sticky lg:top-28">
             <EditorialReveal>
@@ -31,8 +317,8 @@ export function CapabilitiesBentoSection() {
               </h2>
             </EditorialReveal>
             <p className="mt-5 max-w-[44ch] text-[15.5px] leading-[1.68] text-[var(--ink-secondary)]">
-              No bloated rollouts or confusing jargon. We fix your single biggest bottleneck inside
-              the tools you already pay for, then grow one clean line item at a time.
+              We fix your single biggest bottleneck inside the tools you already pay for, then grow
+              one clean line item at a time.
             </p>
             <p className="mt-5 pt-5 border-t border-[var(--border-hairline)] max-w-[44ch] text-[14.5px] font-medium text-[var(--ink-primary)]">
               You own 100% of your accounts, domain, data, and brand.
@@ -69,7 +355,7 @@ export function CapabilitiesBentoSection() {
         {/* Mountain Ridge Horizon Transition */}
         <MountainRidgeContours variant="divider" className="my-16 sm:my-20 h-12 opacity-80" />
 
-        {/* Part 2: Interactive Architectural Ledger of 6 Practical Workflows (Zero Icon-in-Circle Grid) */}
+        {/* Chapter 2D: Interactive 6-Workflow Folio */}
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-6">
             <EditorialReveal>
@@ -127,9 +413,8 @@ export function CapabilitiesBentoSection() {
             </div>
           </div>
 
-          {/* Right Sticky Frosted Folio Detail + Client-Owned Privacy */}
           <div className="lg:col-span-6 lg:sticky lg:top-28 space-y-6">
-            <div className="glass-panel rounded-[26px] p-7 sm:p-9 min-h-[260px] flex flex-col justify-between">
+            <div className="glass-panel rounded-[26px] p-7 sm:p-9 min-h-[250px] flex flex-col justify-between">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeWorkflow.id}
@@ -151,26 +436,43 @@ export function CapabilitiesBentoSection() {
               </AnimatePresence>
             </div>
 
-            <div className="px-1 space-y-4">
-              <p className="text-[14.5px] leading-[1.66] text-[var(--ink-secondary)]">
-                <strong className="font-semibold text-[var(--ink-primary)]">
-                  Private business licenses only:
-                </strong>{' '}
-                Your team runs on client-owned paid AI accounts (~$20–$30/user/mo paid directly to
-                Google, OpenAI, or Anthropic) so company data stays private and out of free consumer
-                AI tools.
-              </p>
+            <p className="px-1 text-[14.5px] leading-[1.66] text-[var(--ink-secondary)]">
+              <strong className="font-semibold text-[var(--ink-primary)]">
+                Private business licenses only:
+              </strong>{' '}
+              Your team runs on client-owned paid AI accounts (~$20–$30/user/mo paid directly to
+              Google, OpenAI, or Anthropic) so company data stays private and out of free consumer
+              AI tools.
+            </p>
+          </div>
+        </div>
 
-              <a
-                href={SITE_CONFIG.aiFieldGuideUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-[var(--ink-primary)] underline decoration-[var(--stone-line)] underline-offset-4 hover:decoration-[var(--ink-primary)] t-surface"
-              >
-                <span>Walk through our interactive AI Field Guide</span>
-                <ArrowUpRight className="h-4 w-4 text-[var(--accent-mocha)]" aria-hidden="true" />
-              </a>
+        {/* Chapter 3: Signature Editorial Bridge to Interactive AI Field Guide Subdomain */}
+        <div className="mt-16 sm:mt-20 glass-panel rounded-[28px] p-7 sm:p-10 relative overflow-hidden">
+          <MountainRidgeContours
+            variant="divider"
+            className="absolute inset-x-0 bottom-0 h-20 opacity-65"
+          />
+          <div className="relative z-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+            <div className="max-w-2xl">
+              <h3 className="font-display text-[2rem] sm:text-[2.4rem] font-medium leading-[1.08] text-[var(--ink-primary)]">
+                Want the full visual walkthrough? Step into the Interactive AI Field Guide.
+              </h3>
+              <p className="mt-3 text-[15.5px] leading-[1.66] text-[var(--ink-secondary)]">
+                Explore our cinematic companion guide featuring an interactive 60-second diagnostic,
+                guided workflow paths, and a custom team builder — built for owners who want to see
+                how everything fits together step by step.
+              </p>
             </div>
+            <a
+              href={SITE_CONFIG.aiFieldGuideUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="apple-glass-pill shrink-0 inline-flex h-12 items-center justify-center gap-2 rounded-full px-7 text-[14.5px] font-semibold text-[#1E1B18] hover:bg-[#1E1B18] hover:text-[#F5F0EB] self-start lg:self-center"
+            >
+              <span>Open AI Field Guide</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
           </div>
         </div>
       </div>
