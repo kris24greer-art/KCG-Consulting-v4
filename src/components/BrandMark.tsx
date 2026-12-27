@@ -1,57 +1,53 @@
-import type { ReactNode } from 'react';
-
+/**
+ * Swappable typographic wordmark slot for KCG Consulting.
+ * Warm Neutral Quiet Luxury palette: #1E1B18 espresso, #8C7260 mocha hairline, #7D746A warm stone.
+ */
 interface BrandMarkProps {
   className?: string;
-  /** Optional swappable icon mark slot so a final icon mark can be dropped in later. */
-  iconSlot?: ReactNode;
-  variant?: 'light' | 'dark';
+  variant?: 'dark' | 'light';
 }
 
-/**
- * Refined typographic "KCG Consulting" SVG wordmark slot.
- * Grounded Southern Oregon palette: Deep Basalt serif KCG, Table Rock Cedar hairline, Slate Pine CONSULTING.
- */
-export function BrandMark({
-  className = '',
-  iconSlot,
-}: BrandMarkProps) {
+export function BrandMark({ className = '' }: BrandMarkProps) {
   return (
-    <span className={`inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 ${className}`}>
-      {iconSlot && <span className="inline-flex shrink-0">{iconSlot}</span>}
+    <span
+      className={`inline-flex items-center select-none ${className}`}
+      data-logo-slot="kcg-wordmark"
+    >
       <svg
-        viewBox="0 0 198 28"
+        viewBox="0 0 214 28"
         fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="h-[23px] w-auto"
         role="img"
         aria-label="KCG Consulting"
-        className="h-[22px] w-auto sm:h-[24px] shrink-0"
       >
         <text
           x="0"
           y="21"
-          fontFamily='"Cormorant Garamond", Georgia, "Times New Roman", serif'
-          fontSize="24"
+          fill="#1E1B18"
+          fontFamily="'Cormorant Garamond', Georgia, serif"
+          fontSize="23"
           fontWeight="600"
-          letterSpacing="0.06em"
-          fill="#131D19"
+          letterSpacing="1.6"
         >
           KCG
         </text>
         <line
-          x1="67"
-          y1="6"
-          x2="67"
-          y2="22"
-          stroke="#9A5230"
-          strokeWidth="1.5"
+          x1="60"
+          y1="6.5"
+          x2="60"
+          y2="21.5"
+          stroke="#8C7260"
+          strokeWidth="1.25"
         />
         <text
-          x="78"
-          y="18.5"
-          fontFamily='"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif'
-          fontSize="12"
+          x="70"
+          y="18.2"
+          fill="#7D746A"
+          fontFamily="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif"
+          fontSize="10.5"
           fontWeight="600"
-          letterSpacing="0.16em"
-          fill="#3A4B44"
+          letterSpacing="2.8"
         >
           CONSULTING
         </text>
@@ -59,6 +55,3 @@ export function BrandMark({
     </span>
   );
 }
-
-export const KcgWordmark = BrandMark;
-export default BrandMark;

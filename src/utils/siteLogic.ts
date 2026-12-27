@@ -1,22 +1,34 @@
 import {
-  CORE_TIERS,
-  OPERATIONS_AUTOPILOT_ADDON,
+  CORE_ENGINE_PRICING,
+  FOUNDING_BUNDLE,
+  GROWTH_MULTIPLIERS,
   SITE_CONFIG,
-  type CoreTierId,
   type LeadRecord,
 } from '../data/kcgSiteData';
 
-export interface SelectedAddOns {
-  operationsAutopilot: boolean;
+export interface CoreBuildOptions {
+  seats: number;
+  includeWebsiteHub: boolean;
+  includeSocialReviews: boolean;
+  applyFoundingBundle: boolean;
+  applyPilotCredit: boolean;
 }
 
-export interface CalculatedPlanSummary {
-  setupTotal: number;
+export interface CalculatedCoreSummary {
+  seats: number;
+  coreBuild: number;
+  coreMonthly: number;
+  multipliersSetup: number;
+  multipliersMonthly: number;
+  standardUpfront: number;
+  finalUpfront: number;
+  afterPilotDue: number;
   setupSavings: number;
-  monthlyTotal: number;
+  standardMonthly: number;
+  finalMonthly: number;
+  monthlySavings: number;
   label: string;
   summaryLine: string;
-  contract6MoValue: number;
 }
 
 export function formatPhoneInput(raw: string): string {
@@ -26,37 +38,68 @@ export function formatPhoneInput(raw: string): string {
   return `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
 }
 
-export function calculatePlanSelection(
-  tierId: CoreTierId,
-  addOns: SelectedAddOns,
-): CalculatedPlanSummary {
-  const tier = CORE_TIERS[tierId];
-  const baseSetup = tier.foundingSetup;
-  const setupSavings = tier.standardSetup - tier.foundingSetup;
-  const autopilotSetup = addOns.operationsAutopilot
-    ? OPERATIONS_AUTOPILOT_ADDON.setupFee
-    : 0;
-  const setupTotal = baseSetup + autopilotSetup;
+export function calculateCoreBuildSelection(
+  options: CoreBuildOptions,
+): CalculatedCoreSummary {
+  const seats = Math.max(2, Math.min(50, Math.round(options.seats)));
+  const coreBuild = seats * CORE_ENGINE_PRICING.buildPerSeat;
+  const coreMonthly = seats * CORE_ENGINE_PRICING.monthlyPerSeat;
 
-  const monthlyTotal =
-    tier.monthlyRate +
-    (addOns.operationsAutopilot ? OPERATIONS_AUTOPILOT_ADDON.monthlyRate : 0);
+  const isFoundingAllIn = options.applyFoundingBundle;
+  const hasWeb = isFoundingAllIn || options.includeWebsiteHub;
+  const hasSocial = isFoundingAllIn || options.includeSocialReviews;
 
-  const parts = [tier.shortName];
-  if (addOns.operationsAutopilot) parts.push(OPERATIONS_AUTOPILOT_ADDON.name);
+  const multipliersSetup =
+    (hasWeb ? GROWTH_MULTIPLIERS.websiteHub.setupFee : 0) +
+    (hasSocial ? GROWTH_MULTIPLIERS.socialReviews.setupFee : 0);
+
+  const multipliersMonthly =
+    (hasWeb ? GROWTH_MULTIPLIERS.websiteHub.monthlyRate : 0) +
+    (hasSocial ? GROWTH_MULTIPLIERS.socialReviews.monthlyRate : 0);
+
+  const standardUpfront = coreBuild + multipliersSetup;
+  const setupSavings = isFoundingAllIn ? FOUNDING_BUNDLE.setupWaiver : 0;
+  const finalUpfront = Math.max(0, standardUpfront - setupSavings);
+
+  const afterPilotDue = options.applyPilotCredit
+    ? Math.max(0, finalUpfront - CORE_ENGINE_PRICING.pilotFlat)
+    : finalUpfront;
+
+  const standardMonthly = coreMonthly + multipliersMonthly;
+  const finalMonthly = isFoundingAllIn
+    ? Math.round(standardMonthly * (1 - FOUNDING_BUNDLE.monthlyDiscountRate))
+    : standardMonthly;
+  const monthlySavings = standardMonthly - finalMonthly;
+
+  const parts = [`Core AI Engine (${seats} seats)`];
+  if (isFoundingAllIn) {
+    parts.push('Founding All-In Bundle (Web + Social)');
+  } else {
+    if (hasWeb) parts.push('Website & Conversion Hub');
+    if (hasSocial) parts.push('Social Content & Google Reviews');
+  }
 
   const label = parts.join(' + ');
-  const summaryLine = `${label} · $${setupTotal.toLocaleString()} Founding setup (Save $${setupSavings.toLocaleString()}) · $${monthlyTotal}/mo`;
-  const contract6MoValue =
-    setupTotal + monthlyTotal * SITE_CONFIG.initialCommitmentMonths;
+  const pilotNote = options.applyPilotCredit
+    ? ` ($${afterPilotDue.toLocaleString()} due after $295 Pilot credit)`
+    : '';
+  const summaryLine = `${label} · $${finalUpfront.toLocaleString()} build${pilotNote} · $${finalMonthly.toLocaleString()}/mo`;
 
   return {
-    setupTotal,
+    seats,
+    coreBuild,
+    coreMonthly,
+    multipliersSetup,
+    multipliersMonthly,
+    standardUpfront,
+    finalUpfront,
+    afterPilotDue,
     setupSavings,
-    monthlyTotal,
+    standardMonthly,
+    finalMonthly,
+    monthlySavings,
     label,
     summaryLine,
-    contract6MoValue,
   };
 }
 
@@ -67,53 +110,49 @@ export function formatBusinessName(customName: string, fallbackName: string): st
 export function getFallbackConciergeReply(prompt: string): string {
   const normalized = prompt.toLowerCase();
   if (
-    /\bai\b/.test(normalized) ||
-    normalized.includes('train') ||
-    normalized.includes('sprint') ||
-    normalized.includes('advisory') ||
-    normalized.includes('guide')
+    normalized.includes('pilot') ||
+    normalized.includes('295') ||
+    normalized.includes('guarantee') ||
+    normalized.includes('coffee')
   ) {
-    return 'AI Team Training works with any existing website: Small Team (1–5 people) is $750 for the 1-Week AI Launch Sprint + $199/mo Monthly AI Advisory; Growing Team (6–15) is $1,495 + $349/mo; Larger (16+) starts at $2,495 + $595/mo. Active Tier 2 or Tier 3 Website clients get $250 off the Launch Sprint and Small Team Advisory for $149/mo.';
+    return 'Start with a Free 30-Min Discovery Coffee, then move into the $295 Core-Team Pilot (up to 3 active seats): 2–3 hr on-site visit, your #1 headache workflow built live, and a 90-min team walkthrough. 100% of the $295 is credited toward your full build if you expand within 30 days, backed by our conditional 30-Day Time-Saved Guarantee.';
   }
   if (
     normalized.includes('founding') ||
+    normalized.includes('bundle') ||
+    normalized.includes('all-in')
+  ) {
+    return 'Founding Local Partner All-In Bundle (5 spots total): $1,000 in Website ($750) + Social ($250) setup waived, plus 15% off KCG monthly fees locked while active. On a 5-person team, upfront drops from $1,750 to $750 ($455 due after $295 Pilot credit) and monthly support drops from $698/mo to $593/mo (save $105/mo).';
+  }
+  if (
+    normalized.includes('website') ||
+    normalized.includes('social') ||
+    normalized.includes('review') ||
+    normalized.includes('multiplier')
+  ) {
+    return 'Growth Multipliers are optional flat add-ons once Core AI workflows prove ROI: Website & Conversion Hub is $750 build + $149/mo flat (multi-location custom from $1,500+ / $249/mo), and Social Content & Google Reviews Engine is $250 setup + $299/mo flat (higher cadence $499/mo).';
+  }
+  if (
     normalized.includes('price') ||
     normalized.includes('cost') ||
-    normalized.includes('add-on') ||
-    normalized.includes('autopilot') ||
-    normalized.includes('pipeline') ||
-    normalized.includes('inbox') ||
-    normalized.includes('crm')
+    normalized.includes('seat') ||
+    /\bai\b/.test(normalized) ||
+    normalized.includes('train')
   ) {
-    return 'Founding Local Partner Rates (5 shared spots total): Tier 1 Essential Website is $495 setup (save $800) + $149/mo, Tier 2 Growth & Lead-Capture is $995 setup (save $1,000) + $349/mo, and Tier 3 Full Local Authority starts at $2,995 setup (save $1,000) + from $895/mo. Optional Operations Autopilot adds +$500 setup and +$149/mo (e.g., Tier 2 + Operations Autopilot is $1,495 Founding setup and $498/mo).';
+    return 'Core Engine AI Implementation & Team Training is $150 per active seat one-time build & training (3 = $450, 5 = $750, 10 = $1,500, 20 = $3,000) plus $50 per active seat/mo ongoing support (3 = $150/mo, 5 = $250/mo, 10 = $500/mo, 20 = $1,000/mo). Active AI users only (office, sales, front desk).';
   }
   if (
-    normalized.includes('fast') ||
-    normalized.includes('launch') ||
-    normalized.includes('live') ||
-    normalized.includes('long')
+    normalized.includes('private') ||
+    normalized.includes('privacy') ||
+    normalized.includes('data') ||
+    normalized.includes('own')
   ) {
-    return 'Most Tier 1 and Tier 2 websites launch in 5 to 7 business days once we have your logo, photos, and business details. Tier 2 US carrier A2P 10DLC SMS registration typically clears in 5 to 14 business days.';
+    return 'You own 100% of your accounts, domain, data, and brand. Your team runs on client-owned paid business AI licenses (~$20–$30/user/mo paid directly to Google, OpenAI, or Anthropic) so company data stays private and never trains free consumer models.';
   }
-  if (
-    normalized.includes('own') ||
-    normalized.includes('cancel') ||
-    normalized.includes('term') ||
-    normalized.includes('buyout')
-  ) {
-    return 'You own 100% of your domain, logo, and photos from Day 1. Core plans have a simple 6-month initial term, then roll month-to-month with 30 days notice. Optional static code buyout is $1,750 after Month 6, or $0 after 24 months.';
+  if (normalized.includes('refer')) {
+    return SITE_CONFIG.referralCreditCopy;
   }
-  if (
-    normalized.includes('60') ||
-    normalized.includes('missed') ||
-    normalized.includes('reply') ||
-    normalized.includes('follow') ||
-    normalized.includes('text') ||
-    normalized.includes('robot')
-  ) {
-    return 'Instant Lead Reply (included in Tier 2) sends an automatic verified local text within 60 seconds when you miss a call or receive a web inquiry, alerts your cell immediately, sends 1–2 polite quote nudges, and follows up post-job with a 1-tap Google review request. Zero daytime voice robots.';
-  }
-  return `Happy to help. You can compare Websites and AI Team Training right in the Pricing section, or call or text Kris directly at ${SITE_CONFIG.phoneDisplay}.`;
+  return `Happy to help. You can start with a Free 30-Min Discovery Coffee or the $295 Core-Team Pilot — call or text Kris directly at ${SITE_CONFIG.phoneDisplay}.`;
 }
 
 const ANALYTICS_KEY = 'kcg_site_analytics_v1';
@@ -249,7 +288,7 @@ export function persistLeadLocally(lead: LeadRecord): void {
   const hubUrl = getHubWorkerUrl();
   if (hubUrl) {
     try {
-      fetch(`${hubUrl}/api/leads/intake`, {
+      fetch(`${hubUrl}/api/leads`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(lead),
@@ -259,12 +298,12 @@ export function persistLeadLocally(lead: LeadRecord): void {
       // Ignore network errors
     }
   }
-
   try {
-    const existing = window.localStorage.getItem(LEADS_QUEUE_KEY);
-    const parsed = existing ? JSON.parse(existing) : [];
-    const nextQueue = Array.isArray(parsed) ? [...parsed, lead] : [lead];
-    window.localStorage.setItem(LEADS_QUEUE_KEY, JSON.stringify(nextQueue));
+    const raw = window.localStorage.getItem(LEADS_QUEUE_KEY);
+    const queue = raw ? (JSON.parse(raw) as LeadRecord[]) : [];
+    const safeQueue = Array.isArray(queue) ? queue : [];
+    safeQueue.unshift(lead);
+    window.localStorage.setItem(LEADS_QUEUE_KEY, JSON.stringify(safeQueue.slice(0, 100)));
   } catch {
     // Ignore storage errors
   }

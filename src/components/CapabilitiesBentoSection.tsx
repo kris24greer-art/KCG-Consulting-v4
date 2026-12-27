@@ -1,235 +1,190 @@
-import { motion, useReducedMotion } from 'framer-motion';
 import {
-  ArrowDown,
   ArrowRight,
   ArrowUpRight,
-  Check,
-  HeartHandshake,
+  FileCheck2,
+  FolderSearch,
+  MessageSquareText,
+  PhoneMissed,
+  ReceiptText,
   ShieldCheck,
-  Sparkles,
+  Star,
 } from 'lucide-react';
-import { SITE_CONFIG } from '../data/kcgSiteData';
-import { GlassCard } from './GlassCard';
 import {
-  AmbientGlassBubbles,
-  EditorialReveal,
-  KCG_EASE,
-  SectionIndexHeader,
-} from './MotionPrimitives';
+  HOW_IT_WORKS_STEPS,
+  PRACTICAL_WORKFLOWS,
+  SITE_CONFIG,
+} from '../data/kcgSiteData';
+import { GlassCard } from './GlassCard';
+import { EditorialReveal, SectionIndexHeader } from './MotionPrimitives';
 import { MountainRidgeContours } from './MountainRidgeContours';
 
-const WHY_NOW_PILLARS = [
-  {
-    icon: Sparkles,
-    title: 'Keep your people, cut the busywork',
-    detail:
-      'Give your existing team simple shortcuts for estimates, emails, and daily paperwork so good people spend less time chasing admin and get their weekends back.',
-  },
-  {
-    icon: ShieldCheck,
-    title: 'Private setup & human control',
-    detail:
-      'Runs on your own paid business AI plan so company data stays private. Zero daytime voice bots by default, and you approve every outgoing workflow.',
-  },
-  {
-    icon: HeartHandshake,
-    title: 'Local trust from Central Point',
-    detail:
-      'You own 100% of your domain and brand from Day 1, backed by straightforward honesty and a direct Southern Oregon phone number.',
-  },
-] as const;
+const WORKFLOW_ICONS = {
+  'lead-followup': MessageSquareText,
+  'quote-requests': FileCheck2,
+  'file-auditing': FolderSearch,
+  'missed-call-textback': PhoneMissed,
+  'invoices-job-notes': ReceiptText,
+  'google-reviews': Star,
+} as const;
 
 export function CapabilitiesBentoSection() {
-  const prefersReduced = useReducedMotion();
-
   return (
     <section
       id="capabilities"
       className="relative overflow-hidden bg-[var(--bg-surface)] text-[var(--ink-primary)] border-b border-[var(--border-hairline)] py-20 sm:py-28"
     >
-      <AmbientGlassBubbles variant="capabilities" />
-
       <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
-        {/* Warm, Encouraging "Why Start Now" Header */}
-        <div className="mx-auto max-w-2xl text-center">
-          <SectionIndexHeader
-            label="Why Start Now"
-            className="justify-center mb-4"
-          />
+        {/* How It Works — 3 Simple Steps */}
+        <div className="max-w-3xl mx-auto text-center">
+          <SectionIndexHeader label="How It Works" className="justify-center mb-4" />
           <EditorialReveal>
             <h2 className="type-heading text-[var(--ink-primary)]">
-              Help your team work calmer today without losing the human touch.
+              Start small, prove the hours saved, and scale only when it pays off.
             </h2>
           </EditorialReveal>
-          <EditorialReveal delay={0.06}>
-            <p className="mt-4 type-body text-[var(--ink-secondary)]">
-              Starting with practical AI now is never about replacing great people or chasing tech
-              hype. It clears repetitive office work off your plate so your business runs smoothly
-              and you keep your evenings back.
-            </p>
-          </EditorialReveal>
+          <p className="mt-4 text-[16px] leading-[1.7] text-[var(--ink-secondary)]">
+            No bloated enterprise contracts or confusing buzzwords. We fix one real daily headache
+            first inside the tools your team already uses, then grow one clean line item at a time.
+          </p>
         </div>
 
-        {/* 3 Transparent Apple Frosted-Glass Pillars (NO tilt, razor-sharp hover text) */}
-        <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
-          {WHY_NOW_PILLARS.map((pillar, idx) => {
-            const Icon = pillar.icon;
-            return (
-              <motion.div
-                key={pillar.title}
-                initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.16 }}
-                transition={{ duration: 0.55, delay: idx * 0.06, ease: KCG_EASE }}
-                className="flex"
-              >
-                <GlassCard as="article" variant="panel" className="w-full p-7">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/60 bg-[rgba(248,252,250,0.62)] text-[var(--accent-mocha-deep)]">
-                    <Icon className="h-4.5 w-4.5" strokeWidth={1.6} aria-hidden="true" />
+        <div className="mt-10 grid gap-5 lg:grid-cols-3">
+          {HOW_IT_WORKS_STEPS.map((step, index) => (
+            <GlassCard
+              key={step.number}
+              variant={index === 1 ? 'bordered' : 'panel'}
+              className="p-6 sm:p-7 flex flex-col justify-between"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono-num text-[12px] font-semibold tracking-[0.08em] text-[var(--accent-mocha)]">
+                    STEP {step.number}
                   </span>
-                  <h3 className="mt-4 font-display text-[25px] font-semibold leading-tight text-[var(--ink-primary)]">
-                    {pillar.title}
+                  <span className="rounded-full border border-[var(--border-hairline)] bg-[rgba(252,249,245,0.72)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--ink-secondary)]">
+                    {step.subtitle}
+                  </span>
+                </div>
+
+                <h3 className="mt-4 font-display text-[1.65rem] font-medium leading-[1.12] text-[var(--ink-primary)]">
+                  {step.title}
+                </h3>
+                <p className="mt-3 text-[14.5px] leading-relaxed text-[var(--ink-secondary)]">
+                  {step.detail}
+                </p>
+              </div>
+
+              {step.footnote && (
+                <p className="mt-5 pt-4 border-t border-[var(--border-hairline)] text-[12.5px] leading-relaxed text-[var(--ink-muted)]">
+                  {step.footnote}
+                </p>
+              )}
+            </GlassCard>
+          ))}
+        </div>
+
+        {/* Mountain Ridge Transition */}
+        <MountainRidgeContours variant="divider" className="my-14 sm:my-16 h-12 opacity-80" />
+
+        {/* Practical Day-to-Day Workflows Owners Recognize Immediately */}
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-2xl">
+            <SectionIndexHeader label="Practical Daily Workflows" className="mb-4" />
+            <EditorialReveal>
+              <h2 className="type-heading text-[var(--ink-primary)]">
+                Built around the daily busywork your team already hates.
+              </h2>
+            </EditorialReveal>
+          </div>
+          <p className="max-w-md text-[15px] leading-relaxed text-[var(--ink-secondary)]">
+            Every workflow keeps real humans in charge of judgment calls — helping your existing
+            people finish faster without fear-mongering or losing your local voice.
+          </p>
+        </div>
+
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {PRACTICAL_WORKFLOWS.map((workflow) => {
+            const Icon =
+              WORKFLOW_ICONS[workflow.id as keyof typeof WORKFLOW_ICONS] ?? FileCheck2;
+            return (
+              <GlassCard
+                key={workflow.id}
+                variant="panel"
+                className="p-6 flex flex-col justify-between"
+              >
+                <div>
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/75 bg-white/60 text-[var(--accent-mocha)]">
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <h3 className="mt-4 font-display text-[1.45rem] font-medium leading-tight text-[var(--ink-primary)]">
+                    {workflow.title}
                   </h3>
                   <p className="mt-2.5 text-[14px] leading-relaxed text-[var(--ink-secondary)]">
-                    {pillar.detail}
+                    {workflow.detail}
                   </p>
-                </GlassCard>
-              </motion.div>
+                </div>
+                <p className="mt-5 pt-3.5 border-t border-[var(--border-hairline)] text-[12.5px] font-medium text-[var(--accent-mocha)]">
+                  {workflow.outcome}
+                </p>
+              </GlassCard>
             );
           })}
         </div>
 
-        {/* Subtle Southern Oregon Contour Divider */}
-        <MountainRidgeContours variant="divider" className="my-14 sm:my-16" />
+        {/* Privacy, Ownership & AI Field Guide Bridge */}
+        <div className="mt-10 grid gap-5 lg:grid-cols-12">
+          <GlassCard variant="bordered" className="lg:col-span-7 p-6 sm:p-7">
+            <div className="flex items-start gap-3.5">
+              <span className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/75 bg-white/65 text-[var(--accent-mocha)]">
+                <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent-mocha)]">
+                  Private Business AI &amp; 100% Ownership
+                </p>
+                <h3 className="mt-1.5 font-display text-[1.6rem] font-medium leading-tight text-[var(--ink-primary)]">
+                  You own 100% of your accounts, domain, data, and brand.
+                </h3>
+                <p className="mt-2.5 text-[14.5px] leading-relaxed text-[var(--ink-secondary)]">
+                  We set your team up on client-owned paid business AI licenses (~$20–$30/user/mo
+                  paid directly to Google, OpenAI, or Anthropic). Your quotes, client files, and
+                  company data stay private and never go into free consumer AI tools.
+                </p>
+              </div>
+            </div>
+          </GlassCard>
 
-        {/* Two Clear Paths — Leading with Path 1 */}
-        <div className="mx-auto max-w-2xl text-center mb-10">
-          <p className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[var(--accent-mocha-deep)]">
-            Two Ways We Help
-          </p>
-          <h3 className="mt-2 font-display text-3xl sm:text-[42px] font-medium leading-[1.06] tracking-[-0.02em] text-[var(--ink-primary)]">
-            Start with training, a new site, or both.
-          </h3>
-        </div>
-
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 items-stretch">
-          {/* Path 1 — Lead Offer */}
           <GlassCard
-            as="article"
-            variant="bordered"
-            className="p-7 sm:p-9 flex flex-col justify-between"
+            variant="subtle"
+            className="lg:col-span-5 p-6 sm:p-7 flex flex-col justify-between gap-4"
           >
             <div>
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[var(--accent-mocha-deep)]">
-                  Path 1 · Lead Focus
-                </span>
-                <span className="rounded-full border border-white/60 bg-[rgba(248,252,250,0.58)] px-3 py-0.5 text-[11.5px] font-medium text-[var(--ink-secondary)]">
-                  Works with any existing site
-                </span>
-              </div>
-
-              <h3 className="mt-3 font-display text-3xl sm:text-[34px] font-medium leading-[1.08] tracking-[-0.02em] text-[var(--ink-primary)]">
-                Practical AI Team Training &amp; Workflows
-              </h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-[var(--ink-secondary)]">
-                Hands-on training tailored to how your business already works. We set up a private
-                workspace, build custom prompt playbooks, and guide your team month by month in
-                plain English.
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent-mocha)]">
+                Plain-English Companion Resource
               </p>
-
-              <ul className="mt-6 space-y-3 border-t border-[var(--border-hairline)] pt-6 text-[14px] text-[var(--ink-primary)]">
-                <li className="flex items-start gap-2.5">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-mocha-deep)]" aria-hidden="true" />
-                  <span>1-Week AI Launch Sprint: 3 live sessions + your Company Prompt Playbook</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-mocha-deep)]" aria-hidden="true" />
-                  <span>Paid business AI plan billed directly to you for full data privacy</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-mocha-deep)]" aria-hidden="true" />
-                  <span>Monthly advisory check-ins with honest guidance before you buy any tool</span>
-                </li>
-              </ul>
+              <h3 className="mt-1.5 font-display text-[1.5rem] font-medium leading-tight text-[var(--ink-primary)]">
+                New to AI workflows? Walk through our AI Field Guide.
+              </h3>
+              <p className="mt-2 text-[14px] leading-relaxed text-[var(--ink-secondary)]">
+                Explore step-by-step examples of how local small businesses organize leads, quotes,
+                and office admin at their own pace.
+              </p>
             </div>
-
-            <div className="mt-8 pt-5 border-t border-[var(--border-hairline)] flex flex-wrap items-center gap-3">
-              <a
-                href="#pricing-path-1"
-                className="glass-sheen inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#1B4D3E] px-5 text-[13.5px] font-semibold text-[#F2F6F4] hover:bg-[#13392E] t-surface"
-              >
-                <span>See Path 1 Pricing</span>
-                <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
+            <div className="flex flex-wrap items-center gap-3">
               <a
                 href={SITE_CONFIG.aiFieldGuideUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="apple-glass-pill inline-flex h-11 items-center justify-center gap-1.5 rounded-full px-5 text-[13.5px] font-semibold text-[var(--ink-primary)]"
+                className="apple-glass-pill inline-flex h-10 items-center justify-center gap-1.5 rounded-full px-5 text-[13px] font-semibold text-[#1E1B18]"
               >
-                <span>Explore AI Field Guide</span>
-                <ArrowUpRight className="h-3.5 w-3.5 text-[var(--accent-mocha-deep)]" aria-hidden="true" />
+                <span>Open AI Field Guide</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
-            </div>
-          </GlassCard>
-
-          {/* Path 2 — Companion Offer */}
-          <GlassCard
-            as="article"
-            variant="panel"
-            className="p-7 sm:p-9 flex flex-col justify-between"
-          >
-            <div>
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[var(--ink-secondary)]">
-                  Path 2 · Companion Service
-                </span>
-                <span className="rounded-full border border-white/60 bg-[rgba(248,252,250,0.58)] px-3 py-0.5 text-[11.5px] font-medium text-[var(--ink-secondary)]">
-                  5 to 7 day launch
-                </span>
-              </div>
-
-              <h3 className="mt-3 font-display text-3xl sm:text-[34px] font-medium leading-[1.08] tracking-[-0.02em] text-[var(--ink-primary)]">
-                Done-For-You Websites &amp; Lead Follow-Up
-              </h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-[var(--ink-secondary)]">
-                A calm, fast website designed around your business, paired with automatic text-back
-                so missed calls and quote forms get answered before callers dial the next listing.
-              </p>
-
-              <ul className="mt-6 space-y-3 border-t border-[var(--border-hairline)] pt-6 text-[14px] text-[var(--ink-primary)]">
-                <li className="flex items-start gap-2.5">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-mocha-deep)]" aria-hidden="true" />
-                  <span>
-                    Instant Lead Reply for missed calls &amp; forms respecting{' '}
-                    <span className="font-semibold">Oregon HB 3865 quiet hours (8:30 AM–7:30 PM PT)</span>
-                  </span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-mocha-deep)]" aria-hidden="true" />
-                  <span>Google Business Profile care &amp; automated 1-tap Google review requests</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-mocha-deep)]" aria-hidden="true" />
-                  <span>No autonomous daytime voice bots by default — you keep 100% ownership</span>
-                </li>
-              </ul>
-            </div>
-
-            <div className="mt-8 pt-5 border-t border-[var(--border-hairline)] flex flex-wrap items-center gap-3">
               <a
-                href="#demos"
-                className="apple-glass-pill inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-[13.5px] font-semibold text-[var(--ink-primary)]"
+                href="#pricing"
+                className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--accent-mocha)] hover:text-[var(--ink-primary)] t-surface"
               >
-                <span>Explore 12 Live Demos</span>
+                <span>Compare pricing</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
-              <a
-                href="#pricing-path-2"
-                className="text-[13.5px] font-semibold text-[var(--accent-mocha-deep)] hover:underline px-2"
-              >
-                See Path 2 Pricing
               </a>
             </div>
           </GlassCard>

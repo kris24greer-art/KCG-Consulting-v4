@@ -135,33 +135,37 @@ export function LegalModal({ openTab, theme, onChangeTab, onClose }: LegalModalP
             <>
               <div>
                 <h3 className="font-semibold text-[15px] text-[var(--ink-primary)]">
-                  1. Ownership of Domains &amp; Brand Assets
+                  1. Ownership of Accounts, Domains, Data &amp; Brand
                 </h3>
                 <p className="mt-1">
-                  Clients retain 100% ownership of their domain names, logos, photographs, and
-                  business accounts from Day 1. KCG Consulting never holds client domains hostage.
-                  Optional static code buyout is $1,750 after Month 6, and $0 after 24 months.
+                  Clients retain 100% ownership of their accounts, domains, data, logos,
+                  photographs, and brand assets from Day 1. Client-owned paid business AI licenses
+                  (~$20–$30/user/mo paid directly to Google, OpenAI, or Anthropic) keep company
+                  data private and out of free consumer AI models.
                 </p>
               </div>
               <div>
                 <h3 className="font-semibold text-[15px] text-[var(--ink-primary)]">
-                  2. Service Terms &amp; Billing
+                  2. Core-Team Pilot &amp; Conditional 30-Day Time-Saved Guarantee
                 </h3>
                 <p className="mt-1">
-                  Core managed website plans (Tier 1 and Tier 2) include a simple 6-month initial
-                  service term to cover custom design, build, hosting, and onboarding, followed by
-                  month-to-month billing cancelable with 30 days written notice. Tier 3 builds and
-                  AI Team Training follow their written scope and schedule.
+                  The $295 flat Core-Team Pilot covers up to 3 active seats, a 2–3 hour on-site
+                  visit, building your #1 headache workflow, and a 90-minute team walkthrough. If
+                  you expand to a full build within 30 days, 100% of the $295 is credited. Under our
+                  conditional 30-Day Time-Saved Guarantee, complete the walkthrough, provide agreed
+                  access, and use the workflow for 14 days; if the agreed target is not met, we
+                  include a 7-day tune-up window before issuing a refund.
                 </p>
               </div>
               <div>
                 <h3 className="font-semibold text-[15px] text-[var(--ink-primary)]">
-                  3. SMS Messaging Terms
+                  3. SMS Messaging Terms (Oregon HB 3865)
                 </h3>
                 <p className="mt-1">
                   By checking the SMS consent box on our inquiry form, you authorize KCG Consulting
-                  to send conversational text messages about your project. Message frequency varies.
-                  Message and data rates may apply. Reply STOP to unsubscribe.
+                  to send conversational text messages about your inquiry during Oregon HB 3865
+                  quiet hours (8:30 AM–7:30 PM PT). Message frequency varies. Message and data rates
+                  may apply. Reply STOP to unsubscribe.
                 </p>
               </div>
             </>
@@ -173,7 +177,7 @@ export function LegalModal({ openTab, theme, onChangeTab, onClose }: LegalModalP
           <button
             type="button"
             onClick={onClose}
-            className="rounded-md bg-[var(--btn-contrast-bg)] px-4 py-2 text-[13.5px] font-semibold text-[var(--btn-contrast-text)] hover:bg-[#1B4D3E] hover:text-[#F2F6F4] transition-colors cursor-pointer"
+            className="rounded-md bg-[var(--btn-contrast-bg)] px-4 py-2 text-[13.5px] font-semibold text-[var(--btn-contrast-text)] hover:bg-[#1E1B18] hover:text-[#F5F0EB] transition-colors cursor-pointer"
           >
             Close
           </button>

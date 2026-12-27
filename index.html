@@ -3,21 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#E6EBE8" />
+    <meta name="theme-color" content="#F5F0EB" />
     <meta name="color-scheme" content="light" />
-    <title>KCG Consulting | Practical AI Training &amp; Websites in Southern Oregon</title>
+    <title>KCG Consulting | AI Workflow Implementation &amp; Team Training in Oregon</title>
     <meta
       name="description"
-      content="Plain-English AI team training, workflow implementation, fast custom websites, and instant lead follow-up crafted by Kris Greer in Central Point, Oregon."
+      content="Close the Dabbling-to-Workflow Gap. Plain-English AI workflow implementation, team training, and Operational &amp; Lead Flow Audits for small businesses (2–20+ active seats) in Central Point, Southern Oregon, and statewide Oregon. Start with a $295 Core-Team Pilot."
     />
     <link rel="canonical" href="https://kcgconsultingor.com/" />
     <meta
       property="og:title"
-      content="KCG Consulting | Practical AI Training &amp; Websites in Southern Oregon"
+      content="KCG Consulting | Close the Dabbling-to-Workflow Gap"
     />
     <meta
       property="og:description"
-      content="Practical, no-hype AI team training and custom websites built to book more work—helping local businesses get more done and keep their weekends back."
+      content="Plain-English AI workflow implementation, team training, and Operational &amp; Lead Flow Audits for small businesses across Southern Oregon and statewide Oregon. Start with a $295 Core-Team Pilot."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://kcgconsultingor.com/" />
@@ -28,7 +28,7 @@
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B4D3E'/%3E%3Ctext x='32' y='37' text-anchor='middle' font-family='Georgia, serif' font-size='21' font-weight='600' letter-spacing='1.5' fill='%23F2F6F4'%3EKCG%3C/text%3E%3Cline x1='16' y1='46' x2='48' y2='46' stroke='%23C47A53' stroke-width='2.25' stroke-linecap='round'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E1B18'/%3E%3Ctext x='32' y='37' text-anchor='middle' font-family='Georgia, serif' font-size='21' font-weight='600' letter-spacing='1.5' fill='%23F5F0EB'%3EKCG%3C/text%3E%3Cline x1='16' y1='46' x2='48' y2='46' stroke='%238C7260' stroke-width='2.25' stroke-linecap='round'/%3E%3C/svg%3E"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -39,32 +39,155 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "ProfessionalService",
-        "name": "KCG Consulting",
-        "url": "https://kcgconsultingor.com",
-        "telephone": "+1-541-414-5546",
-        "email": "Kris@kcgconsultingor.com",
-        "founder": {
-          "@type": "Person",
-          "name": "Kris Greer"
-        },
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Central Point",
-          "addressRegion": "OR",
-          "addressCountry": "US"
-        },
-        "areaServed": "Southern Oregon & Statewide",
-        "priceRange": "$$",
-        "description": "Practical AI team training, workflow implementation, done-for-you websites, and automated lead follow-up founded by Kris Greer in Central Point, Oregon."
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://kcgconsultingor.com/#organization",
+            "name": "KCG Consulting",
+            "url": "https://kcgconsultingor.com",
+            "email": "Kris@kcgconsultingor.com",
+            "telephone": "+1-541-414-5546",
+            "founder": {
+              "@type": "Person",
+              "name": "Kris Greer"
+            },
+            "sameAs": [
+              "https://ai-field-guide.kris24greer.workers.dev"
+            ]
+          },
+          {
+            "@type": "LocalBusiness",
+            "@id": "https://kcgconsultingor.com/#localbusiness",
+            "name": "KCG Consulting",
+            "url": "https://kcgconsultingor.com",
+            "telephone": "+1-541-414-5546",
+            "email": "Kris@kcgconsultingor.com",
+            "priceRange": "$$",
+            "description": "Plain-English AI workflow implementation, team training, and Operational & Lead Flow Audits for small businesses (2–20+ active seats) in Central Point, Southern Oregon, and statewide Oregon.",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Central Point",
+              "addressRegion": "OR",
+              "addressCountry": "US"
+            },
+            "areaServed": [
+              {
+                "@type": "City",
+                "name": "Central Point, Oregon"
+              },
+              {
+                "@type": "AdministrativeArea",
+                "name": "Southern Oregon"
+              },
+              {
+                "@type": "State",
+                "name": "Oregon"
+              }
+            ],
+            "openingHoursSpecification": [
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+                "opens": "08:30",
+                "closes": "18:00"
+              }
+            ],
+            "parentOrganization": {
+              "@id": "https://kcgconsultingor.com/#organization"
+            }
+          },
+          {
+            "@type": "Service",
+            "@id": "https://kcgconsultingor.com/#service-core-ai",
+            "name": "AI Workflow Implementation & Team Training",
+            "provider": {
+              "@id": "https://kcgconsultingor.com/#organization"
+            },
+            "areaServed": "Oregon",
+            "description": "Hands-on AI workflow implementation, Operational & Lead Flow Audits, and plain-English team training for 2–20+ active seats. Start with a $295 Core-Team Pilot (up to 3 seats, 100% credited within 30 days). Core Engine is $150 per active seat one-time build & training plus $50 per active seat/mo ongoing support. Optional flat Growth Multipliers: Website & Conversion Hub ($750 build + $149/mo) and Social Content & Google Reviews Engine ($250 setup + $299/mo).",
+            "offers": [
+              {
+                "@type": "Offer",
+                "name": "Core-Team Pilot (Up to 3 Active Seats)",
+                "price": "295",
+                "priceCurrency": "USD",
+                "description": "2–3 hr on-site visit, #1 headache workflow built, 90-min team walkthrough, 100% credited toward full build within 30 days."
+              },
+              {
+                "@type": "Offer",
+                "name": "Core Engine One-Time Build & Training (Per Active Seat)",
+                "price": "150",
+                "priceCurrency": "USD",
+                "description": "$150 per active AI user seat (3 = $450, 5 = $750, 10 = $1,500, 20 = $3,000) plus $50 per active seat/mo ongoing support."
+              },
+              {
+                "@type": "Offer",
+                "name": "Website & Conversion Hub Multiplier",
+                "price": "750",
+                "priceCurrency": "USD",
+                "description": "Optional flat Growth Multiplier: $750 one-time build + $149/mo flat (large multi-location custom from $1,500+ / $249/mo)."
+              },
+              {
+                "@type": "Offer",
+                "name": "Social Content & Google Reviews Engine Multiplier",
+                "price": "250",
+                "priceCurrency": "USD",
+                "description": "Optional flat Growth Multiplier: $250 one-time setup + $299/mo flat (higher cadence $499/mo)."
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://kcgconsultingor.com/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What happens during the $295 Core-Team Pilot?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "We spend 2–3 hours on-site with up to 3 active seats (office, sales, or front desk), build your #1 headache workflow live inside your own business tools, and run a 90-minute plain-English walkthrough. If you expand to a full Core Engine build within 30 days, 100% of the $295 is credited toward your build."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does the 30-Day Time-Saved Guarantee work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Complete the 90-minute team walkthrough, provide agreed access to your tools, and use the built workflow for 14 days. If we miss the agreed time-saved target, we include a 7-day tune-up window before issuing a refund of your $295 Pilot."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Who counts as an active seat for Core Engine pricing?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Only the people actively using AI workflows — typically office staff, sales, estimators, or front desk ($150/seat one-time build & training + $50/seat/mo ongoing support). Field crews or staff who do not use AI tools are never billed as seats."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do you keep our company data private?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Every team runs on client-owned paid business AI licenses (~$20–$30/user/mo paid directly to Google, OpenAI, or Anthropic) with training opt-out enabled, so company data stays private and out of free consumer AI tools."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do we need a new website to start, and do we own everything?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Core AI workflows work with whatever website and tools you already have. Website & Conversion Hub ($750 + $149/mo) and Social Content & Google Reviews Engine ($250 + $299/mo) are optional flat Growth Multipliers. You always own 100% of your accounts, domain, data, and brand."
+                }
+              }
+            ]
+          }
+        ]
       }
     </script>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
-    <!-- Cloudflare Web Analytics (cookieless, free): paste your 32-char token from Cloudflare Dashboard > Web Analytics
-    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"PASTE_CLOUDFLARE_TOKEN_HERE"}'></script>
-    -->
   </body>
 </html>

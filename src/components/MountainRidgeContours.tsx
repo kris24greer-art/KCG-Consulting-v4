@@ -1,74 +1,143 @@
+/**
+ * Signature Graphic Motif — Horizontal stacked Southern Oregon mountain ridge contour waves.
+ * Ultra-thin warm stone (#A89880) and muted mocha (#8C7260) hairlines.
+ */
 interface MountainRidgeContoursProps {
   variant?: 'hero' | 'divider' | 'footer';
   className?: string;
 }
 
-/**
- * Signature Southern Oregon mountain ridge contour waves
- * rendered in ultra-thin pine-mineral (#6A7E75), deep evergreen (#1B4D3E),
- * and whisper-restrained Table Rock cedar (#9A5230) hairlines.
- */
 export function MountainRidgeContours({
-  variant = 'hero',
+  variant = 'divider',
   className = '',
 }: MountainRidgeContoursProps) {
-  const heightClass =
-    variant === 'hero'
-      ? 'h-[190px] sm:h-[240px]'
-      : variant === 'footer'
-        ? 'h-[150px] sm:h-[190px]'
-        : 'h-[72px] sm:h-[96px]';
+  if (variant === 'hero') {
+    return (
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none select-none overflow-hidden ${className}`}
+      >
+        <svg
+          viewBox="0 0 1440 240"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="none"
+          className="h-full w-full"
+        >
+          <path
+            d="M0 156 C 180 128, 320 96, 480 112 C 650 128, 760 80, 940 72 C 1110 64, 1260 116, 1440 94"
+            stroke="#A89880"
+            strokeWidth="1.05"
+            strokeOpacity="0.46"
+          />
+          <path
+            d="M0 170 C 200 146, 350 116, 510 130 C 680 145, 790 98, 965 92 C 1135 86, 1280 132, 1440 114"
+            stroke="#8C7260"
+            strokeWidth="0.95"
+            strokeOpacity="0.34"
+          />
+          <path
+            d="M0 184 C 210 162, 370 138, 535 148 C 700 158, 825 118, 995 114 C 1160 110, 1295 148, 1440 134"
+            stroke="#A89880"
+            strokeWidth="0.9"
+            strokeOpacity="0.40"
+          />
+          <path
+            d="M0 198 C 225 178, 390 158, 560 166 C 725 174, 855 138, 1025 136 C 1185 134, 1315 166, 1440 154"
+            stroke="#8C7260"
+            strokeWidth="0.85"
+            strokeOpacity="0.28"
+          />
+          <path
+            d="M0 212 C 240 196, 420 180, 595 186 C 760 192, 895 162, 1060 160 C 1215 158, 1340 184, 1440 174"
+            stroke="#A89880"
+            strokeWidth="0.8"
+            strokeOpacity="0.34"
+          />
+          <path
+            d="M0 226 C 260 214, 450 202, 630 206 C 795 210, 940 186, 1100 184 C 1250 182, 1360 202, 1440 196"
+            stroke="#8C7260"
+            strokeWidth="0.75"
+            strokeOpacity="0.22"
+          />
+        </svg>
+      </div>
+    );
+  }
+
+  if (variant === 'footer') {
+    return (
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none select-none overflow-hidden ${className}`}
+      >
+        <svg
+          viewBox="0 0 1440 140"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="none"
+          className="h-full w-full"
+        >
+          <path
+            d="M0 78 C 210 56, 390 36, 590 52 C 780 68, 960 24, 1150 38 C 1280 48, 1365 64, 1440 54"
+            stroke="#A89880"
+            strokeWidth="0.95"
+            strokeOpacity="0.44"
+          />
+          <path
+            d="M0 94 C 225 74, 415 58, 615 70 C 805 82, 985 46, 1175 58 C 1300 66, 1375 80, 1440 72"
+            stroke="#8C7260"
+            strokeWidth="0.9"
+            strokeOpacity="0.30"
+          />
+          <path
+            d="M0 110 C 245 94, 440 80, 645 90 C 835 100, 1015 68, 1205 78 C 1320 84, 1385 96, 1440 90"
+            stroke="#A89880"
+            strokeWidth="0.85"
+            strokeOpacity="0.36"
+          />
+          <path
+            d="M0 126 C 270 114, 470 104, 675 112 C 865 120, 1045 94, 1235 102 C 1340 106, 1395 114, 1440 110"
+            stroke="#8C7260"
+            strokeWidth="0.75"
+            strokeOpacity="0.22"
+          />
+        </svg>
+      </div>
+    );
+  }
 
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none select-none w-full overflow-hidden ${heightClass} ${className}`}
+      className={`pointer-events-none select-none overflow-hidden ${className}`}
     >
       <svg
-        viewBox="0 0 1440 220"
-        preserveAspectRatio="none"
+        viewBox="0 0 1440 84"
         fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        preserveAspectRatio="none"
         className="h-full w-full"
       >
         <path
-          d="M-40 162 C 180 112, 340 148, 560 98 C 790 46, 980 128, 1210 78 C 1320 56, 1400 84, 1480 68"
-          stroke="#6A7E75"
-          strokeWidth="1"
-          strokeOpacity={variant === 'divider' ? 0.36 : 0.30}
+          d="M0 44 C 240 22, 420 12, 660 28 C 890 44, 1080 14, 1270 24 C 1355 29, 1405 38, 1440 34"
+          stroke="#A89880"
+          strokeWidth="0.95"
+          strokeOpacity="0.46"
         />
         <path
-          d="M-40 176 C 190 128, 360 160, 580 114 C 810 66, 1000 142, 1225 94 C 1335 72, 1405 100, 1480 86"
-          stroke="#1B4D3E"
-          strokeWidth="1"
-          strokeOpacity={variant === 'divider' ? 0.28 : 0.24}
+          d="M0 56 C 255 38, 445 28, 685 42 C 915 56, 1105 30, 1295 38 C 1370 42, 1412 50, 1440 46"
+          stroke="#8C7260"
+          strokeWidth="0.85"
+          strokeOpacity="0.32"
         />
         <path
-          d="M-40 190 C 200 144, 380 172, 600 130 C 830 88, 1020 156, 1240 110 C 1345 90, 1410 116, 1480 104"
-          stroke="#6A7E75"
-          strokeWidth="1.1"
-          strokeOpacity={variant === 'divider' ? 0.40 : 0.34}
-        />
-        <path
-          d="M-40 202 C 210 160, 400 184, 620 146 C 850 108, 1040 170, 1255 128 C 1355 108, 1415 132, 1480 120"
-          stroke="#9A5230"
-          strokeWidth="1"
-          strokeOpacity={variant === 'divider' ? 0.24 : 0.20}
-        />
-        <path
-          d="M-40 212 C 220 176, 420 196, 640 162 C 870 128, 1060 184, 1270 144 C 1365 128, 1420 148, 1480 138"
-          stroke="#1B4D3E"
-          strokeWidth="1.2"
-          strokeOpacity={variant === 'divider' ? 0.34 : 0.28}
-        />
-        <path
-          d="M-40 220 C 240 190, 440 206, 660 178 C 890 148, 1080 198, 1285 162 C 1375 148, 1425 164, 1480 156"
-          stroke="#6A7E75"
-          strokeWidth="1"
-          strokeOpacity="0.22"
+          d="M0 68 C 275 54, 470 46, 710 58 C 940 68, 1130 48, 1320 54 C 1385 56, 1420 62, 1440 60"
+          stroke="#A89880"
+          strokeWidth="0.8"
+          strokeOpacity="0.36"
         />
       </svg>
     </div>
   );
 }
-
-export default MountainRidgeContours;

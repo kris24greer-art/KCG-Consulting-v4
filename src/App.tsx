@@ -43,7 +43,7 @@ export default function App() {
     document.documentElement.classList.remove('dark');
     const colorMeta = document.querySelector('meta[name="theme-color"]');
     if (colorMeta) {
-      colorMeta.setAttribute('content', '#E6EBE8');
+      colorMeta.setAttribute('content', '#F5F0EB');
     }
     const schemeMeta = document.querySelector('meta[name="color-scheme"]');
     if (schemeMeta) {
@@ -138,8 +138,8 @@ export default function App() {
           <HeroSection />
           <main>
             <CapabilitiesBentoSection />
-            <SelectedWorkSection onOpenAllDemos={openDemosPage} />
             <PricingSection onSelectPlan={handleSelectPlan} />
+            <SelectedWorkSection onOpenAllDemos={openDemosPage} />
             <AboutFaqSection />
             <ContactSection
               attachedSelection={attachedSelection}

@@ -222,13 +222,14 @@ export function AfterscrollDemoStage({
       {/* Intro Header (centered container) */}
       <div className="mx-auto max-w-6xl px-5 sm:px-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div className="max-w-2xl">
-          <SectionIndexHeader label="Selected Demos" className="mb-4" />
+          <SectionIndexHeader label="Optional Website Multiplier" className="mb-4" />
           <h2 className="type-heading text-[var(--ink-primary)]">
-            Explore twelve live sample sites.
+            Example Website &amp; Conversion Hubs.
           </h2>
           <p className="mt-3 type-body text-[var(--ink-secondary)]">
-            Scroll gently to spin the full-width carousel, or use the arrows. Click any site to
-            open the interactive desktop and mobile preview.
+            See how the optional Website &amp; Conversion Hub ($750 build + $149/mo flat) looks when
+            plugged directly into your Core AI workflows. Scroll to spin the twelve fictional
+            examples, or click any card for an interactive desktop and mobile preview.
           </p>
         </div>
 
@@ -240,7 +241,7 @@ export function AfterscrollDemoStage({
           }}
           className="apple-glass-pill inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-[13.5px] font-semibold text-[var(--ink-primary)] whitespace-nowrap shrink-0 self-start sm:self-auto focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
         >
-          <span>Full catalog</span>
+          <span>All {DEMO_CATALOG.length} examples</span>
           <ArrowUpRight className="h-4 w-4 text-[var(--accent-mocha-deep)]" aria-hidden="true" />
         </a>
       </div>
@@ -271,7 +272,7 @@ export function AfterscrollDemoStage({
                 </span>
                 <span aria-hidden="true" className="h-3.5 w-[1px] bg-[var(--border-strong)] shrink-0" />
                 <span className="truncate font-display text-[20px] font-semibold leading-none text-[var(--ink-primary)]">
-                  {activeDemoItem.title}
+                  {activeDemoItem.title.replace(/\s*[—–-]\s*Tier\s*\d+.*$/i, '')}
                 </span>
               </div>
 
@@ -280,7 +281,7 @@ export function AfterscrollDemoStage({
                   type="button"
                   onClick={() => jumpToIndex(activeIndex - 1)}
                   disabled={activeIndex === 0}
-                  aria-label="Previous demo"
+                  aria-label="Previous example"
                   className="apple-glass-pill flex h-11 w-11 items-center justify-center rounded-full text-[var(--ink-primary)] disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
                 >
                   <ChevronLeft className="h-4.5 w-4.5" aria-hidden="true" />
@@ -289,7 +290,7 @@ export function AfterscrollDemoStage({
                   type="button"
                   onClick={() => jumpToIndex(activeIndex + 1)}
                   disabled={activeIndex === DEMO_CATALOG.length - 1}
-                  aria-label="Next demo"
+                  aria-label="Next example"
                   className="apple-glass-pill flex h-11 w-11 items-center justify-center rounded-full text-[var(--ink-primary)] disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
                 >
                   <ChevronRight className="h-4.5 w-4.5" aria-hidden="true" />
@@ -310,51 +311,54 @@ export function AfterscrollDemoStage({
                 className="relative flex h-full w-full items-center justify-center"
                 style={{ transformStyle: 'preserve-3d' }}
               >
-                {DEMO_CATALOG.map((demo, index) => (
-                  <button
-                    key={demo.id}
-                    ref={(el) => {
-                      cardRefs.current[index] = el;
-                    }}
-                    type="button"
-                    onClick={(event) => openPreview(demo, event.currentTarget)}
-                    aria-label={`Open live preview for ${demo.title}`}
-                    data-demo-index={index}
-                    style={{
-                      position: 'absolute',
-                      transformStyle: 'preserve-3d',
-                      backfaceVisibility: 'hidden',
-                    }}
-                    className="group aspect-[16/10] overflow-hidden rounded-[24px] border border-[rgba(255,255,255,0.76)] bg-[#DCE3DF] text-left shadow-[0_28px_60px_-22px_rgba(19,29,25,0.28)] hover:border-white cursor-pointer transition-[border-color,box-shadow] duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
-                  >
-                    {demo.previewImage && (
-                      <img
-                        src={demo.previewImage}
-                        alt={`${demo.title} preview`}
-                        width={960}
-                        height={600}
-                        loading="lazy"
-                        decoding="async"
-                        className="h-full w-full object-cover object-top"
-                      />
-                    )}
+                {DEMO_CATALOG.map((demo, index) => {
+                  const cleanTitle = demo.title.replace(/\s*[—–-]\s*Tier\s*\d+.*$/i, '');
+                  return (
+                    <button
+                      key={demo.id}
+                      ref={(el) => {
+                        cardRefs.current[index] = el;
+                      }}
+                      type="button"
+                      onClick={(event) => openPreview(demo, event.currentTarget)}
+                      aria-label={`Open live preview for ${cleanTitle}`}
+                      data-demo-index={index}
+                      style={{
+                        position: 'absolute',
+                        transformStyle: 'preserve-3d',
+                        backfaceVisibility: 'hidden',
+                      }}
+                      className="group aspect-[16/10] overflow-hidden rounded-[24px] border border-[rgba(255,255,255,0.78)] bg-[#F0EEE9] text-left shadow-[0_28px_60px_-22px_rgba(30,27,24,0.22)] hover:border-white cursor-pointer transition-[border-color,box-shadow] duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
+                    >
+                      {demo.previewImage && (
+                        <img
+                          src={demo.previewImage}
+                          alt={`${cleanTitle} website conversion hub example`}
+                          width={960}
+                          height={600}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-full w-full object-cover object-top"
+                        />
+                      )}
 
-                    {/* Subtle top-left frosted tier pill */}
-                    <span className="pointer-events-none absolute left-3 top-3 rounded-full border border-white/70 bg-[#EDF2EF]/84 px-3 py-1 text-[10.5px] font-semibold text-[#131D19] backdrop-blur-md">
-                      {demo.tier.replace(' Essential', '').replace(' Growth', '')}
-                    </span>
-
-                    {/* Full-bleed frosted bottom caption bar */}
-                    <div className="pointer-events-none absolute inset-x-0 bottom-0 border-t border-white/60 bg-[#EDF2EF]/80 px-4 py-3 backdrop-blur-xl">
-                      <p className="truncate font-display text-[20px] font-semibold leading-tight text-[#131D19]">
-                        {demo.title}
-                      </p>
-                      <p className="mt-0.5 truncate text-[11.5px] font-medium text-[#3A4B44]">
+                      {/* Subtle top-left frosted category pill */}
+                      <span className="pointer-events-none absolute left-3 top-3 rounded-full border border-white/75 bg-[#F5F0EB]/86 px-3 py-1 text-[10.5px] font-semibold text-[#1E1B18] [-webkit-backdrop-filter:blur(12px)] [backdrop-filter:blur(12px)]">
                         {demo.category}
-                      </p>
-                    </div>
-                  </button>
-                ))}
+                      </span>
+
+                      {/* Full-bleed frosted bottom caption bar */}
+                      <div className="pointer-events-none absolute inset-x-0 bottom-0 border-t border-white/65 bg-[#F5F0EB]/86 px-4 py-3 [-webkit-backdrop-filter:blur(20px)] [backdrop-filter:blur(20px)]">
+                        <p className="truncate font-display text-[20px] font-semibold leading-tight text-[#1E1B18]">
+                          {cleanTitle}
+                        </p>
+                        <p className="mt-0.5 truncate text-[11.5px] font-medium text-[#7D746A]">
+                          Website &amp; Conversion Hub Example
+                        </p>
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
@@ -381,37 +385,40 @@ export function AfterscrollDemoStage({
           className="mx-auto max-w-6xl px-5 sm:px-8 mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
           data-testid="afterscroll-demo-grid-fallback"
         >
-          {DEMO_CATALOG.map((demo) => (
-            <button
-              key={demo.id}
-              type="button"
-              onClick={(event) => openPreview(demo, event.currentTarget)}
-              className="group relative aspect-[16/10] w-full overflow-hidden rounded-[22px] border border-[rgba(255,255,255,0.74)] bg-[#DCE3DF] text-left shadow-[var(--glass-shadow)] hover:border-white cursor-pointer t-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
-            >
-              {demo.previewImage && (
-                <img
-                  src={demo.previewImage}
-                  alt={`${demo.title} preview`}
-                  width={960}
-                  height={600}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-full w-full object-cover object-top"
-                />
-              )}
-              <span className="pointer-events-none absolute left-3 top-3 rounded-full border border-white/70 bg-[#EDF2EF]/84 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#131D19] backdrop-blur-md">
-                {demo.tier.replace(' Essential', '').replace(' Growth', '')}
-              </span>
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 border-t border-white/60 bg-[#EDF2EF]/82 px-4 py-2.5 backdrop-blur-xl">
-                <p className="truncate font-display text-[19px] font-semibold leading-tight text-[#131D19]">
-                  {demo.title}
-                </p>
-                <p className="mt-0.5 truncate text-[11px] font-medium text-[#3A4B44]">
+          {DEMO_CATALOG.map((demo) => {
+            const cleanTitle = demo.title.replace(/\s*[—–-]\s*Tier\s*\d+.*$/i, '');
+            return (
+              <button
+                key={demo.id}
+                type="button"
+                onClick={(event) => openPreview(demo, event.currentTarget)}
+                className="group relative aspect-[16/10] w-full overflow-hidden rounded-[22px] border border-[rgba(255,255,255,0.76)] bg-[#F0EEE9] text-left shadow-[var(--glass-shadow)] hover:border-white cursor-pointer t-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
+              >
+                {demo.previewImage && (
+                  <img
+                    src={demo.previewImage}
+                    alt={`${cleanTitle} website conversion hub example`}
+                    width={960}
+                    height={600}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover object-top"
+                  />
+                )}
+                <span className="pointer-events-none absolute left-3 top-3 rounded-full border border-white/75 bg-[#F5F0EB]/86 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#1E1B18] [-webkit-backdrop-filter:blur(12px)] [backdrop-filter:blur(12px)]">
                   {demo.category}
-                </p>
-              </div>
-            </button>
-          ))}
+                </span>
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 border-t border-white/65 bg-[#F5F0EB]/86 px-4 py-2.5 [-webkit-backdrop-filter:blur(20px)] [backdrop-filter:blur(20px)]">
+                  <p className="truncate font-display text-[19px] font-semibold leading-tight text-[#1E1B18]">
+                    {cleanTitle}
+                  </p>
+                  <p className="mt-0.5 truncate text-[11.5px] font-medium text-[#7D746A]">
+                    Website &amp; Conversion Hub Example
+                  </p>
+                </div>
+              </button>
+            );
+          })}
         </div>
       )}
 
@@ -423,9 +430,9 @@ export function AfterscrollDemoStage({
             event.preventDefault();
             onOpenAllDemos();
           }}
-          className="apple-glass-pill inline-flex h-12 items-center justify-center gap-2.5 rounded-full px-7 text-sm font-semibold text-[var(--ink-primary)] hover:bg-[#1B4D3E] hover:text-[#F2F6F4] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
+          className="apple-glass-pill inline-flex h-12 items-center justify-center gap-2.5 rounded-full px-7 text-sm font-semibold text-[var(--ink-primary)] hover:bg-[#1E1B18] hover:text-[#F5F0EB] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
         >
-          <span>View All {DEMO_CATALOG.length} Live Demos</span>
+          <span>View All {DEMO_CATALOG.length} Website Hub Examples</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </a>
       </div>
