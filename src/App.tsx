@@ -12,7 +12,6 @@ import {
   trackSiteEvent,
 } from './utils/siteLogic';
 import { AboutFaqSection } from './components/AboutFaqSection';
-import { AppleCursorBubble } from './components/AppleCursorBubble';
 import { CapabilitiesBentoSection } from './components/CapabilitiesBentoSection';
 import { ConciergeWidget } from './components/ConciergeWidget';
 import { ContactSection } from './components/ContactSection';
@@ -128,7 +127,6 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <AppleCursorBubble />
       {isDemosPage ? (
         <DemosPageView
           theme="dark"

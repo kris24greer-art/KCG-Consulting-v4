@@ -107,11 +107,13 @@ const WORKBENCH_SCENARIOS: readonly WorkbenchScenario[] = [
 
 export function CapabilitiesBentoSection() {
   const [activeScenarioId, setActiveScenarioId] = useState<string>(WORKBENCH_SCENARIOS[0].id);
+  const [hoveredScenarioId, setHoveredScenarioId] = useState<string | null>(null);
   const [selectedWorkflowId, setSelectedWorkflowId] = useState<string>(PRACTICAL_WORKFLOWS[0].id);
   const prefersReduced = useReducedMotion();
 
   const activeScenario =
     WORKBENCH_SCENARIOS.find((item) => item.id === activeScenarioId) ?? WORKBENCH_SCENARIOS[0];
+  const highlightedScenarioId = hoveredScenarioId ?? activeScenario.id;
   const activeWorkflow =
     PRACTICAL_WORKFLOWS.find((w) => w.id === selectedWorkflowId) ?? PRACTICAL_WORKFLOWS[0];
 
@@ -207,28 +209,33 @@ export function CapabilitiesBentoSection() {
             <div
               role="tablist"
               aria-label="Workflow transformations"
+              onMouseLeave={() => setHoveredScenarioId(null)}
               className="inline-flex flex-wrap items-center gap-1 rounded-full apple-glass-track p-1 self-start md:self-auto"
             >
               {WORKBENCH_SCENARIOS.map((scenario) => {
                 const isSelected = scenario.id === activeScenario.id;
+                const isBubbleTarget = scenario.id === highlightedScenarioId;
                 return (
                   <button
                     key={scenario.id}
                     type="button"
                     role="tab"
                     aria-selected={isSelected}
+                    onMouseEnter={() => setHoveredScenarioId(scenario.id)}
+                    onFocus={() => setHoveredScenarioId(scenario.id)}
+                    onBlur={() => setHoveredScenarioId(null)}
                     onClick={() => setActiveScenarioId(scenario.id)}
                     className={`relative rounded-full px-3.5 py-1.5 text-[13px] font-medium cursor-pointer t-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)] ${
-                      isSelected
+                      isBubbleTarget
                         ? 'text-[var(--ink-primary)]'
                         : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                     }`}
                   >
-                    {isSelected && (
+                    {isBubbleTarget && (
                       <motion.span
                         layoutId="workbench-tab-pill"
-                        transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-                        className="absolute inset-0 -z-10 rounded-full bg-[rgba(240,236,230,0.14)] border border-[rgba(240,236,230,0.24)] shadow-[0_4px_12px_-6px_rgba(30,27,24,0.16)]"
+                        transition={{ type: 'spring', stiffness: 360, damping: 22, mass: 0.75 }}
+                        className="absolute inset-0 -z-10 rounded-full bg-[rgba(240,236,230,0.14)] border border-[rgba(212,180,131,0.42)] [-webkit-backdrop-filter:blur(14px)_saturate(170%)] [backdrop-filter:blur(14px)_saturate(170%)] shadow-[inset_0_1px_1px_rgba(255,252,246,0.34),0_6px_18px_-6px_rgba(212,180,131,0.28)]"
                       />
                     )}
                     {scenario.label}

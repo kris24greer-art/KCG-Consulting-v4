@@ -43,6 +43,7 @@ export function HeroSection() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [videoModalOpen, setVideoModalOpen] = useState(false);
   const [activeNav, setActiveNav] = useState<string>('#capabilities');
+  const [hoveredNav, setHoveredNav] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const prefersReduced = useReducedMotion();
 
@@ -90,6 +91,8 @@ export function HeroSection() {
     return () => window.removeEventListener('keydown', onKey);
   }, [mobileMenuOpen, videoModalOpen]);
 
+  const highlightedNav = hoveredNav ?? activeNav;
+
   return (
     <>
       {/* Borderless Editorial Header that crystallizes into Translucent Smoked Glass on Scroll */}
@@ -110,34 +113,38 @@ export function HeroSection() {
               <BrandMark />
             </a>
 
-            {/* Single-line Translucent Smoked-Glass Nav Pill */}
+            {/* Single-line Translucent Smoked-Glass Nav Pill with Bouncy Hover Bubble */}
             <nav
               aria-label="Primary"
+              onMouseLeave={() => setHoveredNav(null)}
               className="hidden lg:flex items-center gap-1 rounded-full apple-glass-track p-1"
             >
               {NAV_LINKS.map((link) => {
                 const isExternal = 'external' in link && link.external;
-                const isActive = !isExternal && activeNav === link.href;
+                const isBubbleTarget = highlightedNav === link.href;
                 return (
                   <a
                     key={link.href}
                     href={link.href}
                     target={isExternal ? '_blank' : undefined}
                     rel={isExternal ? 'noopener noreferrer' : undefined}
+                    onMouseEnter={() => setHoveredNav(link.href)}
+                    onFocus={() => setHoveredNav(link.href)}
+                    onBlur={() => setHoveredNav(null)}
                     onClick={() => {
                       if (!isExternal) setActiveNav(link.href);
                     }}
                     className={`relative rounded-full px-3.5 py-1.5 text-[13.5px] font-medium whitespace-nowrap t-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-sand)] ${
-                      isActive
+                      isBubbleTarget
                         ? 'text-[#F0ECE6]'
                         : 'text-[#B9AFA3] hover:text-[#F0ECE6]'
                     }`}
                   >
-                    {isActive && (
+                    {isBubbleTarget && (
                       <motion.span
-                        layoutId="nav-active-pill"
-                        transition={LIFT_SPRING}
-                        className="absolute inset-0 -z-10 rounded-full bg-[rgba(240,236,230,0.12)] border border-[rgba(240,236,230,0.22)] shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]"
+                        layoutId="nav-glass-bubble"
+                        transition={{ type: 'spring', stiffness: 360, damping: 22, mass: 0.75 }}
+                        className="absolute inset-0 -z-10 rounded-full bg-[rgba(240,236,230,0.14)] border border-[rgba(212,180,131,0.42)] [-webkit-backdrop-filter:blur(14px)_saturate(170%)] [backdrop-filter:blur(14px)_saturate(170%)] shadow-[inset_0_1px_1px_rgba(255,252,246,0.34),0_6px_18px_-6px_rgba(212,180,131,0.28)]"
                       />
                     )}
                     <span className="inline-flex items-center gap-1">
