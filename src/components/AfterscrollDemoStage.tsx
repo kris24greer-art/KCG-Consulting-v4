@@ -3,7 +3,6 @@ import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-reac
 import { DEMO_CATALOG, type DemoItem } from '../data/demos';
 import { trackSiteEvent } from '../utils/siteLogic';
 import { DemoViewerModal } from './DemoViewerModal';
-import { SectionIndexHeader } from './MotionPrimitives';
 import { MountainRidgeContours } from './MountainRidgeContours';
 
 interface AfterscrollDemoStageProps {
@@ -222,7 +221,6 @@ export function AfterscrollDemoStage({
       {/* Intro Header (centered container) */}
       <div className="mx-auto max-w-6xl px-5 sm:px-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div className="max-w-2xl">
-          <SectionIndexHeader label="Optional Website Multiplier" className="mb-4" />
           <h2 className="type-heading text-[var(--ink-primary)]">
             Example Website &amp; Conversion Hubs.
           </h2>

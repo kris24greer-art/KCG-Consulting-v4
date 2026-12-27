@@ -1,8 +1,7 @@
 import { useState } from 'react';
-import { ChevronDown, MapPin, ShieldCheck, Users } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { FAQ_ITEMS, SITE_CONFIG } from '../data/kcgSiteData';
-import { GlassCard } from './GlassCard';
-import { EditorialReveal, SectionIndexHeader } from './MotionPrimitives';
+import { EditorialReveal } from './MotionPrimitives';
 
 export function AboutFaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -10,78 +9,62 @@ export function AboutFaqSection() {
   return (
     <section
       id="about"
-      className="relative overflow-hidden bg-[var(--bg-surface)] text-[var(--ink-primary)] border-b border-[var(--border-hairline)] py-20 sm:py-28"
+      className="relative bg-[var(--bg-surface)] text-[var(--ink-primary)] border-b border-[var(--border-hairline)] py-20 sm:py-28"
     >
       <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
-        {/* Local Human Trust + Founder Intro */}
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-5">
-            <GlassCard variant="panel" className="p-6 sm:p-7">
-              <div className="flex items-center gap-4">
-                <img
-                  src={SITE_CONFIG.founderPhotoSrc}
-                  alt="Kris Greer, Founder of KCG Consulting in Central Point, Oregon"
-                  width={76}
-                  height={76}
-                  loading="lazy"
-                  className="h-[76px] w-[76px] rounded-full object-cover border border-white/80 shadow-sm shrink-0"
-                />
-                <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent-mocha)]">
-                    Founder · Central Point, OR
-                  </p>
-                  <h3 className="mt-1 font-display text-[1.7rem] font-medium leading-tight text-[var(--ink-primary)]">
-                    {SITE_CONFIG.founder}
-                  </h3>
-                  <p className="text-[13px] text-[var(--ink-secondary)]">
-                    {SITE_CONFIG.name}
-                  </p>
-                </div>
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+          {/* Left: Calm Editorial Portrait & Grounded Intro */}
+          <div className="lg:col-span-5 lg:sticky lg:top-28">
+            <div className="flex items-center gap-4">
+              <img
+                src={SITE_CONFIG.founderPhotoSrc}
+                alt="Kris Greer, Founder of KCG Consulting"
+                width={76}
+                height={76}
+                loading="lazy"
+                className="h-[76px] w-[76px] rounded-full object-cover border border-white/85 shadow-sm shrink-0"
+              />
+              <div>
+                <h3 className="font-display text-[1.9rem] font-medium leading-tight text-[var(--ink-primary)]">
+                  {SITE_CONFIG.founder}
+                </h3>
+                <p className="text-[14px] text-[var(--ink-secondary)]">
+                  {SITE_CONFIG.name} · Central Point, OR
+                </p>
               </div>
+            </div>
 
-              <p className="mt-5 text-[14.5px] leading-relaxed text-[var(--ink-secondary)]">
-                Hands-on implementation inside your actual office, clear guidance without the
-                buzzwords, and a real person who picks up when you call.
-              </p>
+            <p className="mt-6 max-w-[42ch] text-[15.5px] leading-[1.68] text-[var(--ink-secondary)]">
+              Hands-on implementation inside your actual office, clear guidance without the
+              buzzwords, and a real person who picks up when you call.
+            </p>
 
-              <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-4 border-t border-[var(--border-hairline)] text-[12px] text-[var(--ink-secondary)]">
-                <div className="flex items-center gap-1.5">
-                  <MapPin className="h-3.5 w-3.5 text-[var(--accent-mocha)] shrink-0" aria-hidden="true" />
-                  <span>On-Site &amp; Remote</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <Users className="h-3.5 w-3.5 text-[var(--accent-mocha)] shrink-0" aria-hidden="true" />
-                  <span>2–20+ Active Seats</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <ShieldCheck className="h-3.5 w-3.5 text-[var(--accent-mocha)] shrink-0" aria-hidden="true" />
-                  <span>100% Ownership</span>
-                </div>
-              </div>
-            </GlassCard>
+            <p className="mt-5 pt-5 border-t border-[var(--border-hairline)] max-w-[42ch] text-[14.5px] text-[var(--ink-muted)]">
+              On-site &amp; remote across teams of 2 to 20+ active seats. You own 100% of your
+              accounts, domain, data, and brand.
+            </p>
           </div>
 
-          {/* Semantic HTML FAQ Accordion */}
+          {/* Right: Clean Architectural Hairline FAQ Ledger */}
           <div className="lg:col-span-7">
-            <SectionIndexHeader label="Common Questions" className="mb-4" />
             <EditorialReveal>
               <h2 className="type-heading text-[var(--ink-primary)]">
-                Straight answers before we ever sit down for coffee.
+                Straight answers before we sit down for coffee.
               </h2>
             </EditorialReveal>
 
-            <div className="mt-7 space-y-3">
+            <div className="mt-8 divide-y divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)]">
               {FAQ_ITEMS.map((item, idx) => {
                 const isOpen = openIndex === idx;
                 return (
-                  <GlassCard key={item.question} variant="panel" className="overflow-hidden">
+                  <div key={item.question}>
                     <button
                       type="button"
                       onClick={() => setOpenIndex(isOpen ? null : idx)}
                       aria-expanded={isOpen}
-                      className="flex w-full items-center justify-between gap-4 px-5 py-4 sm:px-6 sm:py-5 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
+                      className="flex w-full items-center justify-between gap-4 py-5 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
                     >
-                      <span className="font-display text-[1.3rem] font-medium leading-snug text-[var(--ink-primary)]">
+                      <span className="font-display text-[1.45rem] font-medium leading-snug text-[var(--ink-primary)]">
                         {item.question}
                       </span>
                       <ChevronDown
@@ -92,13 +75,13 @@ export function AboutFaqSection() {
                       />
                     </button>
                     <div
-                      className={`px-5 sm:px-6 text-[14.5px] leading-relaxed text-[var(--ink-secondary)] ${
-                        isOpen ? 'pb-5 sm:pb-6 block' : 'sr-only'
+                      className={`max-w-[60ch] text-[15px] leading-[1.68] text-[var(--ink-secondary)] ${
+                        isOpen ? 'pb-6 block' : 'sr-only'
                       }`}
                     >
                       {item.answer}
                     </div>
-                  </GlassCard>
+                  </div>
                 );
               })}
             </div>
