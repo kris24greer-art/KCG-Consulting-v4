@@ -92,25 +92,25 @@ export function HeroSection() {
 
   return (
     <>
-      {/* Borderless Editorial Header that crystallizes into Apple Frosted Glass on Scroll */}
+      {/* Borderless Editorial Header that crystallizes into Translucent Smoked Glass on Scroll */}
       <header className="fixed top-0 inset-x-0 z-50 px-4 sm:px-6 pt-3 sm:pt-4 pointer-events-none">
         <div
           className={`pointer-events-auto mx-auto max-w-6xl rounded-full px-4 sm:px-6 transition-[background-color,box-shadow,border-color,padding] duration-300 ${
             scrolled
               ? 'glass-nav py-2.5'
-              : 'bg-[rgba(245,240,235,0.42)] [-webkit-backdrop-filter:blur(16px)] [backdrop-filter:blur(16px)] border border-white/50 py-3'
+              : 'bg-transparent border border-transparent py-3'
           }`}
         >
           <div className="flex items-center justify-between gap-4">
             <a
               href="#top"
               aria-label="KCG Consulting home"
-              className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)] rounded-full py-0.5"
+              className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-sand)] rounded-full py-0.5"
             >
               <BrandMark />
             </a>
 
-            {/* Single-line Desktop Navigation */}
+            {/* Single-line Translucent Smoked-Glass Nav Pill */}
             <nav
               aria-label="Primary"
               className="hidden lg:flex items-center gap-1 rounded-full apple-glass-track p-1"
@@ -127,17 +127,17 @@ export function HeroSection() {
                     onClick={() => {
                       if (!isExternal) setActiveNav(link.href);
                     }}
-                    className={`relative rounded-full px-3.5 py-1.5 text-[13.5px] font-medium whitespace-nowrap t-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)] ${
+                    className={`relative rounded-full px-3.5 py-1.5 text-[13.5px] font-medium whitespace-nowrap t-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-sand)] ${
                       isActive
-                        ? 'text-[var(--ink-primary)]'
-                        : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                        ? 'text-[#F0ECE6]'
+                        : 'text-[#B9AFA3] hover:text-[#F0ECE6]'
                     }`}
                   >
                     {isActive && (
                       <motion.span
                         layoutId="nav-active-pill"
                         transition={LIFT_SPRING}
-                        className="absolute inset-0 -z-10 rounded-full bg-[rgba(255,253,250,0.92)] border border-white/85 shadow-[0_4px_12px_-6px_rgba(30,27,24,0.16)]"
+                        className="absolute inset-0 -z-10 rounded-full bg-[rgba(240,236,230,0.12)] border border-[rgba(240,236,230,0.22)] shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]"
                       />
                     )}
                     <span className="inline-flex items-center gap-1">
@@ -151,11 +151,11 @@ export function HeroSection() {
               })}
             </nav>
 
-            {/* Desktop Direct Phone + Primary CTA */}
+            {/* Desktop Direct Phone + Warm Ivory Pill CTA */}
             <div className="hidden lg:flex items-center gap-4">
               <a
                 href={SITE_CONFIG.phoneHref}
-                className="tabular text-[13.5px] font-medium text-[var(--ink-primary)] hover:text-[var(--accent-mocha-deep)] t-surface whitespace-nowrap"
+                className="tabular text-[13.5px] font-medium text-[#B9AFA3] hover:text-[#F0ECE6] t-surface whitespace-nowrap"
               >
                 {SITE_CONFIG.phoneDisplay}
               </a>
@@ -164,7 +164,7 @@ export function HeroSection() {
                 whileHover={prefersReduced ? undefined : { y: -2 }}
                 whileTap={prefersReduced ? undefined : { y: 0 }}
                 transition={LIFT_SPRING}
-                className="glass-sheen inline-flex h-10 items-center justify-center rounded-full bg-[#1E1B18] px-5 text-[13.5px] font-semibold text-[#F5F0EB] hover:bg-[#312C27] whitespace-nowrap t-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)]"
+                className="glass-sheen inline-flex h-10 items-center justify-center rounded-full bg-[#F0ECE6] px-5 text-[13.5px] font-semibold text-[#0F0E0D] hover:bg-[#D4B483] whitespace-nowrap t-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-sand)]"
               >
                 Discovery Coffee
               </motion.a>
@@ -176,7 +176,7 @@ export function HeroSection() {
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-expanded={mobileMenuOpen}
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="lg:hidden apple-glass-pill inline-flex h-10 w-10 items-center justify-center rounded-full text-[var(--ink-primary)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
+              className="lg:hidden apple-glass-pill inline-flex h-10 w-10 items-center justify-center rounded-full text-[#F0ECE6] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-sand)]"
             >
               {mobileMenuOpen ? (
                 <X className="h-5 w-5" aria-hidden="true" />
@@ -187,7 +187,7 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Mobile Glass Drawer */}
+        {/* Mobile Smoked-Glass Drawer */}
         <AnimatePresence>
           {mobileMenuOpen && (
             <motion.div
@@ -207,11 +207,11 @@ export function HeroSection() {
                       target={isExternal ? '_blank' : undefined}
                       rel={isExternal ? 'noopener noreferrer' : undefined}
                       onClick={() => setMobileMenuOpen(false)}
-                      className="flex items-center justify-between rounded-2xl px-4 py-3 text-[15px] font-medium text-[var(--ink-primary)] hover:bg-white/60 t-surface"
+                      className="flex items-center justify-between rounded-2xl px-4 py-3 text-[15px] font-medium text-[#F0ECE6] hover:bg-white/10 t-surface"
                     >
                       <span>{link.label}</span>
                       {isExternal && (
-                        <ArrowUpRight className="h-4 w-4 text-[var(--ink-muted)]" aria-hidden="true" />
+                        <ArrowUpRight className="h-4 w-4 text-[#9C9184]" aria-hidden="true" />
                       )}
                     </a>
                   );
@@ -222,14 +222,14 @@ export function HeroSection() {
                 <a
                   href="#contact"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="glass-sheen inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#1E1B18] px-5 text-[14px] font-semibold text-[#F5F0EB]"
+                  className="glass-sheen inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#D4B483] px-5 text-[14px] font-semibold text-[#0F0E0D]"
                 >
                   <span>{SITE_CONFIG.primaryCta}</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <a
                   href={SITE_CONFIG.phoneHref}
-                  className="apple-glass-pill inline-flex h-11 items-center justify-center rounded-full text-[14px] tabular font-medium text-[var(--ink-primary)]"
+                  className="apple-glass-pill inline-flex h-11 items-center justify-center rounded-full text-[14px] tabular font-medium text-[#F0ECE6]"
                 >
                   Call or text {SITE_CONFIG.phoneDisplay}
                 </a>
@@ -239,7 +239,7 @@ export function HeroSection() {
         </AnimatePresence>
       </header>
 
-      {/* Cinematic v5 Explainer Video Modal (Ready for final MP4 drop-in) */}
+      {/* Cinematic v5 Explainer Video Modal */}
       <AnimatePresence>
         {videoModalOpen && (
           <motion.div
@@ -247,7 +247,7 @@ export function HeroSection() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22 }}
-            className="fixed inset-0 z-[70] flex items-center justify-center bg-[#1E1B18]/55 backdrop-blur-md p-4 sm:p-6 overflow-y-auto"
+            className="fixed inset-0 z-[70] flex items-center justify-center bg-black/70 backdrop-blur-md p-4 sm:p-6 overflow-y-auto"
             role="dialog"
             aria-modal="true"
             aria-label="KCG Consulting 2-Minute Film Overview"
@@ -259,57 +259,55 @@ export function HeroSection() {
               exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 10 }}
               transition={{ duration: 0.26, ease: KCG_EASE }}
               onClick={(event) => event.stopPropagation()}
-              className="glass-drawer relative w-full max-w-3xl rounded-[28px] p-5 sm:p-7 text-[var(--ink-primary)] my-auto"
+              className="glass-drawer relative w-full max-w-3xl rounded-[28px] p-5 sm:p-7 text-[#F0ECE6] my-auto"
             >
               <button
                 type="button"
                 onClick={() => setVideoModalOpen(false)}
                 aria-label="Close film overview"
-                className="apple-glass-pill absolute right-5 top-5 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full text-[var(--ink-primary)] cursor-pointer"
+                className="apple-glass-pill absolute right-5 top-5 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full text-[#F0ECE6] cursor-pointer"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
 
-              {/* 16:9 Cinema Frame — Ready for /media/kcg-explainer-v5.mp4 */}
-              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[20px] border border-white/75 bg-[#EAE4DC]">
+              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[20px] border border-[rgba(240,236,230,0.18)] bg-[#0F0E0D]">
                 <img
-                  src="/images/explainer-poster.webp"
-                  alt="KCG Consulting Quiet Luxury 2-Minute Overview poster frame"
+                  src="/images/hero-obsidian-studio.webp"
+                  alt="KCG Consulting 2-Minute Overview film preview"
                   width={1280}
                   height={720}
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover object-right opacity-80"
                 />
                 <div
                   className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center"
                   style={{
                     background:
-                      'linear-gradient(180deg, rgba(30,27,24,0.18) 0%, rgba(30,27,24,0.52) 100%)',
+                      'linear-gradient(180deg, rgba(15,14,13,0.28) 0%, rgba(15,14,13,0.72) 100%)',
                   }}
                 >
-                  <span className="inline-flex h-16 w-16 items-center justify-center rounded-full border border-white/80 bg-[rgba(245,240,235,0.85)] text-[#1E1B18] shadow-lg">
-                    <Play className="h-6 w-6 translate-x-0.5 fill-[#1E1B18]/15" aria-hidden="true" />
+                  <span className="inline-flex h-16 w-16 items-center justify-center rounded-full border border-[rgba(240,236,230,0.38)] bg-[rgba(24,22,20,0.56)] [-webkit-backdrop-filter:blur(16px)] [backdrop-filter:blur(16px)] text-[#F0ECE6] shadow-lg">
+                    <Play className="h-6 w-6 translate-x-0.5 fill-[#D4B483]/30 text-[#F0ECE6]" aria-hidden="true" />
                   </span>
-                  <p className="mt-4 font-display text-[1.7rem] sm:text-[2rem] font-medium text-[#F5F0EB] leading-tight">
-                    2-Minute Overview Film — Final Render In Progress
+                  <p className="mt-4 font-display text-[1.7rem] sm:text-[2rem] font-medium text-[#F0ECE6] leading-tight">
+                    2-Minute Overview Film — Rendering Soon
                   </p>
-                  <p className="mt-1.5 max-w-md text-[13.5px] text-[#F5F0EB]/88">
-                    Our narrated Quiet Luxury walkthrough (1:47) is currently rendering and will play
-                    directly here. Preview the six chapters below.
+                  <p className="mt-1.5 max-w-md text-[13.5px] text-[#B9AFA3]">
+                    Our narrated explainer film (1:47) will play directly here. Preview the six
+                    chapters below.
                   </p>
                 </div>
               </div>
 
-              {/* 6-Chapter Script Preview */}
               <div className="mt-5 grid gap-3 sm:grid-cols-3">
                 {EXPLAINER_CHAPTERS.map((ch) => (
                   <div
                     key={ch.num}
                     className="border-t border-[var(--border-hairline)] pt-3"
                   >
-                    <p className="tabular text-[12px] font-semibold text-[var(--accent-mocha)]">
+                    <p className="tabular text-[12px] font-semibold text-[#D4B483]">
                       {ch.num} · {ch.title}
                     </p>
-                    <p className="mt-1 text-[13px] leading-relaxed text-[var(--ink-secondary)]">
+                    <p className="mt-1 text-[13px] leading-relaxed text-[#B9AFA3]">
                       {ch.summary}
                     </p>
                   </div>
@@ -317,13 +315,13 @@ export function HeroSection() {
               </div>
 
               <div className="mt-6 pt-4 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-3">
-                <span className="text-[13.5px] text-[var(--ink-secondary)]">
+                <span className="text-[13.5px] text-[#9C9184]">
                   Want to see how this applies to your team right now?
                 </span>
                 <a
                   href="#contact"
                   onClick={() => setVideoModalOpen(false)}
-                  className="glass-sheen inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#1E1B18] px-6 text-[13.5px] font-semibold text-[#F5F0EB] hover:bg-[#312C27] t-surface"
+                  className="glass-sheen inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#D4B483] px-6 text-[13.5px] font-semibold text-[#0F0E0D] hover:bg-[#E2C596] t-surface"
                 >
                   <span>{SITE_CONFIG.primaryCta}</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -334,52 +332,52 @@ export function HeroSection() {
         )}
       </AnimatePresence>
 
-      {/* Chapter 1: Full-Bleed Sunlit Architectural Editorial Hero */}
+      {/* Chapter 1: Warm Obsidian Full-Bleed Architectural Hero */}
       <section
         id="top"
-        className="relative min-h-[92dvh] flex flex-col justify-between overflow-hidden bg-[var(--bg-canvas)] text-[var(--ink-primary)] border-b border-[var(--border-hairline)] pt-28 pb-12 sm:pt-36 sm:pb-16"
+        className="relative min-h-[96dvh] flex flex-col justify-between overflow-hidden bg-[#0F0E0D] text-[#F0ECE6] border-b border-[var(--border-hairline)] pt-28 pb-12 sm:pt-36 sm:pb-16"
       >
-        {/* Full-Bleed Art-Directed Architectural Photography */}
+        {/* Full-Bleed Dark Honed Travertine & Misty Ridgeline Architectural Photography */}
         <div aria-hidden="true" className="absolute inset-0 z-0">
           <img
-            src="/images/hero-quiet-luxury.webp"
+            src="/images/hero-obsidian-studio.webp"
             alt=""
             width={1920}
             height={1080}
             fetchPriority="high"
-            className="h-full w-full object-cover object-[24%_center] sm:object-center"
+            className="h-full w-full object-cover object-[72%_center] sm:object-right"
           />
-          {/* Subtle Warm Linen Atmospheric Veil for Effortless Typography Contrast */}
+          {/* Deep Obsidian Left Blend so Left-Anchored Ivory Type Pops at 16:1 Contrast */}
           <div
             className="absolute inset-0"
             style={{
               background:
-                'linear-gradient(105deg, rgba(245,240,235,0.88) 0%, rgba(245,240,235,0.68) 46%, rgba(245,240,235,0.16) 100%)',
+                'linear-gradient(96deg, rgba(15,14,13,0.96) 0%, rgba(15,14,13,0.86) 36%, rgba(15,14,13,0.28) 66%, rgba(15,14,13,0.12) 100%)',
             }}
           />
           <div
             className="absolute inset-x-0 bottom-0 h-44"
             style={{
               background:
-                'linear-gradient(180deg, rgba(245,240,235,0) 0%, rgba(245,240,235,0.92) 85%, #F5F0EB 100%)',
+                'linear-gradient(180deg, rgba(15,14,13,0) 0%, rgba(15,14,13,0.82) 78%, #0F0E0D 100%)',
             }}
           />
         </div>
 
-        {/* Subtle Signature Southern Oregon Ridge Contours Along Lower Horizon */}
+        {/* Subtle Southern Oregon Mountain Ridge Contour Waves Gliding Along Lower Horizon */}
         <MountainRidgeContours
           variant="hero"
-          className="absolute inset-x-0 bottom-0 z-[1] opacity-75"
+          className="absolute inset-x-0 bottom-0 z-[1] opacity-90"
         />
 
         {/* Upper Editorial Composition: Monumental Left-Anchored Serif Type */}
         <div className="relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-8 my-auto py-8 sm:py-12">
-          <div className="max-w-3xl">
+          <div className="max-w-2xl">
             <motion.h1
               initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.78, ease: KCG_EASE }}
-              className="font-display text-[clamp(3.2rem,6.5vw,5.75rem)] font-medium leading-[0.95] tracking-[-0.03em] text-[var(--ink-primary)] text-balance"
+              className="font-display text-[clamp(3.3rem,6.6vw,5.85rem)] font-medium leading-[0.95] tracking-[-0.03em] text-[#F0ECE6] text-balance"
             >
               Close the Dabbling-to-Workflow Gap.
             </motion.h1>
@@ -388,7 +386,7 @@ export function HeroSection() {
               initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.68, delay: 0.08, ease: KCG_EASE }}
-              className="mt-6 max-w-xl text-[16.5px] sm:text-[18px] leading-[1.58] text-[var(--ink-secondary)]"
+              className="mt-6 max-w-xl text-[16.5px] sm:text-[18px] leading-[1.6] text-[#B9AFA3]"
             >
               Hands-on AI workflow implementation, team training, and Operational &amp; Lead Flow
               Audits for teams of 2 to 20+ active seats.
@@ -405,7 +403,7 @@ export function HeroSection() {
                 whileHover={prefersReduced ? undefined : { y: -2 }}
                 whileTap={prefersReduced ? undefined : { y: 0 }}
                 transition={LIFT_SPRING}
-                className="glass-sheen inline-flex h-12 sm:h-13 items-center justify-center gap-2.5 rounded-full bg-[#1E1B18] px-8 text-[14.5px] font-semibold text-[#F5F0EB] hover:bg-[#312C27] whitespace-nowrap t-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)]"
+                className="glass-sheen inline-flex h-12 sm:h-13 items-center justify-center gap-2.5 rounded-full bg-[#D4B483] px-8 text-[14.5px] font-semibold text-[#0F0E0D] hover:bg-[#E3C79A] whitespace-nowrap t-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F0ECE6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F0E0D]"
               >
                 <span>{SITE_CONFIG.primaryCta}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -414,7 +412,7 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Lower Horizon: Floating Frosted v5 Explainer Video Teaser Card */}
+        {/* Lower Horizon: Quiet Ownership Line + Translucent Smoked-Glass Film Card */}
         <motion.div
           initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
@@ -422,37 +420,37 @@ export function HeroSection() {
           className="relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-8 mt-6"
         >
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-            <p className="max-w-sm text-[14px] leading-[1.6] text-[var(--ink-secondary)]">
-              Start with a <strong className="font-semibold text-[var(--ink-primary)]">$295 Core-Team Pilot</strong> —
+            <p className="max-w-sm text-[14px] leading-[1.6] text-[#9C9184]">
+              Start with a <strong className="font-semibold text-[#F0ECE6]">$295 Core-Team Pilot</strong> —
               100% credited within 30 days. You own 100% of your accounts, domain, data, and brand.
             </p>
 
-            {/* Bespoke Frosted Video Teaser Card */}
+            {/* Translucent Smoked-Glass Video Teaser Card — Hazy Architecture Visible Behind */}
             <button
               type="button"
               onClick={() => setVideoModalOpen(true)}
               aria-label="Open 2-minute overview film preview"
-              className="group glass-panel glass-card-surface flex items-center gap-4 rounded-[22px] p-2.5 pr-5 text-left cursor-pointer max-w-md w-full sm:w-auto focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
+              className="group glass-panel glass-card-surface flex items-center gap-4 rounded-[22px] p-2.5 pr-6 text-left cursor-pointer max-w-md w-full sm:w-auto focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4B483]"
             >
-              <div className="relative h-[74px] w-[124px] shrink-0 overflow-hidden rounded-[15px] border border-white/75">
+              <div className="relative h-[74px] w-[124px] shrink-0 overflow-hidden rounded-[15px] border border-[rgba(240,236,230,0.2)]">
                 <img
-                  src="/images/explainer-poster.webp"
+                  src="/images/hero-obsidian-studio.webp"
                   alt="2-minute overview film thumbnail"
                   width={248}
                   height={148}
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  className="h-full w-full object-cover object-right transition-transform duration-300 group-hover:scale-105"
                 />
-                <span className="absolute inset-0 flex items-center justify-center bg-[#1E1B18]/18">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/80 bg-[rgba(252,249,245,0.88)] text-[#1E1B18] shadow-sm">
-                    <Play className="h-3.5 w-3.5 translate-x-0.5 fill-[#1E1B18]/20" aria-hidden="true" />
+                <span className="absolute inset-0 flex items-center justify-center bg-black/25">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[rgba(240,236,230,0.45)] bg-[rgba(24,22,20,0.58)] [-webkit-backdrop-filter:blur(12px)] [backdrop-filter:blur(12px)] text-[#F0ECE6] shadow-sm">
+                    <Play className="h-3.5 w-3.5 translate-x-0.5 fill-[#D4B483]/35 text-[#F0ECE6]" aria-hidden="true" />
                   </span>
                 </span>
               </div>
               <div className="min-w-0">
-                <p className="font-display text-[1.35rem] font-medium leading-tight text-[var(--ink-primary)]">
+                <p className="font-display text-[1.35rem] font-medium leading-tight text-[#F0ECE6]">
                   2-Minute Overview Film
                 </p>
-                <p className="mt-0.5 text-[13px] text-[var(--ink-secondary)]">
+                <p className="mt-0.5 text-[13px] text-[#9C9184]">
                   1:47 · How the $295 Pilot works
                 </p>
               </div>

@@ -1,6 +1,6 @@
 /**
  * Swappable typographic wordmark slot for KCG Consulting.
- * Warm Neutral Quiet Luxury palette: #1E1B18 espresso, #8C7260 mocha hairline, #7D746A warm stone.
+ * Warm Obsidian Dark Theme: #F0ECE6 warm ivory, #D4B483 brushed sand hairline, #9C9184 warm stone.
  */
 interface BrandMarkProps {
   className?: string;
@@ -24,7 +24,7 @@ export function BrandMark({ className = '' }: BrandMarkProps) {
         <text
           x="0"
           y="21"
-          fill="#1E1B18"
+          fill="#F0ECE6"
           fontFamily="'Cormorant Garamond', Georgia, serif"
           fontSize="23"
           fontWeight="600"
@@ -37,13 +37,13 @@ export function BrandMark({ className = '' }: BrandMarkProps) {
           y1="6.5"
           x2="60"
           y2="21.5"
-          stroke="#8C7260"
+          stroke="#D4B483"
           strokeWidth="1.25"
         />
         <text
           x="70"
           y="18.2"
-          fill="#7D746A"
+          fill="#9C9184"
           fontFamily="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif"
           fontSize="10.5"
           fontWeight="600"

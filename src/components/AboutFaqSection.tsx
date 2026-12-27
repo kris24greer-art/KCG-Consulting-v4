@@ -22,7 +22,7 @@ export function AboutFaqSection() {
                 width={76}
                 height={76}
                 loading="lazy"
-                className="h-[76px] w-[76px] rounded-full object-cover border border-white/85 shadow-sm shrink-0"
+                className="h-[76px] w-[76px] rounded-full object-cover border border-[rgba(240,236,230,0.22)] shadow-sm shrink-0"
               />
               <div>
                 <h3 className="font-display text-[1.9rem] font-medium leading-tight text-[var(--ink-primary)]">

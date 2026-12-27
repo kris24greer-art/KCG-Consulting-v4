@@ -146,7 +146,7 @@ export function CapabilitiesBentoSection() {
                   66%–74%
                 </span>
               </div>
-              <div className="mt-2.5 h-2.5 w-full overflow-hidden rounded-full bg-[rgba(168,152,128,0.22)]">
+              <div className="mt-2.5 h-2.5 w-full overflow-hidden rounded-full bg-[rgba(156,145,132,0.18)]">
                 <motion.div
                   initial={prefersReduced ? { scaleX: 0.72 } : { scaleX: 0 }}
                   whileInView={{ scaleX: 0.72 }}
@@ -166,13 +166,13 @@ export function CapabilitiesBentoSection() {
                   Only 6%
                 </span>
               </div>
-              <div className="mt-2.5 h-2.5 w-full overflow-hidden rounded-full bg-[rgba(168,152,128,0.22)]">
+              <div className="mt-2.5 h-2.5 w-full overflow-hidden rounded-full bg-[rgba(156,145,132,0.18)]">
                 <motion.div
                   initial={prefersReduced ? { scaleX: 0.08 } : { scaleX: 0 }}
                   whileInView={{ scaleX: 0.08 }}
                   viewport={{ once: true, amount: 0.5 }}
                   transition={{ duration: 0.9, delay: 0.12, ease: KCG_EASE }}
-                  className="h-full w-full origin-left rounded-full bg-[#1E1B18]"
+                  className="h-full w-full origin-left rounded-full bg-[#D4B483]"
                 />
               </div>
             </div>
@@ -228,7 +228,7 @@ export function CapabilitiesBentoSection() {
                       <motion.span
                         layoutId="workbench-tab-pill"
                         transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-                        className="absolute inset-0 -z-10 rounded-full bg-[rgba(255,253,250,0.92)] border border-white/85 shadow-[0_4px_12px_-6px_rgba(30,27,24,0.16)]"
+                        className="absolute inset-0 -z-10 rounded-full bg-[rgba(240,236,230,0.14)] border border-[rgba(240,236,230,0.24)] shadow-[0_4px_12px_-6px_rgba(30,27,24,0.16)]"
                       />
                     )}
                     {scenario.label}
@@ -468,7 +468,7 @@ export function CapabilitiesBentoSection() {
               href={SITE_CONFIG.aiFieldGuideUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="apple-glass-pill shrink-0 inline-flex h-12 items-center justify-center gap-2 rounded-full px-7 text-[14.5px] font-semibold text-[#1E1B18] hover:bg-[#1E1B18] hover:text-[#F5F0EB] self-start lg:self-center"
+              className="apple-glass-pill shrink-0 inline-flex h-12 items-center justify-center gap-2 rounded-full px-7 text-[14.5px] font-semibold text-[#F0ECE6] hover:bg-[#D4B483] hover:text-[#0F0E0D] self-start lg:self-center"
             >
               <span>Open AI Field Guide</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

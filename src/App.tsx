@@ -12,6 +12,7 @@ import {
   trackSiteEvent,
 } from './utils/siteLogic';
 import { AboutFaqSection } from './components/AboutFaqSection';
+import { AppleCursorBubble } from './components/AppleCursorBubble';
 import { CapabilitiesBentoSection } from './components/CapabilitiesBentoSection';
 import { ConciergeWidget } from './components/ConciergeWidget';
 import { ContactSection } from './components/ContactSection';
@@ -40,14 +41,14 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    document.documentElement.classList.remove('dark');
+    document.documentElement.classList.add('dark');
     const colorMeta = document.querySelector('meta[name="theme-color"]');
     if (colorMeta) {
-      colorMeta.setAttribute('content', '#F5F0EB');
+      colorMeta.setAttribute('content', '#0F0E0D');
     }
     const schemeMeta = document.querySelector('meta[name="color-scheme"]');
     if (schemeMeta) {
-      schemeMeta.setAttribute('content', 'light');
+      schemeMeta.setAttribute('content', 'dark');
     }
   }, []);
 
@@ -127,9 +128,10 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <AppleCursorBubble />
       {isDemosPage ? (
         <DemosPageView
-          theme="light"
+          theme="dark"
           onToggleTheme={() => {}}
           onBackHome={closeDemosPage}
         />
@@ -157,13 +159,13 @@ export default function App() {
           <ConciergeWidget onJumpToContact={handleConciergeJump} />
           <LegalModal
             openTab={legalTab}
-            theme="light"
+            theme="dark"
             onChangeTab={(tab) => setLegalTab(tab)}
             onClose={() => setLegalTab(null)}
           />
           <OwnerHubModal
             open={ownerHubOpen}
-            theme="light"
+            theme="dark"
             onClose={() => setOwnerHubOpen(false)}
           />
         </div>

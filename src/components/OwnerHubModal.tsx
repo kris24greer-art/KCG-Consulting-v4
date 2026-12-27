@@ -179,7 +179,7 @@ export function OwnerHubModal({ open, theme, onClose }: OwnerHubModalProps) {
             <button
               type="submit"
               disabled={isLocked || checking}
-              className="rounded-md bg-[#1E1B18] px-4 py-2.5 text-[13.5px] font-semibold text-[#F5F0EB] hover:bg-[#312C27] disabled:opacity-50 transition-colors cursor-pointer"
+              className="rounded-md bg-[#D4B483] px-4 py-2.5 text-[13.5px] font-semibold text-[#0F0E0D] hover:bg-[#E3C79A] disabled:opacity-50 transition-colors cursor-pointer"
             >
               {checking ? 'Verifying...' : 'Open Owner Hub'}
             </button>

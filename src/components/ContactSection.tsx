@@ -241,7 +241,7 @@ export function ContactSection({
           <div className="lg:col-span-7 glass-panel rounded-[28px] p-6 sm:p-9">
             {submitted ? (
               <div className="space-y-5">
-                <div className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#1E1B18] text-[#F5F0EB]">
+                <div className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#D4B483] text-[#0F0E0D]">
                   <Check className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div>
@@ -431,7 +431,7 @@ export function ContactSection({
                     type="checkbox"
                     checked={smsConsent}
                     onChange={(e) => setSmsConsent(e.target.checked)}
-                    className="mt-1 h-4 w-4 accent-[#1E1B18]"
+                    className="mt-1 h-4 w-4 accent-[#D4B483]"
                   />
                   <span>
                     Okay to text me about my Discovery Coffee or inquiry (respects Oregon HB 3865
@@ -472,7 +472,7 @@ export function ContactSection({
                     whileHover={prefersReduced ? undefined : { y: -2 }}
                     whileTap={prefersReduced ? undefined : { y: 0 }}
                     transition={LIFT_SPRING}
-                    className="glass-sheen inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#1E1B18] px-7 text-[14.5px] font-semibold text-[#F5F0EB] hover:bg-[#312C27] disabled:opacity-60 cursor-pointer t-surface"
+                    className="glass-sheen inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#D4B483] px-7 text-[14.5px] font-semibold text-[#0F0E0D] hover:bg-[#E3C79A] disabled:opacity-60 cursor-pointer t-surface"
                   >
                     <span>{submitting ? 'Sending...' : SITE_CONFIG.primaryCta}</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />

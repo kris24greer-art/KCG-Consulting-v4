@@ -141,7 +141,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
               whileHover={prefersReduced ? undefined : { y: -2 }}
               whileTap={prefersReduced ? undefined : { y: 0 }}
               transition={LIFT_SPRING}
-              className="glass-sheen inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#1E1B18] px-7 text-[14.5px] font-semibold text-[#F5F0EB] hover:bg-[#312C27] cursor-pointer t-surface"
+              className="glass-sheen inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#D4B483] px-7 text-[14.5px] font-semibold text-[#0F0E0D] hover:bg-[#E3C79A] cursor-pointer t-surface"
             >
               <span>Book the $295 Pilot</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -205,7 +205,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
                         key={count}
                         onClick={() => setSeats(count)}
                         className={`cursor-pointer t-surface ${
-                          isSelected ? 'bg-[rgba(140,114,96,0.10)]' : 'hover:bg-white/40'
+                          isSelected ? 'bg-[rgba(212,180,131,0.10)]' : 'hover:bg-white/[0.04]'
                         }`}
                       >
                         <td className="py-3.5 pr-4 font-semibold text-[var(--ink-primary)]">
@@ -264,7 +264,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
                 max={25}
                 value={seats}
                 onChange={(e) => setSeats(Number(e.target.value))}
-                className="mt-3 w-full accent-[#1E1B18] cursor-pointer"
+                className="mt-3 w-full accent-[#D4B483] cursor-pointer"
               />
               <div className="mt-1 flex justify-between text-[12.5px] text-[var(--ink-muted)] tabular">
                 <span>2 seats</span>
@@ -282,7 +282,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
                     checked={applyFoundingBundle || includeWebsiteHub}
                     disabled={applyFoundingBundle}
                     onChange={(e) => setIncludeWebsiteHub(e.target.checked)}
-                    className="h-4 w-4 accent-[#1E1B18]"
+                    className="h-4 w-4 accent-[#D4B483]"
                   />
                   Website &amp; Conversion Hub
                 </span>
@@ -296,7 +296,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
                     checked={applyFoundingBundle || includeSocialReviews}
                     disabled={applyFoundingBundle}
                     onChange={(e) => setIncludeSocialReviews(e.target.checked)}
-                    className="h-4 w-4 accent-[#1E1B18]"
+                    className="h-4 w-4 accent-[#D4B483]"
                   />
                   Social &amp; Reviews Engine
                 </span>
@@ -316,7 +316,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
                         setIncludeSocialReviews(true);
                       }
                     }}
-                    className="h-4 w-4 accent-[#1E1B18]"
+                    className="h-4 w-4 accent-[#D4B483]"
                   />
                   Founding All-In Bundle
                 </span>
@@ -331,7 +331,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
                     type="checkbox"
                     checked={applyPilotCredit}
                     onChange={(e) => setApplyPilotCredit(e.target.checked)}
-                    className="h-4 w-4 accent-[#1E1B18]"
+                    className="h-4 w-4 accent-[#D4B483]"
                   />
                   Apply $295 Pilot credit
                 </span>
@@ -371,7 +371,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
               whileHover={prefersReduced ? undefined : { y: -2 }}
               whileTap={prefersReduced ? undefined : { y: 0 }}
               transition={LIFT_SPRING}
-              className="mt-6 glass-sheen inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#1E1B18] px-6 text-[14.5px] font-semibold text-[#F5F0EB] hover:bg-[#312C27] cursor-pointer t-surface"
+              className="mt-6 glass-sheen inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#D4B483] px-6 text-[14.5px] font-semibold text-[#0F0E0D] hover:bg-[#E3C79A] cursor-pointer t-surface"
             >
               <span>Attach Estimate &amp; Book Coffee</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -445,7 +445,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
             <button
               type="button"
               onClick={handleSelectFounding5}
-              className="apple-glass-pill shrink-0 inline-flex h-11 items-center justify-center gap-2 rounded-full px-6 text-[14px] font-semibold text-[#1E1B18] cursor-pointer"
+              className="apple-glass-pill shrink-0 inline-flex h-11 items-center justify-center gap-2 rounded-full px-6 text-[14px] font-semibold text-[#F0ECE6] cursor-pointer"
             >
               <span>Claim a Founding Spot</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

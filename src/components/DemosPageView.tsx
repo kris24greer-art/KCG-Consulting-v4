@@ -93,7 +93,7 @@ export function DemosPageView({
 <button
               type="button"
               onClick={() => onBackHome(true)}
-              className="inline-flex h-9 items-center justify-center rounded-full bg-[var(--accent-copper-btn)] px-4 text-xs font-semibold text-[#F5F0EB] hover:bg-[var(--accent-copper-hover)] t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-bronze)]"
+              className="inline-flex h-9 items-center justify-center rounded-full bg-[var(--accent-copper-btn)] px-4 text-xs font-semibold text-[#0F0E0D] hover:bg-[var(--accent-copper-hover)] t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-bronze)]"
             >
               Book a Quick Chat
             </button>
@@ -212,7 +212,7 @@ export function DemosPageView({
                         onClick={() => setSelectedTier(option.value)}
                         className={`rounded-full px-4 py-1.5 text-xs font-semibold whitespace-nowrap t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E1B18] ${
                           isActive
-                            ? 'bg-[#1E1B18] text-[#F5F0EB]'
+                            ? 'bg-[#D4B483] text-[#0F0E0D]'
                             : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                         }`}
                       >
@@ -251,7 +251,7 @@ export function DemosPageView({
                 <button
                   type="button"
                   onClick={() => onBackHome(true)}
-                  className="inline-flex h-10 items-center justify-center rounded-md bg-[#1E1B18] px-5 text-xs font-semibold text-[#F5F0EB] hover:bg-[#312C27] t-surface cursor-pointer"
+                  className="inline-flex h-10 items-center justify-center rounded-md bg-[#D4B483] px-5 text-xs font-semibold text-[#0F0E0D] hover:bg-[#E3C79A] t-surface cursor-pointer"
                 >
                   Request Custom Concept
                 </button>

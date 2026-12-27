@@ -326,7 +326,7 @@ export function AfterscrollDemoStage({
                         transformStyle: 'preserve-3d',
                         backfaceVisibility: 'hidden',
                       }}
-                      className="group aspect-[16/10] overflow-hidden rounded-[24px] border border-[rgba(255,255,255,0.78)] bg-[#F0EEE9] text-left shadow-[0_28px_60px_-22px_rgba(30,27,24,0.22)] hover:border-white cursor-pointer transition-[border-color,box-shadow] duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
+                      className="group aspect-[16/10] overflow-hidden rounded-[24px] border border-[rgba(240,236,230,0.16)] bg-[#141211] text-left shadow-[0_32px_68px_-22px_rgba(0,0,0,0.78)] hover:border-white cursor-pointer transition-[border-color,box-shadow] duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
                     >
                       {demo.previewImage && (
                         <img
@@ -341,16 +341,16 @@ export function AfterscrollDemoStage({
                       )}
 
                       {/* Subtle top-left frosted category pill */}
-                      <span className="pointer-events-none absolute left-3 top-3 rounded-full border border-white/75 bg-[#F5F0EB]/86 px-3 py-1 text-[10.5px] font-semibold text-[#1E1B18] [-webkit-backdrop-filter:blur(12px)] [backdrop-filter:blur(12px)]">
+                      <span className="pointer-events-none absolute left-3 top-3 rounded-full border border-[rgba(240,236,230,0.18)] bg-[rgba(18,16,15,0.52)] px-3 py-1 text-[10.5px] font-semibold text-[#F0ECE6] [-webkit-backdrop-filter:blur(12px)] [backdrop-filter:blur(12px)]">
                         {demo.category}
                       </span>
 
                       {/* Full-bleed frosted bottom caption bar */}
-                      <div className="pointer-events-none absolute inset-x-0 bottom-0 border-t border-white/65 bg-[#F5F0EB]/86 px-4 py-3 [-webkit-backdrop-filter:blur(20px)] [backdrop-filter:blur(20px)]">
-                        <p className="truncate font-display text-[20px] font-semibold leading-tight text-[#1E1B18]">
+                      <div className="pointer-events-none absolute inset-x-0 bottom-0 border-t border-[rgba(240,236,230,0.14)] bg-[rgba(18,16,15,0.52)] px-4 py-3 [-webkit-backdrop-filter:blur(20px)] [backdrop-filter:blur(20px)]">
+                        <p className="truncate font-display text-[20px] font-semibold leading-tight text-[#F0ECE6]">
                           {cleanTitle}
                         </p>
-                        <p className="mt-0.5 truncate text-[11.5px] font-medium text-[#7D746A]">
+                        <p className="mt-0.5 truncate text-[11.5px] font-medium text-[#B9AFA3]">
                           Website &amp; Conversion Hub Example
                         </p>
                       </div>
@@ -390,7 +390,7 @@ export function AfterscrollDemoStage({
                 key={demo.id}
                 type="button"
                 onClick={(event) => openPreview(demo, event.currentTarget)}
-                className="group relative aspect-[16/10] w-full overflow-hidden rounded-[22px] border border-[rgba(255,255,255,0.76)] bg-[#F0EEE9] text-left shadow-[var(--glass-shadow)] hover:border-white cursor-pointer t-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
+                className="group relative aspect-[16/10] w-full overflow-hidden rounded-[22px] border border-[rgba(240,236,230,0.16)] bg-[#141211] text-left shadow-[var(--glass-shadow)] hover:border-white cursor-pointer t-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
               >
                 {demo.previewImage && (
                   <img
@@ -403,14 +403,14 @@ export function AfterscrollDemoStage({
                     className="h-full w-full object-cover object-top"
                   />
                 )}
-                <span className="pointer-events-none absolute left-3 top-3 rounded-full border border-white/75 bg-[#F5F0EB]/86 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#1E1B18] [-webkit-backdrop-filter:blur(12px)] [backdrop-filter:blur(12px)]">
+                <span className="pointer-events-none absolute left-3 top-3 rounded-full border border-[rgba(240,236,230,0.18)] bg-[rgba(18,16,15,0.52)] px-2.5 py-0.5 text-[10.5px] font-semibold text-[#F0ECE6] [-webkit-backdrop-filter:blur(12px)] [backdrop-filter:blur(12px)]">
                   {demo.category}
                 </span>
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 border-t border-white/65 bg-[#F5F0EB]/86 px-4 py-2.5 [-webkit-backdrop-filter:blur(20px)] [backdrop-filter:blur(20px)]">
-                  <p className="truncate font-display text-[19px] font-semibold leading-tight text-[#1E1B18]">
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 border-t border-[rgba(240,236,230,0.14)] bg-[rgba(18,16,15,0.52)] px-4 py-2.5 [-webkit-backdrop-filter:blur(20px)] [backdrop-filter:blur(20px)]">
+                  <p className="truncate font-display text-[19px] font-semibold leading-tight text-[#F0ECE6]">
                     {cleanTitle}
                   </p>
-                  <p className="mt-0.5 truncate text-[11.5px] font-medium text-[#7D746A]">
+                  <p className="mt-0.5 truncate text-[11.5px] font-medium text-[#B9AFA3]">
                     Website &amp; Conversion Hub Example
                   </p>
                 </div>
@@ -428,7 +428,7 @@ export function AfterscrollDemoStage({
             event.preventDefault();
             onOpenAllDemos();
           }}
-          className="apple-glass-pill inline-flex h-12 items-center justify-center gap-2.5 rounded-full px-7 text-sm font-semibold text-[var(--ink-primary)] hover:bg-[#1E1B18] hover:text-[#F5F0EB] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
+          className="apple-glass-pill inline-flex h-12 items-center justify-center gap-2.5 rounded-full px-7 text-sm font-semibold text-[var(--ink-primary)] hover:bg-[#D4B483] hover:text-[#0F0E0D] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
         >
           <span>View All {DEMO_CATALOG.length} Website Hub Examples</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
