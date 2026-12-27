@@ -392,6 +392,52 @@
       transform 220ms var(--ease-architectural),
       opacity 220ms var(--ease-architectural);
   }
+
+  /* Moving liquid-glass shimmer inside hovered menu/button cursor bubble */
+  .apple-bubble-shimmer {
+    opacity: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 18%,
+      rgba(255, 250, 244, 0.24) 45%,
+      rgba(212, 180, 131, 0.22) 55%,
+      transparent 80%
+    );
+    background-size: 220% 100%;
+    transition: opacity 220ms var(--ease-architectural);
+  }
+
+  [data-locked="true"] .apple-bubble-shimmer {
+    opacity: 1;
+    animation: appleBubbleGlide 2.4s ease-in-out infinite;
+  }
+
+  .apple-bubble-ripple-active {
+    animation: appleBubbleRipple 460ms var(--ease-out-expo) forwards;
+  }
+}
+
+@keyframes appleBubbleGlide {
+  0% {
+    background-position: 130% 0%;
+  }
+  50% {
+    background-position: -30% 0%;
+  }
+  100% {
+    background-position: 130% 0%;
+  }
+}
+
+@keyframes appleBubbleRipple {
+  0% {
+    opacity: 0.78;
+    transform: translate(-50%, -50%) scale(0.6);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.8);
+  }
 }
 
 /* ==========================================================================
