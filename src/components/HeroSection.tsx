@@ -58,25 +58,47 @@ export function HeroSection() {
 
   useEffect(() => {
     const sectionIds = ['capabilities', 'pricing', 'work', 'about'];
-    const sections = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
-    if (sections.length === 0) return;
+    let rafId: number | null = null;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible?.target?.id) {
-          setActiveNav(`#${visible.target.id}`);
+    const computeActive = () => {
+      rafId = null;
+      const triggerY = window.innerHeight * 0.36;
+      let current = `#${sectionIds[0]}`;
+
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= triggerY) {
+          current = `#${id}`;
         }
-      },
-      { rootMargin: '-32% 0px -55% 0px', threshold: [0.1, 0.35, 0.6] },
-    );
+      }
 
-    sections.forEach((sec) => observer.observe(sec));
-    return () => observer.disconnect();
+      // If near the bottom of the page, highlight the final nav section (FAQ)
+      if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 120
+      ) {
+        current = `#${sectionIds[sectionIds.length - 1]}`;
+      }
+
+      setActiveNav((prev) => (prev === current ? prev : current));
+    };
+
+    const onScroll = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(computeActive);
+      }
+    };
+
+    computeActive();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
   }, []);
 
   useEffect(() => {
