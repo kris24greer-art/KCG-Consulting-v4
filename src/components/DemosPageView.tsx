@@ -93,8 +93,8 @@ export function DemosPageView({ onBackHome }: DemosPageViewProps) {
             Example Website &amp; Conversion Hubs.
           </h1>
           <p className="mt-3 type-body text-[var(--ink-secondary)]">
-            Explore twelve fictional live sites built to plug directly into your Core AI workflows
-            ($750 one-time build + $149/mo flat).
+            Explore {DEMO_CATALOG.length} distinct fictional live sites built to plug directly into
+            your Core AI workflows ($750 one-time build + $149/mo flat).
           </p>
         </div>
 

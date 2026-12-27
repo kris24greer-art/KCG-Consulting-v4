@@ -226,8 +226,8 @@ export function AfterscrollDemoStage({
           </h2>
           <p className="mt-3 type-body text-[var(--ink-secondary)]">
             See how the optional Website &amp; Conversion Hub ($750 build + $149/mo flat) looks when
-            plugged directly into your Core AI workflows. Scroll to spin the twelve fictional
-            examples, or click any card for an interactive desktop and mobile preview.
+            plugged directly into your Core AI workflows. Scroll to spin {DEMO_CATALOG.length}{' '}
+            fictional examples, or click any card for an interactive desktop and mobile preview.
           </p>
         </div>
 
@@ -248,7 +248,7 @@ export function AfterscrollDemoStage({
       {!isCompact && !reducedMotion ? (
         <div
           ref={runwayRef}
-          className="relative mt-6 min-h-[340vh]"
+          className="relative mt-6 min-h-[250vh]"
           data-testid="afterscroll-demo-runway"
         >
           <div
