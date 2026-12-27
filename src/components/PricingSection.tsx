@@ -137,8 +137,8 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
 
               <p className="mt-3 text-[15px] leading-relaxed text-[var(--ink-secondary)]">
                 A 2–3 hour on-site visit where we build your #1 headache workflow live inside your
-                own tools and lead a 90-minute plain-English team walkthrough. Expand within 30 days
-                and 100% of your $295 is credited toward your full build.
+                own tools and lead a 90-minute team walkthrough. Expand within 30 days and 100% of
+                your $295 is credited toward your full build.
               </p>
 
               <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-[var(--border-hairline)] bg-[rgba(252,249,245,0.65)] px-4 py-3 text-[13px] leading-relaxed text-[var(--ink-secondary)]">

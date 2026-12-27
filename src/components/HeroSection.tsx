@@ -247,15 +247,15 @@ export function HeroSection() {
               </button>
 
               <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent-mocha)]">
-                2-Minute Plain-English Overview
+                2-Minute Overview
               </p>
               <h2 className="mt-2 font-display text-3xl sm:text-[2.25rem] font-medium leading-[1.08] tracking-[-0.02em]">
                 Close the Dabbling-to-Workflow Gap.
               </h2>
               <p className="mt-3 text-[15px] leading-relaxed text-[var(--ink-secondary)]">
-                Most teams dabble with free AI chat on their own — and nothing actually sticks. We
-                build one real workflow inside your own business tools first, prove it saves hours,
-                and scale only when it pays off.
+                Most teams experiment with free AI chat on their own — and nothing sticks. We build
+                one real workflow inside your own business tools first, prove it saves hours, and
+                scale only when it pays off.
               </p>
 
               <div className="mt-6 grid gap-3 sm:grid-cols-3">
@@ -313,9 +313,9 @@ export function HeroSection() {
               transition={{ duration: 0.6, ease: KCG_EASE }}
               className="eyebrow-glass-pill inline-flex items-center gap-2 px-4 py-1.5 text-[12px] font-medium text-[var(--ink-secondary)]"
             >
-              <span>Central Point, Oregon</span>
+              <span>Central Point, OR</span>
               <span aria-hidden="true" className="text-[var(--stone-line)]">·</span>
-              <span>Southern Oregon &amp; Statewide Oregon</span>
+              <span>On-Site &amp; Statewide</span>
             </motion.p>
 
             <motion.h1
@@ -333,9 +333,9 @@ export function HeroSection() {
               transition={{ duration: 0.68, delay: 0.12, ease: KCG_EASE }}
               className="mx-auto mt-4 max-w-2xl text-[15.5px] sm:text-[16.5px] leading-[1.66] text-[var(--ink-secondary)]"
             >
-              Plain-English AI workflow implementation, team training, and Operational &amp; Lead
-              Flow Audits for small businesses (2–20+ active seats). Start with a $295 pilot — you
-              own 100% of your accounts, domain, data, and brand.
+              Practical AI workflow implementation, hands-on team training, and Operational &amp;
+              Lead Flow Audits for teams of 2–20+ active seats. Start with a $295 pilot — you own
+              100% of your accounts, domain, data, and brand.
             </motion.p>
 
             <motion.div

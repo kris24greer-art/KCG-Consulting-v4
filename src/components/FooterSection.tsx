@@ -40,9 +40,8 @@ export function FooterSection({ onOpenOwnerHub, onOpenLegal }: FooterSectionProp
                 <BrandMark />
               </a>
               <p className="mt-4 max-w-[380px] text-[14px] leading-relaxed text-[var(--footer-muted)]">
-                Plain-English AI workflow implementation, team training, and Operational &amp; Lead
-                Flow Audits led by {SITE_CONFIG.founder} in Central Point, Oregon — serving Southern
-                Oregon and statewide Oregon.
+                Practical AI workflow implementation, hands-on team training, and Operational &amp;
+                Lead Flow Audits led by {SITE_CONFIG.founder}.
               </p>
               <p className="mt-3 text-[12.5px] font-medium text-[var(--accent-mocha-deep)]">
                 You own 100% of your accounts, domain, data, and brand.

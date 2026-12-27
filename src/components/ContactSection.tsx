@@ -207,8 +207,8 @@ export function ContactSection({
               </h2>
             </EditorialReveal>
             <p className="mt-4 text-[15.5px] leading-relaxed text-[var(--ink-secondary)]">
-              Tell us your #1 daily workflow headache and what tools you already pay for. Zero
-              pressure, plain English, and you talk directly with Kris in Central Point.
+              Tell us your biggest daily bottleneck and the tools you already pay for. Zero
+              pressure, clear answers, and a direct conversation with Kris.
             </p>
 
             <div className="mt-7 space-y-3">
@@ -253,7 +253,7 @@ export function ContactSection({
               <GlassCard variant="subtle" className="px-4 py-3 flex items-center gap-3 text-[13.5px]">
                 <MapPin className="h-4 w-4 text-[var(--accent-mocha)] shrink-0" aria-hidden="true" />
                 <span className="text-[var(--ink-secondary)]">
-                  Central Point, Oregon · Southern Oregon &amp; Statewide
+                  Central Point, OR · On-Site &amp; Remote
                 </span>
               </GlassCard>
 
@@ -278,7 +278,7 @@ export function ContactSection({
                     </h3>
                     <p className="mt-2 text-[14.5px] leading-relaxed text-[var(--ink-secondary)]">
                       {submitted.deliveredViaWeb3Forms
-                        ? 'Your note is on its way to Kris. Expect a plain-English reply within one business day.'
+                        ? 'Your note is on its way to Kris. Expect a direct reply within one business day.'
                         : 'Saved locally — you can also text or call Kris directly at (541) 414-5546.'}
                     </p>
                   </div>

@@ -28,27 +28,26 @@ export function AboutFaqSection() {
                 />
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent-mocha)]">
-                    Local Partner · Central Point, OR
+                    Founder · Central Point, OR
                   </p>
                   <h3 className="mt-1 font-display text-[1.7rem] font-medium leading-tight text-[var(--ink-primary)]">
                     {SITE_CONFIG.founder}
                   </h3>
                   <p className="text-[13px] text-[var(--ink-secondary)]">
-                    Founder, {SITE_CONFIG.name}
+                    {SITE_CONFIG.name}
                   </p>
                 </div>
               </div>
 
               <p className="mt-5 text-[14.5px] leading-relaxed text-[var(--ink-secondary)]">
-                Based in Central Point and serving Southern Oregon and small businesses statewide.
-                Plain-English honesty, hands-on training in your actual office, and real support when
-                you pick up the phone.
+                Hands-on implementation inside your actual office, clear guidance without the
+                buzzwords, and a real person who picks up when you call.
               </p>
 
               <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-4 border-t border-[var(--border-hairline)] text-[12px] text-[var(--ink-secondary)]">
                 <div className="flex items-center gap-1.5">
                   <MapPin className="h-3.5 w-3.5 text-[var(--accent-mocha)] shrink-0" aria-hidden="true" />
-                  <span>Rogue Valley &amp; OR</span>
+                  <span>On-Site &amp; Remote</span>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <Users className="h-3.5 w-3.5 text-[var(--accent-mocha)] shrink-0" aria-hidden="true" />

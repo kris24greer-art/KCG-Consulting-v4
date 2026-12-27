@@ -120,7 +120,7 @@ export const NAV_LINKS = [
 export const HERO_PROOF_ITEMS = [
   { metric: '$295 Pilot', label: '100% credited if you expand within 30 days' },
   { metric: '100% Owned', label: 'Your accounts, domain, data, and brand stay yours' },
-  { metric: '2–20+ Seats', label: 'Plain-English training across Oregon' },
+  { metric: '2–20+ Seats', label: 'Hands-on training built for real teams' },
 ] as const;
 
 export const HOW_IT_WORKS_STEPS: readonly HowItWorksStep[] = [
@@ -129,14 +129,14 @@ export const HOW_IT_WORKS_STEPS: readonly HowItWorksStep[] = [
     title: 'Free 30-Min Discovery Coffee',
     subtitle: 'Zero pitch · Practical audit',
     detail:
-      'We sit down (in person across the Rogue Valley or on a quick call statewide) to spot your #1 workflow headache and review the tools you already pay for.',
+      'We sit down over coffee or a quick call to pinpoint your #1 workflow bottleneck and review the tools you already pay for.',
   },
   {
     number: '02',
     title: 'Core-Team Pilot — $295 Flat',
     subtitle: 'Up to 3 active seats · 100% credited',
     detail:
-      '2–3 hour on-site visit, your #1 headache workflow built live, and a 90-minute plain-English team walkthrough. 100% credited toward your full build if you expand within 30 days.',
+      'A 2–3 hour on-site visit where we build your #1 workflow live and run a 90-minute team walkthrough. 100% credited toward your full build if you expand within 30 days.',
     footnote:
       'Backed by our conditional 30-Day Time-Saved Guarantee: complete the walkthrough, provide agreed access, and use the workflow for 14 days — if the agreed target is not met, we include a 7-day tune-up window before a full refund.',
   },
@@ -268,7 +268,7 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
   {
     question: 'What happens during the $295 Core-Team Pilot?',
     answer:
-      'We spend 2–3 hours on-site with up to 3 active seats (office, sales, or front desk), build your #1 headache workflow live inside your own business tools, and run a 90-minute plain-English walkthrough. If you expand to a full Core Engine build within 30 days, 100% of the $295 is credited toward your build.',
+      'We spend 2–3 hours on-site with up to 3 active seats (office, sales, or front desk), build your #1 headache workflow live inside your own business tools, and run a 90-minute team walkthrough. If you expand to a full Core Engine build within 30 days, 100% of the $295 is credited toward your build.',
   },
   {
     question: 'How does the 30-Day Time-Saved Guarantee work?',

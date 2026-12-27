@@ -159,7 +159,7 @@ export function CapabilitiesBentoSection() {
           >
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent-mocha)]">
-                Plain-English Companion Resource
+                Interactive Companion Guide
               </p>
               <h3 className="mt-1.5 font-display text-[1.5rem] font-medium leading-tight text-[var(--ink-primary)]">
                 New to AI workflows? Walk through our AI Field Guide.
