@@ -11,6 +11,7 @@ import {
   type PlanSelection,
 } from '../data/kcgSiteData';
 import { formatPhoneInput } from '../utils/siteLogic';
+import { SocialLinks } from './SocialLinks';
 import { EditorialReveal, LIFT_SPRING } from './MotionPrimitives';
 
 interface ContactSectionProps {
@@ -129,7 +130,7 @@ export function ContactSection({
           email: cleanEmail || 'Not provided',
           inquiry_topic: inquiry,
           selected_plan: planLabel,
-          sms_consent: smsConsent ? 'Yes (Oregon HB 3865 quiet hours)' : 'No',
+          sms_consent: smsConsent ? 'Yes (texts 8:30 AM–7:30 PM PT only, Oregon HB 3865)' : 'No',
           message: cleanNotes || 'Requested a Free 30-Min Discovery Coffee.',
         }),
       });
@@ -224,7 +225,9 @@ export function ContactSection({
               </div>
               <div className="py-3.5 flex items-baseline justify-between gap-4">
                 <dt className="text-[13.5px] text-[var(--ink-muted)]">Social</dt>
-                <dd className="text-[var(--ink-secondary)]">{SITE_CONFIG.handle}</dd>
+                <dd>
+                  <SocialLinks className="justify-end font-medium text-[var(--ink-primary)]" />
+                </dd>
               </div>
               <div className="py-3.5 flex items-baseline justify-between gap-4">
                 <dt className="text-[13.5px] text-[var(--ink-muted)]">Office</dt>
@@ -434,8 +437,8 @@ export function ContactSection({
                     className="kcg-check mt-1"
                   />
                   <span>
-                    Okay to text me about my Discovery Coffee or inquiry (respects Oregon HB 3865
-                    quiet hours: 8:30 AM–7:30 PM PT). Msg &amp; data rates may apply. Reply STOP to
+                    Okay to text me about my Discovery Coffee or inquiry (only 8:30 AM–7:30 PM
+                    PT, inside the hours Oregon HB 3865 allows). Msg &amp; data rates may apply. Reply STOP to
                     opt out. View{' '}
                     <button
                       type="button"

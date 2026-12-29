@@ -53,7 +53,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
     onSelectPlan({
       mode: 'founding-bundle',
       intakeOption: 'Founding All-In Bundle',
-      label: `Founding Local Partner — All-In Bundle (${ex.seats} Seats)`,
+      label: `Founding Partner — All-In Bundle (${ex.seats} Seats)`,
       summaryLine: `Founding All-In Bundle (${ex.seats} seats) · $${ex.upfrontFounding} upfront ($${ex.afterPilotFounding} due after $295 Pilot credit) · $${ex.monthlyFounding}/mo (Save $1,000 setup + 15% monthly)`,
       estimatedUpfront: ex.upfrontFounding,
       estimatedMonthly: ex.monthlyFounding,
@@ -120,7 +120,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
               </span>
             </div>
             <p className="mt-3 max-w-2xl text-[15.5px] leading-[1.66] text-[var(--ink-secondary)]">
-              A 2–3 hour on-site visit where we build your #1 workflow bottleneck live inside your
+              A 2–3 hour working session (online, or on-site in Southern Oregon) where we build your #1 workflow bottleneck live inside your
               own tools and lead a 90-minute team walkthrough. Expand within 30 days and 100% of
               your $295 is credited toward your full build.
             </p>
@@ -429,12 +429,12 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
           </div>
         </div>
 
-        {/* 4. Founding Local Partner — All-In Bundle (5 Spots Total) */}
+        {/* 4. Founding Partner — All-In Bundle (5 Spots Total) */}
         <div className="mt-10 glass-panel rounded-[28px] p-6 sm:p-9">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <h3 className="font-display text-[2rem] sm:text-[2.25rem] font-medium leading-[1.08] text-[var(--ink-primary)]">
-                Founding Local Partner: All-In Bundle ({FOUNDING_BUNDLE.spotsOpen} of{' '}
+                Founding Partner: All-In Bundle ({FOUNDING_BUNDLE.spotsOpen} of{' '}
                 {FOUNDING_BUNDLE.spotsTotal} spots)
               </h3>
               <p className="mt-2 max-w-2xl text-[15px] leading-[1.62] text-[var(--ink-secondary)]">

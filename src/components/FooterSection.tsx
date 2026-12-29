@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 import { MountainRidgeContours } from './MountainRidgeContours';
+import { SocialLinks } from './SocialLinks';
 import { NAV_LINKS, SITE_CONFIG, type LegalTab } from '../data/kcgSiteData';
 
 interface FooterSectionProps {
@@ -39,7 +40,7 @@ export function FooterSection({ onOpenOwnerHub, onOpenLegal }: FooterSectionProp
             </a>
             <p className="mt-4 max-w-[38ch] text-[14.5px] leading-[1.66] text-[var(--footer-muted)]">
               Practical AI workflow implementation, hands-on team training, and Operational &amp;
-              Lead Flow Audits led by {SITE_CONFIG.founder}.
+              Lead Flow Audits led by {SITE_CONFIG.founder}. Online anywhere, in person in Southern Oregon.
             </p>
             <p className="mt-3 text-[13.5px] font-medium text-[var(--accent-mocha-deep)]">
               You own 100% of your accounts, domain, data, and brand.
@@ -95,7 +96,7 @@ export function FooterSection({ onOpenOwnerHub, onOpenLegal }: FooterSectionProp
                   {SITE_CONFIG.email}
                 </a>
               </p>
-              <p className="text-[var(--footer-muted)]">{SITE_CONFIG.handle}</p>
+              <SocialLinks className="font-medium text-[var(--ink-primary)]" />
               <p className="text-[13.5px] text-[var(--footer-subtle)] pt-1">{SITE_CONFIG.hours}</p>
             </div>
           </div>
@@ -106,7 +107,7 @@ export function FooterSection({ onOpenOwnerHub, onOpenLegal }: FooterSectionProp
           <div className="space-y-1">
             <p>© 2026 {SITE_CONFIG.name} · Central Point, OR</p>
             <p className="text-[12.5px] text-[var(--footer-subtle)]">
-              Automated SMS workflows respect Oregon HB 3865 quiet hours (8:30 AM–7:30 PM PT).
+              Automated texts go out only 8:30 AM–7:30 PM PT, inside the hours Oregon HB 3865 allows.
               Client-owned paid business AI licenses keep company data private.
             </p>
           </div>

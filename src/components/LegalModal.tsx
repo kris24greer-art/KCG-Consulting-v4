@@ -149,7 +149,7 @@ export function LegalModal({ openTab, theme, onChangeTab, onClose }: LegalModalP
                   2. Core-Team Pilot &amp; Conditional 30-Day Time-Saved Guarantee
                 </h3>
                 <p className="mt-1">
-                  The $295 flat Core-Team Pilot covers up to 3 active seats, a 2–3 hour on-site
+                  The $295 flat Core-Team Pilot covers up to 3 active seats, a 2–3 hour online or on-site
                   visit, building your #1 headache workflow, and a 90-minute team walkthrough. If
                   you expand to a full build within 30 days, 100% of the $295 is credited. Under our
                   conditional 30-Day Time-Saved Guarantee, complete the walkthrough, provide agreed
@@ -163,8 +163,8 @@ export function LegalModal({ openTab, theme, onChangeTab, onClose }: LegalModalP
                 </h3>
                 <p className="mt-1">
                   By checking the SMS consent box on our inquiry form, you authorize KCG Consulting
-                  to send conversational text messages about your inquiry during Oregon HB 3865
-                  quiet hours (8:30 AM–7:30 PM PT). Message frequency varies. Message and data rates
+                  to send conversational text messages about your inquiry only between 8:30 AM
+                  and 7:30 PM PT, inside the hours Oregon HB 3865 allows. Message frequency varies. Message and data rates
                   may apply. Reply STOP to unsubscribe.
                 </p>
               </div>
