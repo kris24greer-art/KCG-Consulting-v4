@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
+import { useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, Check } from 'lucide-react';
 import {
   HOW_IT_WORKS_STEPS,
@@ -111,13 +111,6 @@ export function CapabilitiesBentoSection() {
   const [hoveredScenarioId, setHoveredScenarioId] = useState<string | null>(null);
   const [selectedWorkflowId, setSelectedWorkflowId] = useState<string>(PRACTICAL_WORKFLOWS[0].id);
   const prefersReduced = useReducedMotion();
-
-  const stepsRef = useRef<HTMLOListElement | null>(null);
-  const { scrollYProgress: stepsScroll } = useScroll({
-    target: stepsRef,
-    offset: ['start 0.75', 'end 0.55'],
-  });
-  const stepsProgress = useSpring(stepsScroll, { stiffness: 140, damping: 30 });
 
   const activeScenario =
     WORKBENCH_SCENARIOS.find((item) => item.id === activeScenarioId) ?? WORKBENCH_SCENARIOS[0];
@@ -347,14 +340,12 @@ export function CapabilitiesBentoSection() {
           </div>
 
           <ol
-            ref={stepsRef}
-            className="relative lg:col-span-7 divide-y divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)] pl-6 sm:pl-8"
+            className="steps-list relative lg:col-span-7 divide-y divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)] pl-6 sm:pl-8"
           >
             {/* Progress rail that fills as the three steps scroll past */}
             <li aria-hidden="true" role="presentation" className="absolute inset-y-0 left-0 w-[2px] !border-0 bg-[var(--border-hairline)]">
-              <motion.span
-                style={prefersReduced ? undefined : { scaleY: stepsProgress }}
-                className="block h-full w-full origin-top bg-[linear-gradient(180deg,#A68973,#D4B483)] shadow-[0_0_14px_rgba(212,180,131,0.4)]"
+              <span
+                className="steps-rail block h-full w-full origin-top bg-[linear-gradient(180deg,#A68973,#D4B483)] shadow-[0_0_14px_rgba(212,180,131,0.4)]"
               />
             </li>
             {HOW_IT_WORKS_STEPS.map((step) => (

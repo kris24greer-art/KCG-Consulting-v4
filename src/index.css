@@ -430,17 +430,6 @@
    Light, depth and controls
    ========================================================================== */
 @layer components {
-  /* Fine film grain: stops the dark gradients from banding on phone and external screens */
-  body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 60;
-    pointer-events: none;
-    background: url("/images/grain.png") 0 0 / 160px 160px;
-    opacity: 0.28;
-  }
-
   /* Warm window light falling across long dark sections */
   .lit-surface {
     background-image:
@@ -453,24 +442,41 @@
     animation: hero-settle 2.4s var(--ease-out-expo) both;
   }
 
+  /* Opacity only, so the compositor runs it without repainting */
   .hero-sunbeam {
     background: linear-gradient(
       250deg,
-      rgba(255, 226, 178, 0.2) 0%,
-      rgba(255, 214, 158, 0.07) 26%,
+      rgba(255, 226, 178, 0.15) 0%,
+      rgba(255, 214, 158, 0.05) 26%,
       transparent 52%
     );
-    mix-blend-mode: screen;
     animation: hero-sun 14s ease-in-out infinite alternate;
   }
 
-  .hero-mist {
-    background: radial-gradient(
-      ellipse 34% 26% at 92% 56%,
-      rgba(240, 226, 204, 0.15),
-      transparent 72%
-    );
-    animation: hero-mist 22s ease-in-out infinite alternate;
+  /* Scroll effects run on the browser's own scroll timeline, off the main thread.
+     Browsers without it simply show the finished state. */
+  @supports (animation-timeline: view()) {
+    .hero-parallax {
+      animation: hero-drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+    .steps-list {
+      view-timeline: --steps block;
+    }
+    .steps-rail {
+      animation: rail-fill linear both;
+      animation-timeline: --steps;
+      animation-range: cover 25% cover 75%;
+    }
+  }
+
+  @keyframes hero-drift {
+    to { transform: translate3d(0, 12%, 0); }
+  }
+
+  @keyframes rail-fill {
+    from { transform: scaleY(0); }
   }
 
   @keyframes hero-settle {
@@ -483,27 +489,9 @@
     to { opacity: 1; }
   }
 
-  @keyframes hero-mist {
-    from { transform: translate3d(-2%, 1%, 0); opacity: 0.4; }
-    to { transform: translate3d(2%, -1.5%, 0); opacity: 1; }
-  }
-
-  /* Ridgelines: near ridges drift further than far ones */
-  .ridge-layer {
-    animation: ridge-drift 34s ease-in-out infinite alternate;
-  }
-  .ridge-layer-1 { --drift: 18px; animation-duration: 28s; }
-  .ridge-layer-2 { --drift: -26px; animation-duration: 24s; }
-  .ridge-layer-3 { --drift: 34px; animation-duration: 20s; }
-
   .ridge-range-divider {
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
     mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
-  }
-
-  @keyframes ridge-drift {
-    from { transform: translateX(calc(var(--drift, -12px) * -1)); }
-    to { transform: translateX(var(--drift, -12px)); }
   }
 
   .glyph-stage {
@@ -631,13 +619,26 @@
     outline-offset: 3px;
   }
 
-  /* Touch screens: panels sit on near-black, so a live blur costs frames and shows nothing */
-  @media (pointer: coarse) {
-    .glass-panel {
-      -webkit-backdrop-filter: none;
-      backdrop-filter: none;
-      background: linear-gradient(148deg, rgba(36, 32, 29, 0.86), rgba(20, 18, 16, 0.86));
-    }
+  /* Live blur is kept for the header and drawers, which float over content. Everything else
+     sits on near-black, where blurring costs a lot while scrolling and shows nothing. */
+  .glass-panel,
+  .apple-glass-track,
+  .apple-glass-pill,
+  .apple-glass-input,
+  .eyebrow-glass-pill,
+  .glass-nav * {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .glass-panel {
+    background: linear-gradient(148deg, rgba(36, 32, 29, 0.8), rgba(20, 18, 16, 0.8));
+  }
+  .apple-glass-pill,
+  .apple-glass-track {
+    background: rgba(34, 30, 27, 0.78);
+  }
+  .apple-glass-input {
+    background: rgba(22, 20, 18, 0.8);
   }
 }
 
@@ -685,8 +686,8 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-photo,
   .hero-sunbeam,
-  .hero-mist,
-  .ridge-layer,
+  .hero-parallax,
+  .steps-rail,
   .faq-answer {
     animation: none;
   }

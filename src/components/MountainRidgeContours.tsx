@@ -1,8 +1,8 @@
 /**
  * Signature Graphic Motif — layered Southern Oregon ridgelines.
  * Each ridge is a soft filled silhouette with a hairline crest, stacked from hazy (far) to
- * dark (near) so dividers and horizons read as real depth. Motion is a very slow drift
- * (transform only, switched off by prefers-reduced-motion in index.css).
+ * dark (near) so dividers and horizons read as real depth. Deliberately still: animating
+ * paths inside an SVG repaints on every frame, even off screen.
  */
 type RidgeVariant = 'hero' | 'divider' | 'footer';
 
@@ -19,9 +19,8 @@ interface Ridge {
   fillOpacity: number;
 }
 
-/** Drawn wider than the viewBox so the drift never exposes an edge. */
-const X_START = -60;
-const X_END = 1500;
+const X_START = 0;
+const X_END = 1440;
 const STEP = 12;
 
 function buildRidge(height: number, baseline: number, amplitude: number, seed: number) {
@@ -107,7 +106,7 @@ export function MountainRidgeContours({
           ))}
         </defs>
         {ridges.map((ridge, i) => (
-          <g key={i} className={`ridge-layer ridge-layer-${i}`}>
+          <g key={i}>
             <path d={ridge.area} fill={`url(#ridge-${variant}-${i})`} />
             <path
               d={ridge.line}
