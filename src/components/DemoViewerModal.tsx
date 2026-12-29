@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import { useEffect, useRef, useState } from 'react';
 import {
   ChevronLeft,
@@ -127,12 +128,14 @@ export function DemoViewerModal({
   const nextId = demos.length > 1 ? getAdjacentDemoId(demos, demo.id, 'next') : null;
   const displayTitle = demo.title.replace(/\s*[—–-]\s*Tier\s*\d+.*$/i, '').trim();
 
-  return (
+  // Rendered on <body>: inside the page sections it would stack below the fixed site header,
+  // which then covers the preview controls.
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
       aria-labelledby="demo-viewer-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-0 sm:p-4 md:p-6 backdrop-blur-md"
+      className="fixed inset-0 z-[70] flex items-center justify-center bg-black/75 p-0 sm:p-4 md:p-6 backdrop-blur-md"
       onClick={onClose}
     >
       <div
@@ -305,6 +308,7 @@ export function DemoViewerModal({
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

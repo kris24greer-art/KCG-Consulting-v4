@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { useRef, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 import { ArrowUpRight, Check } from 'lucide-react';
 import {
   HOW_IT_WORKS_STEPS,
@@ -8,6 +8,7 @@ import {
 } from '../data/kcgSiteData';
 import { EditorialReveal, KCG_EASE } from './MotionPrimitives';
 import { MountainRidgeContours } from './MountainRidgeContours';
+import { WorkflowGlyph } from './WorkflowGlyph';
 
 interface WorkbenchScenario {
   id: string;
@@ -111,6 +112,13 @@ export function CapabilitiesBentoSection() {
   const [selectedWorkflowId, setSelectedWorkflowId] = useState<string>(PRACTICAL_WORKFLOWS[0].id);
   const prefersReduced = useReducedMotion();
 
+  const stepsRef = useRef<HTMLOListElement | null>(null);
+  const { scrollYProgress: stepsScroll } = useScroll({
+    target: stepsRef,
+    offset: ['start 0.75', 'end 0.55'],
+  });
+  const stepsProgress = useSpring(stepsScroll, { stiffness: 140, damping: 30 });
+
   const activeScenario =
     WORKBENCH_SCENARIOS.find((item) => item.id === activeScenarioId) ?? WORKBENCH_SCENARIOS[0];
   const highlightedScenarioId = hoveredScenarioId ?? activeScenario.id;
@@ -120,7 +128,7 @@ export function CapabilitiesBentoSection() {
   return (
     <section
       id="capabilities"
-      className="relative bg-[var(--bg-surface)] text-[var(--ink-primary)] border-b border-[var(--border-hairline)] py-20 sm:py-28"
+      className="relative lit-surface bg-[var(--bg-surface)] text-[var(--ink-primary)] border-b border-[var(--border-hairline)] py-20 sm:py-28"
     >
       <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
         {/* Chapter 2A: Verified Late-2026 "Dabbling vs. Workflow Gap" Visual Data Story */}
@@ -144,7 +152,7 @@ export function CapabilitiesBentoSection() {
                 <span className="text-[14.5px] font-medium text-[var(--ink-primary)]">
                   Small businesses using AI in some area
                 </span>
-                <span className="font-display text-[2rem] font-medium leading-none text-[var(--ink-primary)] tabular">
+                <span className="font-display text-[2rem] sm:text-[2.6rem] font-medium leading-none whitespace-nowrap text-[var(--ink-primary)] tabular">
                   66%–74%
                 </span>
               </div>
@@ -154,7 +162,7 @@ export function CapabilitiesBentoSection() {
                   whileInView={{ scaleX: 0.72 }}
                   viewport={{ once: true, amount: 0.5 }}
                   transition={{ duration: 0.9, ease: KCG_EASE }}
-                  className="h-full w-full origin-left rounded-full bg-[var(--stone-line)]"
+                  className="h-full w-full origin-left rounded-full bg-[linear-gradient(90deg,#6F655B,#B9AFA3)]"
                 />
               </div>
             </div>
@@ -164,7 +172,7 @@ export function CapabilitiesBentoSection() {
                 <span className="text-[14.5px] font-medium text-[var(--ink-primary)]">
                   Workers automating full daily workflows
                 </span>
-                <span className="font-display text-[2rem] font-medium leading-none text-[var(--accent-mocha-deep)] tabular">
+                <span className="font-display text-[2rem] sm:text-[2.6rem] font-medium leading-none whitespace-nowrap text-[var(--accent-mocha-deep)] tabular">
                   Only 6%
                 </span>
               </div>
@@ -174,7 +182,7 @@ export function CapabilitiesBentoSection() {
                   whileInView={{ scaleX: 0.08 }}
                   viewport={{ once: true, amount: 0.5 }}
                   transition={{ duration: 0.9, delay: 0.12, ease: KCG_EASE }}
-                  className="h-full w-full origin-left rounded-full bg-[#D4B483]"
+                  className="h-full w-full origin-left rounded-full bg-[#D4B483] shadow-[0_0_16px_rgba(212,180,131,0.55)]"
                 />
               </div>
             </div>
@@ -292,14 +300,20 @@ export function CapabilitiesBentoSection() {
                     </span>
                   </div>
                   <ul className="mt-4 space-y-3 text-[15px] leading-[1.6] text-[var(--ink-primary)]">
-                    {activeScenario.afterLines.map((line) => (
-                      <li key={line} className="flex items-start gap-2.5">
+                    {activeScenario.afterLines.map((line, i) => (
+                      <motion.li
+                        key={line}
+                        initial={prefersReduced ? false : { opacity: 0, x: -10 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ duration: 0.45, delay: 0.12 + i * 0.12, ease: KCG_EASE }}
+                        className="flex items-start gap-2.5"
+                      >
                         <Check
-                          className="mt-1 h-4 w-4 shrink-0 text-[var(--accent-mocha)]"
+                          className="mt-1 h-4 w-4 shrink-0 text-[var(--accent-sand)]"
                           aria-hidden="true"
                         />
                         <span>{line}</span>
-                      </li>
+                      </motion.li>
                     ))}
                   </ul>
                 </div>
@@ -332,13 +346,23 @@ export function CapabilitiesBentoSection() {
             </p>
           </div>
 
-          <ol className="lg:col-span-7 divide-y divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)]">
+          <ol
+            ref={stepsRef}
+            className="relative lg:col-span-7 divide-y divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)] pl-6 sm:pl-8"
+          >
+            {/* Progress rail that fills as the three steps scroll past */}
+            <li aria-hidden="true" role="presentation" className="absolute inset-y-0 left-0 w-[2px] !border-0 bg-[var(--border-hairline)]">
+              <motion.span
+                style={prefersReduced ? undefined : { scaleY: stepsProgress }}
+                className="block h-full w-full origin-top bg-[linear-gradient(180deg,#A68973,#D4B483)] shadow-[0_0_14px_rgba(212,180,131,0.4)]"
+              />
+            </li>
             {HOW_IT_WORKS_STEPS.map((step) => (
               <li
                 key={step.number}
                 className="py-7 sm:py-8 grid gap-4 sm:grid-cols-12 sm:items-start"
               >
-                <span className="sm:col-span-2 font-display text-[2.6rem] sm:text-[3rem] font-normal leading-none text-[var(--stone-line)] tabular">
+                <span className="sm:col-span-2 font-display text-[2.6rem] sm:text-[3rem] font-normal leading-none text-[var(--accent-mocha)] tabular">
                   {step.number}
                 </span>
                 <div className="sm:col-span-10">
@@ -421,7 +445,7 @@ export function CapabilitiesBentoSection() {
           </div>
 
           <div className="lg:col-span-6 lg:sticky lg:top-28 space-y-6">
-            <div className="glass-panel rounded-[26px] p-7 sm:p-9 min-h-[250px] flex flex-col justify-between">
+            <div className="glass-panel rounded-[26px] p-5 sm:p-7 lg:min-h-[520px] flex flex-col">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeWorkflow.id}
@@ -430,6 +454,9 @@ export function CapabilitiesBentoSection() {
                   exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -6 }}
                   transition={{ duration: 0.22, ease: KCG_EASE }}
                 >
+                  <div className="glyph-stage mb-7 rounded-[18px] px-4 py-5 sm:px-6">
+                    <WorkflowGlyph id={activeWorkflow.id} />
+                  </div>
                   <h3 className="font-display text-[2rem] font-medium leading-[1.1] text-[var(--ink-primary)]">
                     {activeWorkflow.title}
                   </h3>

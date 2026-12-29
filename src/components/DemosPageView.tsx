@@ -171,7 +171,7 @@ export function DemosPageView({ onBackHome }: DemosPageViewProps) {
       <footer className="relative overflow-hidden border-t border-[var(--border-hairline)] bg-[var(--footer-bg)] py-8">
         <MountainRidgeContours
           variant="footer"
-          className="absolute inset-x-0 bottom-0 z-0 opacity-70"
+          className="absolute inset-x-0 bottom-0 z-0 h-12 opacity-60"
         />
         <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-[var(--footer-muted)]">
           <p>© 2026 {SITE_CONFIG.name} · Central Point, OR</p>

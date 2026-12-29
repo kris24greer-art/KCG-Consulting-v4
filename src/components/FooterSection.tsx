@@ -10,10 +10,10 @@ interface FooterSectionProps {
 
 export function FooterSection({ onOpenOwnerHub, onOpenLegal }: FooterSectionProps) {
   return (
-    <footer className="relative overflow-hidden bg-[var(--footer-bg)] text-[var(--footer-text)] pt-16 pb-12 sm:pt-24 sm:pb-16">
+    <footer className="relative overflow-hidden bg-[var(--footer-bg)] text-[var(--footer-text)] pt-16 pb-20 sm:pt-24 sm:pb-24">
       <MountainRidgeContours
         variant="footer"
-        className="absolute inset-x-0 bottom-0 z-0 opacity-85"
+        className="absolute inset-x-0 bottom-0 z-0 h-14 sm:h-20 opacity-85"
       />
 
       <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
