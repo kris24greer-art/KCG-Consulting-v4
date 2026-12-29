@@ -1,5 +1,11 @@
-import { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Menu, Play, X } from 'lucide-react';
 import { NAV_LINKS, SITE_CONFIG } from '../data/kcgSiteData';
 import { BrandMark } from './BrandMark';
@@ -46,6 +52,13 @@ export function HeroSection() {
   const [hoveredNav, setHoveredNav] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const prefersReduced = useReducedMotion();
+  const heroRef = useRef<HTMLElement | null>(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+  const photoY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
+  const ridgeY = useTransform(scrollYProgress, [0, 1], ['0%', '-10%']);
 
   useEffect(() => {
     const onScroll = () => {
@@ -364,18 +377,26 @@ export function HeroSection() {
       {/* Chapter 1: Warm Obsidian Full-Bleed Architectural Hero */}
       <section
         id="top"
-        className="relative min-h-[96dvh] flex flex-col justify-between overflow-hidden bg-[#0F0E0D] text-[#F0ECE6] border-b border-[var(--border-hairline)] pt-28 pb-12 sm:pt-36 sm:pb-16"
+        ref={heroRef}
+        className="relative min-h-[96dvh] flex flex-col justify-between overflow-hidden bg-[#0F0E0D] text-[#F0ECE6] border-b border-[var(--border-hairline)] pt-28 pb-16 sm:pt-36 sm:pb-24"
       >
         {/* Full-Bleed Dark Honed Travertine & Misty Ridgeline Architectural Photography */}
         <div aria-hidden="true" className="absolute inset-0 z-0">
-          <img
-            src="/images/hero-obsidian-studio.webp"
-            alt=""
-            width={1920}
-            height={1080}
-            fetchPriority="high"
-            className="h-full w-full object-cover object-[72%_center] sm:object-right"
-          />
+          <motion.div className="absolute inset-0" style={prefersReduced ? undefined : { y: photoY }}>
+            <img
+              src="/images/hero-obsidian-studio.webp"
+              srcSet="/images/hero-obsidian-studio.webp 1344w, /images/hero-obsidian-studio-2560.webp 2560w"
+              sizes="(max-aspect-ratio: 16/9) 178vh, 100vw"
+              alt=""
+              width={2560}
+              height={1440}
+              fetchPriority="high"
+              className="hero-photo h-full w-full object-cover object-[72%_center] sm:object-right"
+            />
+            {/* Low sun moving through the window wall */}
+            <div className="hero-sunbeam absolute inset-0" />
+            <div className="hero-mist absolute inset-0" />
+          </motion.div>
           {/* Deep Obsidian Left Blend so Left-Anchored Ivory Type Pops at 16:1 Contrast */}
           <div
             className="absolute inset-0"
@@ -384,8 +405,10 @@ export function HeroSection() {
                 'linear-gradient(96deg, rgba(15,14,13,0.96) 0%, rgba(15,14,13,0.86) 36%, rgba(15,14,13,0.28) 66%, rgba(15,14,13,0.12) 100%)',
             }}
           />
+          {/* Extra scrim on phones, where the copy sits directly over the photo */}
+          <div className="absolute inset-0 bg-[rgba(15,14,13,0.34)] sm:hidden" />
           <div
-            className="absolute inset-x-0 bottom-0 h-44"
+            className="absolute inset-x-0 bottom-0 h-64"
             style={{
               background:
                 'linear-gradient(180deg, rgba(15,14,13,0) 0%, rgba(15,14,13,0.82) 78%, #0F0E0D 100%)',
@@ -394,10 +417,13 @@ export function HeroSection() {
         </div>
 
         {/* Subtle Southern Oregon Mountain Ridge Contour Waves Gliding Along Lower Horizon */}
-        <MountainRidgeContours
-          variant="hero"
-          className="absolute inset-x-0 bottom-0 z-[1] opacity-90"
-        />
+        <motion.div
+          aria-hidden="true"
+          style={prefersReduced ? undefined : { y: ridgeY }}
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-[1]"
+        >
+          <MountainRidgeContours variant="hero" className="h-16 sm:h-28" />
+        </motion.div>
 
         {/* Upper Editorial Composition: Monumental Left-Anchored Serif Type */}
         <div className="relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-8 my-auto py-8 sm:py-12">
@@ -449,7 +475,7 @@ export function HeroSection() {
           className="relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-8 mt-6"
         >
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-            <p className="max-w-sm text-[14px] leading-[1.6] text-[#9C9184]">
+            <p className="max-w-sm text-[14px] leading-[1.6] text-[#B9AFA3]">
               Start with a <strong className="font-semibold text-[#F0ECE6]">$295 Core-Team Pilot</strong> —
               100% credited within 30 days. You own 100% of your accounts, domain, data, and brand.
             </p>

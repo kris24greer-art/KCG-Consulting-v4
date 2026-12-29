@@ -9,22 +9,22 @@ export function AboutFaqSection() {
   return (
     <section
       id="about"
-      className="relative bg-[var(--bg-surface)] text-[var(--ink-primary)] border-b border-[var(--border-hairline)] py-20 sm:py-28"
+      className="relative lit-surface bg-[var(--bg-surface)] text-[var(--ink-primary)] border-b border-[var(--border-hairline)] py-20 sm:py-28"
     >
       <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
           {/* Left: Calm Editorial Portrait & Grounded Intro */}
           <div className="lg:col-span-5 lg:sticky lg:top-28">
-            <div className="flex items-center gap-4">
+            <div className="portrait-frame relative max-w-[340px] overflow-hidden rounded-[26px]">
               <img
                 src={SITE_CONFIG.founderPhotoSrc}
                 alt="Kris Greer, Founder of KCG Consulting"
-                width={76}
-                height={76}
+                width={640}
+                height={896}
                 loading="lazy"
-                className="h-[76px] w-[76px] rounded-full object-cover border border-[rgba(240,236,230,0.22)] shadow-sm shrink-0"
+                className="aspect-[4/5] w-full object-cover object-top"
               />
-              <div>
+              <div className="absolute inset-x-0 bottom-0 bg-[linear-gradient(180deg,transparent,rgba(15,14,13,0.9)_62%)] px-6 pb-5 pt-20">
                 <h3 className="font-display text-[1.9rem] font-medium leading-tight text-[var(--ink-primary)]">
                   {SITE_CONFIG.founder}
                 </h3>
@@ -76,7 +76,7 @@ export function AboutFaqSection() {
                     </button>
                     <div
                       className={`max-w-[60ch] text-[15px] leading-[1.68] text-[var(--ink-secondary)] ${
-                        isOpen ? 'pb-6 block' : 'sr-only'
+                        isOpen ? 'faq-answer pb-6 block' : 'sr-only'
                       }`}
                     >
                       {item.answer}

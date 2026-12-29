@@ -431,7 +431,7 @@ export function ContactSection({
                     type="checkbox"
                     checked={smsConsent}
                     onChange={(e) => setSmsConsent(e.target.checked)}
-                    className="mt-1 h-4 w-4 accent-[#D4B483]"
+                    className="kcg-check mt-1"
                   />
                   <span>
                     Okay to text me about my Discovery Coffee or inquiry (respects Oregon HB 3865
@@ -472,7 +472,7 @@ export function ContactSection({
                     whileHover={prefersReduced ? undefined : { y: -2 }}
                     whileTap={prefersReduced ? undefined : { y: 0 }}
                     transition={LIFT_SPRING}
-                    className="glass-sheen inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#D4B483] px-7 text-[14.5px] font-semibold text-[#0F0E0D] hover:bg-[#E3C79A] disabled:opacity-60 cursor-pointer t-surface"
+                    className="glass-sheen inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#D4B483] px-5 sm:px-7 text-[14px] sm:text-[14.5px] whitespace-nowrap font-semibold text-[#0F0E0D] hover:bg-[#E3C79A] disabled:opacity-60 cursor-pointer t-surface"
                   >
                     <span>{submitting ? 'Sending...' : SITE_CONFIG.primaryCta}</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />

@@ -33,6 +33,7 @@ export function ConciergeWidget({ onJumpToContact }: ConciergeWidgetProps) {
   const [messages, setMessages] = useState<ChatMessage[]>(INITIAL_MESSAGES);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
+  const [compact, setCompact] = useState(false);
   const prefersReduced = useReducedMotion();
 
   const listRef = useRef<HTMLDivElement>(null);
@@ -61,6 +62,19 @@ export function ConciergeWidget({ onJumpToContact }: ConciergeWidgetProps) {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [open]);
+
+  // On phones the label folds away while reading down the page, so it never covers copy
+  useEffect(() => {
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - lastY) < 12) return;
+      setCompact(y > lastY && y > 240);
+      lastY = y;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const handleToggle = () => {
     setOpen((prev) => {
@@ -172,7 +186,7 @@ export function ConciergeWidget({ onJumpToContact }: ConciergeWidgetProps) {
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close Ask KCG chat"
-                className="rounded-full p-1.5 text-[#EAE5DF] hover:bg-white/10 hover:text-[#0F0E0D] transition-colors cursor-pointer"
+                className="rounded-full p-1.5 text-[#EAE5DF] hover:bg-white/10 hover:text-[#F0ECE6] transition-colors cursor-pointer"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -279,7 +293,13 @@ export function ConciergeWidget({ onJumpToContact }: ConciergeWidgetProps) {
         className="group glass-nav glass-sheen inline-flex items-center gap-2 rounded-full px-4 py-3 text-[13.5px] font-semibold text-[var(--ink-primary)] hover:border-[#1E1B18] hover:bg-[#D4B483] hover:text-[#0F0E0D] t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E1B18]"
       >
         <MessageSquare className="h-4 w-4 text-[var(--accent-ink)] group-hover:text-[#0F0E0D]" aria-hidden="true" />
-        <span>Ask KCG</span>
+        <span
+          className={`overflow-hidden whitespace-nowrap transition-[max-width,opacity,margin] duration-300 sm:max-w-24 sm:opacity-100 sm:ml-0 ${
+            compact ? 'max-w-0 opacity-0 -ml-2' : 'max-w-24 opacity-100'
+          }`}
+        >
+          Ask KCG
+        </span>
       </motion.button>
     </div>
   );

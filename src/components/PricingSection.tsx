@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type CSSProperties } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Check } from 'lucide-react';
 import {
@@ -264,11 +264,12 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
                 max={25}
                 value={seats}
                 onChange={(e) => setSeats(Number(e.target.value))}
-                className="mt-3 w-full accent-[#D4B483] cursor-pointer"
+                style={{ '--fill': `${((seats - 2) / 23) * 100}%` } as CSSProperties}
+                className="kcg-range mt-3 w-full cursor-pointer"
               />
-              <div className="mt-1 flex justify-between text-[12.5px] text-[var(--ink-muted)] tabular">
+              <div className="relative mt-2 flex justify-between text-[12.5px] text-[var(--ink-muted)] tabular">
                 <span>2 seats</span>
-                <span>10 seats</span>
+                <span className="absolute left-[34.8%] -translate-x-1/2">10 seats</span>
                 <span>25 seats</span>
               </div>
             </div>
@@ -282,7 +283,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
                     checked={applyFoundingBundle || includeWebsiteHub}
                     disabled={applyFoundingBundle}
                     onChange={(e) => setIncludeWebsiteHub(e.target.checked)}
-                    className="h-4 w-4 accent-[#D4B483]"
+                    className="kcg-switch"
                   />
                   Website &amp; Conversion Hub
                 </span>
@@ -296,7 +297,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
                     checked={applyFoundingBundle || includeSocialReviews}
                     disabled={applyFoundingBundle}
                     onChange={(e) => setIncludeSocialReviews(e.target.checked)}
-                    className="h-4 w-4 accent-[#D4B483]"
+                    className="kcg-switch"
                   />
                   Social &amp; Reviews Engine
                 </span>
@@ -316,7 +317,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
                         setIncludeSocialReviews(true);
                       }
                     }}
-                    className="h-4 w-4 accent-[#D4B483]"
+                    className="kcg-switch"
                   />
                   Founding All-In Bundle
                 </span>
@@ -331,7 +332,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
                     type="checkbox"
                     checked={applyPilotCredit}
                     onChange={(e) => setApplyPilotCredit(e.target.checked)}
-                    className="h-4 w-4 accent-[#D4B483]"
+                    className="kcg-switch"
                   />
                   Apply $295 Pilot credit
                 </span>
@@ -452,8 +453,8 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
             </button>
           </div>
 
-          <div className="mt-6 overflow-x-auto">
-            <table className="w-full text-left border-collapse">
+          <div className="mt-6">
+            <table className="bundle-table w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-[var(--border-hairline)] text-[13px] font-semibold text-[var(--ink-muted)]">
                   <th className="py-3 pr-4">5-person team (Core + Web + Social)</th>
@@ -467,13 +468,13 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
                   <td className="py-3.5 pr-4 font-semibold text-[var(--ink-primary)]">
                     Upfront build (Core + Web + Social)
                   </td>
-                  <td className="py-3.5 px-4 tabular text-[var(--ink-muted)] line-through">
-                    ${ex.upfrontStandard.toLocaleString()}
+                  <td data-label="Standard" className="py-3.5 px-4 tabular text-[var(--ink-muted)]">
+                    <s>${ex.upfrontStandard.toLocaleString()}</s>
                   </td>
-                  <td className="py-3.5 px-4 tabular font-semibold text-[var(--ink-primary)]">
+                  <td data-label="Founding Partner" className="py-3.5 px-4 tabular font-semibold text-[var(--ink-primary)]">
                     ${ex.upfrontFounding.toLocaleString()}
                   </td>
-                  <td className="py-3.5 pl-4 text-[14px] text-[var(--accent-mocha-deep)] font-medium">
+                  <td data-label="Savings" className="py-3.5 pl-4 text-[14px] text-[var(--accent-mocha-deep)] font-medium">
                     Web $750 + Social $250 setup waived — save $1,000
                   </td>
                 </tr>
@@ -481,13 +482,13 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
                   <td className="py-3.5 pr-4 font-semibold text-[var(--ink-primary)]">
                     After $295 Pilot credit
                   </td>
-                  <td className="py-3.5 px-4 tabular text-[var(--ink-muted)]">
+                  <td data-label="Standard" className="py-3.5 px-4 tabular text-[var(--ink-muted)]">
                     ${ex.afterPilotStandard.toLocaleString()}
                   </td>
-                  <td className="py-3.5 px-4 tabular font-semibold text-[var(--ink-primary)]">
+                  <td data-label="Founding Partner" className="py-3.5 px-4 tabular font-semibold text-[var(--ink-primary)]">
                     ${ex.afterPilotFounding.toLocaleString()} due
                   </td>
-                  <td className="py-3.5 pl-4 text-[14px] text-[var(--ink-secondary)]">
+                  <td data-label="Savings" className="py-3.5 pl-4 text-[14px] text-[var(--ink-secondary)]">
                     100% of Pilot credited within 30 days
                   </td>
                 </tr>
@@ -495,13 +496,13 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
                   <td className="py-3.5 pr-4 font-semibold text-[var(--ink-primary)]">
                     Monthly KCG support
                   </td>
-                  <td className="py-3.5 px-4 tabular text-[var(--ink-muted)] line-through">
-                    ${ex.monthlyStandard}/mo
+                  <td data-label="Standard" className="py-3.5 px-4 tabular text-[var(--ink-muted)]">
+                    <s>${ex.monthlyStandard}/mo</s>
                   </td>
-                  <td className="py-3.5 px-4 tabular font-semibold text-[var(--ink-primary)]">
+                  <td data-label="Founding Partner" className="py-3.5 px-4 tabular font-semibold text-[var(--ink-primary)]">
                     ${ex.monthlyFounding}/mo
                   </td>
-                  <td className="py-3.5 pl-4 text-[14px] text-[var(--accent-mocha-deep)] font-medium">
+                  <td data-label="Savings" className="py-3.5 pl-4 text-[14px] text-[var(--accent-mocha-deep)] font-medium">
                     15% off KCG monthly fees locked while active — save ${ex.monthlySavings}/mo
                   </td>
                 </tr>

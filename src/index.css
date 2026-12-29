@@ -427,9 +427,270 @@
 }
 
 /* ==========================================================================
+   Light, depth and controls
+   ========================================================================== */
+@layer components {
+  /* Fine film grain: stops the dark gradients from banding on phone and external screens */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    background: url("/images/grain.png") 0 0 / 160px 160px;
+    opacity: 0.28;
+  }
+
+  /* Warm window light falling across long dark sections */
+  .lit-surface {
+    background-image:
+      radial-gradient(ellipse 58% 32% at 92% 34%, rgba(212, 180, 131, 0.06), transparent 72%),
+      radial-gradient(ellipse 52% 30% at 4% 54%, rgba(166, 137, 115, 0.06), transparent 72%),
+      radial-gradient(ellipse 60% 24% at 88% 78%, rgba(212, 180, 131, 0.05), transparent 72%);
+  }
+
+  .hero-photo {
+    animation: hero-settle 2.4s var(--ease-out-expo) both;
+  }
+
+  .hero-sunbeam {
+    background: linear-gradient(
+      250deg,
+      rgba(255, 226, 178, 0.2) 0%,
+      rgba(255, 214, 158, 0.07) 26%,
+      transparent 52%
+    );
+    mix-blend-mode: screen;
+    animation: hero-sun 14s ease-in-out infinite alternate;
+  }
+
+  .hero-mist {
+    background: radial-gradient(
+      ellipse 34% 26% at 92% 56%,
+      rgba(240, 226, 204, 0.15),
+      transparent 72%
+    );
+    animation: hero-mist 22s ease-in-out infinite alternate;
+  }
+
+  @keyframes hero-settle {
+    from { transform: scale(1.06); }
+    to { transform: scale(1); }
+  }
+
+  @keyframes hero-sun {
+    from { opacity: 0.35; }
+    to { opacity: 1; }
+  }
+
+  @keyframes hero-mist {
+    from { transform: translate3d(-2%, 1%, 0); opacity: 0.4; }
+    to { transform: translate3d(2%, -1.5%, 0); opacity: 1; }
+  }
+
+  /* Ridgelines: near ridges drift further than far ones */
+  .ridge-layer {
+    animation: ridge-drift 34s ease-in-out infinite alternate;
+  }
+  .ridge-layer-1 { --drift: 18px; animation-duration: 28s; }
+  .ridge-layer-2 { --drift: -26px; animation-duration: 24s; }
+  .ridge-layer-3 { --drift: 34px; animation-duration: 20s; }
+
+  .ridge-range-divider {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  }
+
+  @keyframes ridge-drift {
+    from { transform: translateX(calc(var(--drift, -12px) * -1)); }
+    to { transform: translateX(var(--drift, -12px)); }
+  }
+
+  .glyph-stage {
+    background:
+      radial-gradient(ellipse 60% 90% at 70% 20%, rgba(212, 180, 131, 0.13), transparent 72%),
+      radial-gradient(rgba(212, 180, 131, 0.13) 1px, transparent 1px) 0 0 / 18px 18px,
+      rgba(11, 10, 9, 0.5);
+    border: 1px solid rgba(240, 236, 230, 0.1);
+  }
+
+  /* Pool of light under the example carousel */
+  .stage-light {
+    background: radial-gradient(
+      ellipse 46% 56% at 50% 54%,
+      rgba(212, 180, 131, 0.17),
+      transparent 72%
+    );
+  }
+
+  .portrait-frame {
+    border: 1px solid rgba(240, 236, 230, 0.16);
+    box-shadow: var(--glass-shadow-hover);
+  }
+
+  .faq-answer {
+    animation: faq-in 320ms var(--ease-out-expo) both;
+  }
+
+  @keyframes faq-in {
+    from { opacity: 0; transform: translateY(-6px); }
+  }
+
+  .kcg-range {
+    appearance: none;
+    height: 28px;
+    background: transparent;
+  }
+  .kcg-range::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 999px;
+    background: linear-gradient(
+      90deg,
+      #A68973,
+      #D4B483 var(--fill, 0%),
+      rgba(156, 145, 132, 0.24) var(--fill, 0%)
+    );
+  }
+  .kcg-range::-moz-range-track {
+    height: 6px;
+    border-radius: 999px;
+    background: linear-gradient(
+      90deg,
+      #A68973,
+      #D4B483 var(--fill, 0%),
+      rgba(156, 145, 132, 0.24) var(--fill, 0%)
+    );
+  }
+  .kcg-range::-webkit-slider-thumb {
+    appearance: none;
+    height: 26px;
+    width: 26px;
+    margin-top: -10px;
+    border-radius: 999px;
+    border: 5px solid #D4B483;
+    background: #1E1B19;
+    box-shadow: 0 6px 16px -4px rgba(0, 0, 0, 0.8);
+  }
+  .kcg-range::-moz-range-thumb {
+    box-sizing: border-box;
+    height: 26px;
+    width: 26px;
+    border-radius: 999px;
+    border: 5px solid #D4B483;
+    background: #1E1B19;
+    box-shadow: 0 6px 16px -4px rgba(0, 0, 0, 0.8);
+  }
+
+  .kcg-switch {
+    appearance: none;
+    position: relative;
+    flex-shrink: 0;
+    height: 22px;
+    width: 38px;
+    border-radius: 999px;
+    border: 1px solid rgba(156, 145, 132, 0.55);
+    background: rgba(11, 10, 9, 0.6);
+    cursor: pointer;
+    transition: background-color 200ms, border-color 200ms;
+  }
+  .kcg-switch::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    height: 16px;
+    width: 16px;
+    border-radius: 999px;
+    background: #B9AFA3;
+    transition: transform 260ms var(--ease-spring), background-color 200ms;
+  }
+  .kcg-switch:checked {
+    border-color: #D4B483;
+    background: #D4B483;
+  }
+  .kcg-switch:checked::after {
+    transform: translateX(16px);
+    background: #0F0E0D;
+  }
+  .kcg-switch:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .kcg-check {
+    height: 20px;
+    width: 20px;
+    flex-shrink: 0;
+    accent-color: #D4B483;
+  }
+
+  .kcg-range:focus-visible,
+  .kcg-switch:focus-visible,
+  .kcg-check:focus-visible {
+    outline: 2px solid #F0ECE6;
+    outline-offset: 3px;
+  }
+
+  /* Touch screens: panels sit on near-black, so a live blur costs frames and shows nothing */
+  @media (pointer: coarse) {
+    .glass-panel {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      background: linear-gradient(148deg, rgba(36, 32, 29, 0.86), rgba(20, 18, 16, 0.86));
+    }
+  }
+}
+
+/* Four-column price comparison becomes stacked rows on phones.
+   Unlayered on purpose: it has to win over the padding utilities on each cell. */
+@media (max-width: 767px) {
+  .bundle-table,
+  .bundle-table tbody,
+  .bundle-table tr,
+  .bundle-table td {
+    display: block;
+  }
+  .bundle-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .bundle-table tr {
+    padding: 16px 0;
+  }
+  .bundle-table td {
+    padding: 4px 0;
+  }
+  .bundle-table td[data-label] {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    text-align: right;
+  }
+  .bundle-table td[data-label]::before {
+    content: attr(data-label);
+    flex-shrink: 0;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    text-align: left;
+  }
+}
+
+/* ==========================================================================
    Reduced Motion Compliance
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
+  .hero-photo,
+  .hero-sunbeam,
+  .hero-mist,
+  .ridge-layer,
+  .faq-answer {
+    animation: none;
+  }
+
   html {
     scroll-behavior: auto;
   }

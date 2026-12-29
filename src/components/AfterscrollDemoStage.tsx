@@ -19,8 +19,7 @@ function lerp(a: number, b: number, t: number): number {
 
 /**
  * Frameless, full-width scroll-pinned 3D cylindrical arc of large full-bleed demo cards.
- * Showcases all 12 fictional live builds directly over the dimmed warm linen canvas
- * with Apple frosted-glass bottom caption bars and generous spacing between cards.
+ * Showcases every fictional live build in DEMO_CATALOG over the obsidian canvas.
  */
 export function AfterscrollDemoStage({
   onOpenAllDemos,
@@ -87,12 +86,14 @@ export function AfterscrollDemoStage({
   }, [isCompact, reducedMotion]);
 
   const applyCylinderTransforms = useCallback((progress: number) => {
-    const { width } = stageSizeRef.current;
+    const { width, height } = stageSizeRef.current;
     const total = DEMO_CATALOG.length;
 
-    // Large full-bleed cards spinning along a wide frameless arc with generous open space
-    const cardW = clamp(width * 0.30, 280, 420);
-    const radius = Math.max(cardW * 2.52, width * 0.68);
+    // Cards fill the stage height; the arc is sized from the card so the neighbours always
+    // stay in view, whatever the window width or the number of examples.
+    const cardW = clamp(Math.min(width * 0.46, height * 1.36), 280, 720);
+    const neighbourAngle = (2 * Math.PI) / total;
+    const radius = (cardW * 1.08) / Math.sin(neighbourAngle);
     const maxRotationDeg = ((total - 1) / total) * 360;
     const rotationDeg = clamp(progress, 0, 1) * maxRotationDeg;
 
@@ -259,7 +260,7 @@ export function AfterscrollDemoStage({
             {/* Subtle mountain contour waves floating behind the open carousel */}
             <MountainRidgeContours
               variant="hero"
-              className="pointer-events-none absolute inset-x-0 bottom-0 z-0 opacity-75"
+              className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-44 opacity-75"
             />
 
             {/* Top Active Readout & Prev/Next Frosted Controls */}
@@ -305,6 +306,7 @@ export function AfterscrollDemoStage({
                 perspectiveOrigin: '50% 48%',
               }}
             >
+              <div aria-hidden="true" className="stage-light absolute inset-0" />
               <div
                 className="relative flex h-full w-full items-center justify-center"
                 style={{ transformStyle: 'preserve-3d' }}
@@ -341,12 +343,12 @@ export function AfterscrollDemoStage({
                       )}
 
                       {/* Subtle top-left frosted category pill */}
-                      <span className="pointer-events-none absolute left-3 top-3 rounded-full border border-[rgba(240,236,230,0.18)] bg-[rgba(18,16,15,0.52)] px-3 py-1 text-[10.5px] font-semibold text-[#F0ECE6] [-webkit-backdrop-filter:blur(12px)] [backdrop-filter:blur(12px)]">
+                      <span className="pointer-events-none absolute left-3 top-3 rounded-full border border-[rgba(240,236,230,0.18)] bg-[rgba(18,16,15,0.78)] px-3 py-1 text-[10.5px] font-semibold text-[#F0ECE6]">
                         {demo.category}
                       </span>
 
                       {/* Full-bleed frosted bottom caption bar */}
-                      <div className="pointer-events-none absolute inset-x-0 bottom-0 border-t border-[rgba(240,236,230,0.14)] bg-[rgba(18,16,15,0.52)] px-4 py-3 [-webkit-backdrop-filter:blur(20px)] [backdrop-filter:blur(20px)]">
+                      <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-[linear-gradient(180deg,transparent,rgba(15,14,13,0.94)_58%)] px-5 pt-12 py-3">
                         <p className="truncate font-display text-[20px] font-semibold leading-tight text-[#F0ECE6]">
                           {cleanTitle}
                         </p>
@@ -403,10 +405,10 @@ export function AfterscrollDemoStage({
                     className="h-full w-full object-cover object-top"
                   />
                 )}
-                <span className="pointer-events-none absolute left-3 top-3 rounded-full border border-[rgba(240,236,230,0.18)] bg-[rgba(18,16,15,0.52)] px-2.5 py-0.5 text-[10.5px] font-semibold text-[#F0ECE6] [-webkit-backdrop-filter:blur(12px)] [backdrop-filter:blur(12px)]">
+                <span className="pointer-events-none absolute left-3 top-3 rounded-full border border-[rgba(240,236,230,0.18)] bg-[rgba(18,16,15,0.78)] px-2.5 py-0.5 text-[10.5px] font-semibold text-[#F0ECE6]">
                   {demo.category}
                 </span>
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 border-t border-[rgba(240,236,230,0.14)] bg-[rgba(18,16,15,0.52)] px-4 py-2.5 [-webkit-backdrop-filter:blur(20px)] [backdrop-filter:blur(20px)]">
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-[linear-gradient(180deg,transparent,rgba(15,14,13,0.94)_58%)] px-5 pt-12 py-2.5">
                   <p className="truncate font-display text-[19px] font-semibold leading-tight text-[#F0ECE6]">
                     {cleanTitle}
                   </p>
