@@ -35,12 +35,12 @@ export function AboutFaqSection() {
             </div>
 
             <p className="mt-6 max-w-[42ch] text-[15.5px] leading-[1.68] text-[var(--ink-secondary)]">
-              Hands-on implementation inside your actual office, clear guidance without the
+              Hands-on implementation inside the tools you already use, clear guidance without the
               buzzwords, and a real person who picks up when you call.
             </p>
 
             <p className="mt-5 pt-5 border-t border-[var(--border-hairline)] max-w-[42ch] text-[14.5px] text-[var(--ink-muted)]">
-              On-site &amp; remote across teams of 2 to 20+ active seats. You own 100% of your
+              Online anywhere, in person in Southern Oregon. Teams of 2 to 20+ active seats. You own 100% of your
               accounts, domain, data, and brand.
             </p>
           </div>

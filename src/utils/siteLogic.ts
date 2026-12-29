@@ -115,14 +115,14 @@ export function getFallbackConciergeReply(prompt: string): string {
     normalized.includes('guarantee') ||
     normalized.includes('coffee')
   ) {
-    return 'Start with a Free 30-Min Discovery Coffee, then move into the $295 Core-Team Pilot (up to 3 active seats): 2–3 hr on-site visit, your #1 headache workflow built live, and a 90-min team walkthrough. 100% of the $295 is credited toward your full build if you expand within 30 days, backed by our conditional 30-Day Time-Saved Guarantee.';
+    return 'Start with a Free 30-Min Discovery Coffee, then move into the $295 Core-Team Pilot (up to 3 active seats): 2–3 hr working session (online, or on-site in Southern Oregon), your #1 headache workflow built live, and a 90-min team walkthrough. 100% of the $295 is credited toward your full build if you expand within 30 days, backed by our conditional 30-Day Time-Saved Guarantee.';
   }
   if (
     normalized.includes('founding') ||
     normalized.includes('bundle') ||
     normalized.includes('all-in')
   ) {
-    return 'Founding Local Partner All-In Bundle (5 spots total): $1,000 in Website ($750) + Social ($250) setup waived, plus 15% off KCG monthly fees locked while active. On a 5-person team, upfront drops from $1,750 to $750 ($455 due after $295 Pilot credit) and monthly support drops from $698/mo to $593/mo (save $105/mo).';
+    return 'Founding Partner All-In Bundle (5 spots total): $1,000 in Website ($750) + Social ($250) setup waived, plus 15% off KCG monthly fees locked while active. On a 5-person team, upfront drops from $1,750 to $750 ($455 due after $295 Pilot credit) and monthly support drops from $698/mo to $593/mo (save $105/mo).';
   }
   if (
     normalized.includes('website') ||

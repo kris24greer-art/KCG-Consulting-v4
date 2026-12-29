@@ -16,7 +16,7 @@ const EXPLAINER_CHAPTERS = [
   {
     num: '01',
     title: 'The Speed Gap',
-    summary: '77% of U.S. businesses now use AI regularly, yet very few local teams have real daily workflows.',
+    summary: '66%–74% of U.S. small businesses use AI in some area, yet only 6% of workers automate full daily workflows.',
   },
   {
     num: '02',
@@ -36,7 +36,7 @@ const EXPLAINER_CHAPTERS = [
   {
     num: '05',
     title: '$295 Core-Team Pilot',
-    summary: '2–3 hr on-site visit, #1 workflow built live for up to 3 seats, 100% credited within 30 days.',
+    summary: '2–3 hr working session (online, or on-site in Southern Oregon), #1 workflow built live for up to 3 seats, 100% credited within 30 days.',
   },
   {
     num: '06',
@@ -444,7 +444,7 @@ export function HeroSection() {
               className="mt-6 max-w-xl text-[16.5px] sm:text-[18px] leading-[1.6] text-[#B9AFA3]"
             >
               Hands-on AI workflow implementation, team training, and Operational &amp; Lead Flow
-              Audits for teams of 2 to 20+ active seats.
+              Audits for teams of 2 to 20+ active seats. Online anywhere, in person in Southern Oregon.
             </motion.p>
 
             <motion.div
@@ -480,8 +480,8 @@ export function HeroSection() {
               100% credited within 30 days. You own 100% of your accounts, domain, data, and brand.
             </p>
 
-            {/* Translucent Smoked-Glass Video Teaser Card — Hazy Architecture Visible Behind */}
-            <button
+            {/* Film teaser: shown once SITE_CONFIG.overviewFilmReady is true */}
+            {SITE_CONFIG.overviewFilmReady && <button
               type="button"
               onClick={() => setVideoModalOpen(true)}
               aria-label="Open 2-minute overview film preview"
@@ -509,7 +509,7 @@ export function HeroSection() {
                   1:47 · How the $295 Pilot works
                 </p>
               </div>
-            </button>
+            </button>}
           </div>
         </motion.div>
       </section>

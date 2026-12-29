@@ -77,12 +77,12 @@ const WORKBENCH_SCENARIOS: readonly WorkbenchScenario[] = [
     beforeTime: 'Lost lead · Manual callback tag',
     afterTitle: 'After: Core Workflow active',
     afterLines: [
-      'Automatic local text checks in immediately during quiet hours',
+      'Automatic text checks in immediately during allowed texting hours',
       'Customer replies with what they need in plain text',
       'Clean job summary & contact details ping straight to your cell',
     ],
-    afterTime: '15 sec response · Quiet hours respected',
-    humanControl: 'Strictly respects Oregon HB 3865 quiet hours (8:30 AM–7:30 PM PT).',
+    afterTime: '15 sec response · Texting hours respected',
+    humanControl: 'Texts go out only 8:30 AM–7:30 PM PT, inside the hours Oregon HB 3865 allows.',
   },
   {
     id: 'files',

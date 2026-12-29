@@ -73,9 +73,16 @@ export const SITE_CONFIG = {
   name: 'KCG Consulting',
   founder: 'Kris Greer',
   city: 'Central Point',
-  region: 'Southern Oregon & Statewide Oregon',
+  region: 'Online anywhere, in person in Southern Oregon',
   url: 'https://kcgconsultingor.com',
   handle: '@kcgconsultingor',
+  /** Add a network here once its public address is confirmed; it then shows in the footer and contact list. */
+  socialLinks: [
+    { label: 'X', href: 'https://x.com/KCGConsultingOR' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/company/kcgconsultingor' },
+  ],
+  /** The overview film stays off the page until it is rendered and playable. */
+  overviewFilmReady: false as boolean,
   phoneDisplay: '(541) 414-5546',
   phoneHref: 'tel:+15414145546',
   email: 'Kris@kcgconsultingor.com',
@@ -98,7 +105,7 @@ export const SITE_CONFIG = {
   foundingSpotsOpen: 5,
   referralCreditAmount: 100,
   referralCreditCopy:
-    'Refer a local business owner who books and pays for a $295 Pilot within 30 days and receive $100 off your next KCG monthly invoice.',
+    'Refer a business owner who books and pays for a $295 Pilot within 30 days and receive $100 off your next KCG monthly invoice.',
 } as const;
 
 export const INTAKE_OPTIONS: readonly IntakeOptionId[] = [
@@ -136,7 +143,7 @@ export const HOW_IT_WORKS_STEPS: readonly HowItWorksStep[] = [
     title: 'Core-Team Pilot — $295 Flat',
     subtitle: 'Up to 3 active seats · 100% credited',
     detail:
-      'A 2–3 hour on-site visit where we build your #1 workflow live and run a 90-minute team walkthrough. 100% credited toward your full build if you expand within 30 days.',
+      'A 2–3 hour working session (online, or on-site in Southern Oregon) where we build your #1 workflow live and run a 90-minute team walkthrough. 100% credited toward your full build if you expand within 30 days.',
     footnote:
       'Backed by our conditional 30-Day Time-Saved Guarantee: complete the walkthrough, provide agreed access, and use the workflow for 14 days — if the agreed target is not met, we include a 7-day tune-up window before a full refund.',
   },
@@ -173,9 +180,9 @@ export const PRACTICAL_WORKFLOWS: readonly WorkflowItem[] = [
   },
   {
     id: 'missed-call-textback',
-    title: 'Missed-call text-back (respecting quiet hours)',
+    title: 'Missed-call text-back (respecting texting hours)',
     detail:
-      'When hands are full with a customer, an automatic local text checks in right away during Oregon HB 3865 quiet hours (8:30 AM–7:30 PM PT).',
+      'When hands are full with a customer, an automatic text checks in right away during allowed texting hours (8:30 AM–7:30 PM PT, inside Oregon HB 3865 limits).',
     outcome: 'Keep leads warm without daytime voice bots',
   },
   {
@@ -268,7 +275,7 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
   {
     question: 'What happens during the $295 Core-Team Pilot?',
     answer:
-      'We spend 2–3 hours on-site with up to 3 active seats (office, sales, or front desk), build your #1 headache workflow live inside your own business tools, and run a 90-minute team walkthrough. If you expand to a full Core Engine build within 30 days, 100% of the $295 is credited toward your build.',
+      'We spend 2–3 hours with up to 3 active seats (office, sales, or front desk), online or on-site in Southern Oregon, build your #1 headache workflow live inside your own business tools, and run a 90-minute team walkthrough. If you expand to a full Core Engine build within 30 days, 100% of the $295 is credited toward your build.',
   },
   {
     question: 'How does the 30-Day Time-Saved Guarantee work?',
@@ -293,12 +300,12 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
 ];
 
 export const CONCIERGE_KNOWLEDGE_BASE = `
-Business: KCG Consulting (Founder: Kris Greer, Central Point, Oregon — serving Southern Oregon and statewide Oregon).
+Business: KCG Consulting (Founder: Kris Greer, Central Point, Oregon — works with small businesses anywhere online, and in person in Southern Oregon).
 Contact: Phone/Text (541) 414-5546 | Email Kris@kcgconsultingor.com | Web https://kcgconsultingor.com | @kcgconsultingor | Hours Mon to Fri, 8:30 AM to 6:00 PM PT.
 Core Positioning: Close the Dabbling-to-Workflow Gap — plain-English AI workflow implementation, team training, and Operational & Lead Flow Audits for small businesses (2–20+ active seats). Ownership: You own 100% of your accounts, domain, data, and brand. Paid business AI licenses (~$20–$30/user/mo paid directly to Google, OpenAI, or Anthropic) keep company data private.
 How It Works (3 Simple Steps):
 1) Free 30-Min Discovery Coffee — spot your #1 workflow headache and review the tools you already pay for.
-2) Core-Team Pilot — $295 flat upfront (up to 3 active seats): 2–3 hr on-site visit, #1 headache workflow built, 90-min team walkthrough, 100% credited toward your full build if you expand within 30 days. Backed by conditional 30-Day Time-Saved Guarantee (complete walkthrough, provide agreed access, use for 14 days; 7-day tune-up window before refund if agreed target isn't met).
+2) Core-Team Pilot — $295 flat upfront (up to 3 active seats): 2–3 hr working session (online, or on-site in Southern Oregon), #1 headache workflow built, 90-min team walkthrough, 100% credited toward your full build if you expand within 30 days. Backed by conditional 30-Day Time-Saved Guarantee (complete walkthrough, provide agreed access, use for 14 days; 7-day tune-up window before refund if agreed target isn't met).
 3) Scale Only When It Pays Off — add active seats or optional flat Growth Multipliers one clean line item at a time.
 Core Engine (AI Implementation & Team Training — active AI users only: office, sales, front desk):
 - One-Time Build & Training: $150 per active seat (3 = $450 | 5 = $750 | 10 = $1,500 | 20 = $3,000).
@@ -306,10 +313,10 @@ Core Engine (AI Implementation & Team Training — active AI users only: office,
 Optional Flat Growth Multipliers (zero per-seat math):
 - Website & Conversion Hub: $750 one-time build + $149/mo flat (modern mobile-fast SEO/AI-search-ready site plugged into Core workflows, managed hosting/SSL/uptime, minor edits, Google Business Profile sync; large multi-location custom from $1,500+ / $249/mo).
 - Social Content & Google Reviews Engine: $250 one-time setup + $299/mo flat (2–3 posts/wk from job photos/notes + GBP updates + automated review requests & drafted replies; higher cadence $499/mo).
-Founding Local Partner — All-In Bundle (5 Spots Total):
+Founding Partner — All-In Bundle (5 Spots Total):
 - $1,000 setup waived (Website $750 + Social $250 waived) + 15% off KCG monthly fees locked while active.
 - 5-Person Example: Upfront Standard $1,750 vs. Founding $750 (After $295 Pilot credit: Standard $1,455 vs. Founding $455 due). Monthly KCG Support: Standard $698/mo vs. Founding $593/mo (save $105/mo). Other team sizes get the exact same deal ($1,000 setup waived + 15% off monthly).
-Referral Credit: Refer a local business owner who books and pays for a $295 Pilot within 30 days and receive $100 off your next KCG monthly invoice.
+Referral Credit: Refer a business owner who books and pays for a $295 Pilot within 30 days and receive $100 off your next KCG monthly invoice.
 Interactive AI Field Guide: https://ai-field-guide.kris24greer.workers.dev
 `.trim();
 
