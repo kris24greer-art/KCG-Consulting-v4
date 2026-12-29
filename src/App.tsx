@@ -5,7 +5,6 @@ import {
   type LeadRecord,
   type LegalTab,
   type PlanSelection,
-  type ThemeMode,
 } from './data/kcgSiteData';
 import {
   persistLeadLocally,
@@ -25,21 +24,7 @@ import { PricingSection } from './components/PricingSection';
 import { SelectedWorkSection } from './components/SelectedWorkSection';
 import { isDemosRoute } from './utils/demoCatalog';
 
-const THEME_STORAGE_KEY = 'kcg_theme_v1';
-
-function getInitialTheme(): ThemeMode {
-  if (typeof window === 'undefined') return 'light';
-  try {
-    const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
-    if (saved === 'dark' || saved === 'light') return saved;
-  } catch {
-    // Ignore storage read errors
-  }
-  return 'light';
-}
-
 export default function App() {
-  const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
   const [attachedSelection, setAttachedSelection] =
     useState<PlanSelection | null>(null);
   const [agentPrefill, setAgentPrefill] = useState<AgentPrefill | null>(null);
@@ -55,6 +40,18 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    document.documentElement.classList.add('dark');
+    const colorMeta = document.querySelector('meta[name="theme-color"]');
+    if (colorMeta) {
+      colorMeta.setAttribute('content', '#0F0E0D');
+    }
+    const schemeMeta = document.querySelector('meta[name="color-scheme"]');
+    if (schemeMeta) {
+      schemeMeta.setAttribute('content', 'dark');
+    }
+  }, []);
+
+  useEffect(() => {
     const syncRoute = () => {
       setIsDemosPage(isDemosRoute(window.location));
     };
@@ -65,16 +62,6 @@ export default function App() {
       window.removeEventListener('popstate', syncRoute);
     };
   }, []);
-
-  useEffect(() => {
-    const root = document.documentElement;
-    root.classList.toggle('dark', theme === 'dark');
-    try {
-      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
-    } catch {
-      // Ignore storage write errors
-    }
-  }, [theme]);
 
   useEffect(() => {
     const handleShortcut = (event: KeyboardEvent) => {
@@ -90,10 +77,6 @@ export default function App() {
     window.addEventListener('keydown', handleShortcut);
     return () => window.removeEventListener('keydown', handleShortcut);
   }, []);
-
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-  };
 
   const scrollToContact = () => {
     setFocusNonce((prev) => prev + 1);
@@ -146,17 +129,17 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       {isDemosPage ? (
         <DemosPageView
-          theme={theme}
-          onToggleTheme={toggleTheme}
+          theme="dark"
+          onToggleTheme={() => {}}
           onBackHome={closeDemosPage}
         />
       ) : (
-        <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--ink-primary)] t-surface">
-          <HeroSection theme={theme} onToggleTheme={toggleTheme} />
+        <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
+          <HeroSection />
           <main>
             <CapabilitiesBentoSection />
-            <SelectedWorkSection onOpenAllDemos={openDemosPage} />
             <PricingSection onSelectPlan={handleSelectPlan} />
+            <SelectedWorkSection onOpenAllDemos={openDemosPage} />
             <AboutFaqSection />
             <ContactSection
               attachedSelection={attachedSelection}
@@ -174,13 +157,13 @@ export default function App() {
           <ConciergeWidget onJumpToContact={handleConciergeJump} />
           <LegalModal
             openTab={legalTab}
-            theme={theme}
+            theme="dark"
             onChangeTab={(tab) => setLegalTab(tab)}
             onClose={() => setLegalTab(null)}
           />
           <OwnerHubModal
             open={ownerHubOpen}
-            theme={theme}
+            theme="dark"
             onClose={() => setOwnerHubOpen(false)}
           />
         </div>

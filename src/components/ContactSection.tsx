@@ -1,30 +1,18 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowRight, Check, Copy, X } from 'lucide-react';
 import {
-  ArrowRight,
-  Check,
-  Clock,
-  Copy,
-  Mail,
-  MessageSquare,
-  Phone,
-  X,
-} from 'lucide-react';
-import {
+  INTAKE_OPTIONS,
   SITE_CONFIG,
   type AgentPrefill,
+  type IntakeOptionId,
   type LeadRecord,
   type LegalTab,
   type PlanSelection,
 } from '../data/kcgSiteData';
 import { formatPhoneInput } from '../utils/siteLogic';
-import {
-  AmbientGlassBubbles,
-  BUBBLE_SPRING,
-  EditorialReveal,
-  LIFT_SPRING,
-  SectionIndexHeader,
-} from './MotionPrimitives';
+import { SocialLinks } from './SocialLinks';
+import { EditorialReveal, LIFT_SPRING } from './MotionPrimitives';
 
 interface ContactSectionProps {
   attachedSelection: PlanSelection | null;
@@ -40,7 +28,7 @@ interface SubmittedLeadSummary {
   ownerName: string;
   phone: string;
   email: string;
-  inquiry: 'demo' | 'audit';
+  inquiry: IntakeOptionId;
   planLabel: string;
   notes: string;
   deliveredViaWeb3Forms: boolean;
@@ -54,7 +42,7 @@ export function ContactSection({
   onNewLeadRecorded,
   onOpenLegal,
 }: ContactSectionProps) {
-  const [inquiry, setInquiry] = useState<'demo' | 'audit'>('demo');
+  const [inquiry, setInquiry] = useState<IntakeOptionId>('Core-Team Pilot ($295)');
   const [businessName, setBusinessName] = useState('');
   const [ownerName, setOwnerName] = useState('');
   const [phone, setPhone] = useState('');
@@ -70,10 +58,8 @@ export function ContactSection({
   const businessInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    if (attachedSelection?.mode === 'overhaul' || attachedSelection?.mode === 'ai-training') {
-      setInquiry('audit');
-    } else if (attachedSelection?.mode === 'core') {
-      setInquiry('demo');
+    if (attachedSelection?.intakeOption) {
+      setInquiry(attachedSelection.intakeOption);
     }
   }, [attachedSelection]);
 
@@ -118,64 +104,45 @@ export function ContactSection({
       return;
     }
     if (cleanPhone.replace(/\D/g, '').length < 10) {
-      setFormError('Please enter a 10-digit mobile or office phone number.');
+      setFormError('Please enter a 10-digit phone number.');
       return;
     }
 
     setSubmitting(true);
-
-    const planLabel = attachedSelection
-      ? attachedSelection.label
-      : inquiry === 'audit'
-        ? 'Free 15-min audit'
-        : 'Request live demo';
-
-    const summaryText = [
-      `Inquiry: ${inquiry === 'audit' ? 'Free 15-min audit' : 'Request live demo'}`,
-      `Business: ${cleanBiz}`,
-      `Owner: ${cleanOwner}`,
-      `Mobile Phone: ${cleanPhone}`,
-      cleanEmail ? `Email: ${cleanEmail}` : null,
-      attachedSelection ? `Selected Plan: ${attachedSelection.summaryLine}` : `Plan: ${planLabel}`,
-      `SMS Consent: ${smsConsent ? 'Yes' : 'No'}`,
-      cleanNotes ? `Notes: ${cleanNotes}` : null,
-    ]
-      .filter(Boolean)
-      .join('\n');
+    const planLabel = attachedSelection ? attachedSelection.summaryLine : inquiry;
+    const estimatedValue = attachedSelection
+      ? attachedSelection.estimatedUpfront + attachedSelection.estimatedMonthly
+      : inquiry === 'Core-Team Pilot ($295)'
+        ? 295
+        : 0;
 
     let deliveredViaWeb3Forms = false;
     try {
       const response = await fetch(SITE_CONFIG.web3formsEndpoint, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           access_key: SITE_CONFIG.web3formsAccessKey,
-          subject: `[KCG Website] ${inquiry === 'audit' ? 'Free 15-Min Audit' : 'Live Demo Request'} — ${cleanBiz}`,
-          from_name: `${cleanOwner} (${cleanBiz})`,
-          replyto: cleanEmail || undefined,
+          subject: `KCG Discovery Coffee Request: ${cleanBiz} (${inquiry})`,
+          from_name: cleanOwner,
           business_name: cleanBiz,
-          owner_name: cleanOwner,
           phone: cleanPhone,
           email: cleanEmail || 'Not provided',
-          inquiry_type: inquiry,
-          selected_plan: attachedSelection ? attachedSelection.summaryLine : planLabel,
-          sms_consent: smsConsent ? 'Opted in' : 'Not opted in',
-          message: summaryText,
+          inquiry_topic: inquiry,
+          selected_plan: planLabel,
+          sms_consent: smsConsent ? 'Yes (texts 8:30 AM–7:30 PM PT only, Oregon HB 3865)' : 'No',
+          message: cleanNotes || 'Requested a Free 30-Min Discovery Coffee.',
         }),
       });
       if (response.ok) {
-        const result = (await response.json()) as { success?: boolean };
-        deliveredViaWeb3Forms = Boolean(result.success);
+        deliveredViaWeb3Forms = true;
       }
     } catch {
       deliveredViaWeb3Forms = false;
     }
 
     const record: LeadRecord = {
-      id: `lead_${Date.now()}`,
+      id: `lead-${Date.now()}`,
       businessName: cleanBiz,
       ownerName: cleanOwner,
       phone: cleanPhone,
@@ -184,11 +151,11 @@ export function ContactSection({
       inquiry,
       notes: cleanNotes || undefined,
       stage: 'New Lead',
-      contractValue6Mo: attachedSelection?.contract6MoValue ?? 3089,
+      estimatedValue,
       submittedAt: new Date().toISOString(),
     };
-
     onNewLeadRecorded(record);
+
     setSubmitted({
       businessName: cleanBiz,
       ownerName: cleanOwner,
@@ -202,417 +169,323 @@ export function ContactSection({
     setSubmitting(false);
   };
 
-  const buildSummaryText = (item: SubmittedLeadSummary) =>
-    [
-      `Hi Kris, I submitted a ${item.inquiry === 'audit' ? 'Free 15-min audit' : 'Live demo'} request on kcgconsultingor.com.`,
-      `Business: ${item.businessName}`,
-      `Name: ${item.ownerName}`,
-      `Mobile Phone: ${item.phone}`,
-      item.email ? `Email: ${item.email}` : null,
-      `Interest: ${item.planLabel}`,
-      item.notes ? `Notes: ${item.notes}` : null,
-    ]
-      .filter(Boolean)
-      .join('\n');
-
   const handleCopySummary = async () => {
     if (!submitted) return;
+    const text = `KCG Consulting Inquiry\nBusiness: ${submitted.businessName}\nName: ${submitted.ownerName}\nPhone: ${submitted.phone}\nTopic: ${submitted.inquiry}\nPlan: ${submitted.planLabel}\nNotes: ${submitted.notes || 'None'}`;
     try {
-      await navigator.clipboard.writeText(buildSummaryText(submitted));
+      await navigator.clipboard.writeText(text);
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 2200);
+      window.setTimeout(() => setCopied(false), 2000);
     } catch {
-      setCopied(false);
+      // Ignore clipboard permission errors
     }
-  };
-
-  const handleReset = () => {
-    setSubmitted(null);
-    setNotes('');
-    setFormError(null);
   };
 
   return (
     <section
       id="contact"
-      className="relative overflow-hidden bg-[var(--bg-canvas)] py-20 sm:py-28 scroll-mt-20 t-surface"
+      className="relative overflow-hidden bg-[var(--bg-canvas)] topo-surface text-[var(--ink-primary)] border-b border-[var(--border-hairline)] py-20 sm:py-28"
     >
-      <AmbientGlassBubbles variant="contact" />
-
-      <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
-          {/* Direct local contact column */}
+      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+          {/* Left: Clean Editorial Contact Details (Zero Stacked Mini-Card Cages) */}
           <div className="lg:col-span-5">
-            <SectionIndexHeader
-              index="07"
-              label="Start a Conversation"
-              className="mb-4"
-            />
             <EditorialReveal>
               <h2 className="type-heading text-[var(--ink-primary)]">
-                See your concept before spending a dollar.
+                {SITE_CONFIG.primaryCta}.
               </h2>
             </EditorialReveal>
-            <p className="mt-4 text-[16px] leading-[1.68] text-[var(--ink-secondary)]">
-              Share your business name and goals. We will craft a tailored live demo or walk
-              through your current site, call flow, or AI rollout in 15 minutes—no pressure, no
-              hard sell.
+            <p className="mt-4 max-w-[42ch] text-[15.5px] leading-[1.68] text-[var(--ink-secondary)]">
+              Tell us your biggest daily bottleneck and the tools you already pay for. Zero
+              pressure, clear answers, and a direct conversation with Kris.
             </p>
 
-            <div className="mt-8 space-y-4 border-t border-[var(--border-hairline)] pt-7">
-              <a href={SITE_CONFIG.phoneHref} className="flex items-center gap-3.5 group">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] group-hover:border-[#C25E2C] group-hover:text-[var(--accent-ink)] t-surface">
-                  <Phone className="h-4 w-4" aria-hidden="true" />
-                </span>
-                <div>
-                  <p className="text-xs font-medium text-[var(--ink-muted)]">
-                    Call or text
-                  </p>
-                  <p className="text-[16px] font-semibold text-[var(--ink-primary)] group-hover:text-[var(--accent-ink)] t-surface font-mono-num">
-                    {SITE_CONFIG.phoneDisplay} · Call or text
-                  </p>
-                </div>
-              </a>
-
-              <a href={SITE_CONFIG.emailHref} className="flex items-center gap-3.5 group">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] group-hover:border-[#C25E2C] group-hover:text-[var(--accent-ink)] t-surface">
-                  <Mail className="h-4 w-4" aria-hidden="true" />
-                </span>
-                <div>
-                  <p className="text-xs font-medium text-[var(--ink-muted)]">
-                    Direct Email
-                  </p>
-                  <p className="text-[15.5px] font-semibold text-[var(--ink-primary)] group-hover:text-[var(--accent-ink)] t-surface break-all">
-                    {SITE_CONFIG.email}
-                  </p>
-                </div>
-              </a>
-
-              <div className="flex items-center gap-3.5">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)]">
-                  <Clock className="h-4 w-4" aria-hidden="true" />
-                </span>
-                <div>
-                  <p className="text-xs font-medium text-[var(--ink-muted)]">
-                    Studio Hours
-                  </p>
-                  <p className="text-[14.5px] font-medium text-[var(--ink-primary)]">
-                    {SITE_CONFIG.hours}
-                  </p>
-                </div>
+            <dl className="mt-8 divide-y divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)] text-[15px]">
+              <div className="py-3.5 flex items-baseline justify-between gap-4">
+                <dt className="text-[13.5px] text-[var(--ink-muted)]">Phone / Text</dt>
+                <dd>
+                  <a
+                    href={SITE_CONFIG.phoneHref}
+                    className="tabular font-semibold text-[var(--ink-primary)] hover:text-[var(--accent-mocha-deep)] t-surface"
+                  >
+                    {SITE_CONFIG.phoneDisplay}
+                  </a>
+                </dd>
               </div>
-            </div>
+              <div className="py-3.5 flex items-baseline justify-between gap-4">
+                <dt className="text-[13.5px] text-[var(--ink-muted)]">Email</dt>
+                <dd>
+                  <a
+                    href={SITE_CONFIG.emailHref}
+                    className="font-medium text-[var(--ink-primary)] hover:text-[var(--accent-mocha-deep)] break-all t-surface"
+                  >
+                    {SITE_CONFIG.email}
+                  </a>
+                </dd>
+              </div>
+              <div className="py-3.5 flex items-baseline justify-between gap-4">
+                <dt className="text-[13.5px] text-[var(--ink-muted)]">Social</dt>
+                <dd>
+                  <SocialLinks className="justify-end font-medium text-[var(--ink-primary)]" />
+                </dd>
+              </div>
+              <div className="py-3.5 flex items-baseline justify-between gap-4">
+                <dt className="text-[13.5px] text-[var(--ink-muted)]">Office</dt>
+                <dd className="text-[var(--ink-secondary)]">Central Point, OR</dd>
+              </div>
+              <div className="py-3.5 flex items-baseline justify-between gap-4">
+                <dt className="text-[13.5px] text-[var(--ink-muted)]">Hours</dt>
+                <dd className="text-[var(--ink-secondary)]">{SITE_CONFIG.hours}</dd>
+              </div>
+            </dl>
           </div>
 
-          {/* Elevated Frosted-Glass Intake Card */}
-          <div className="lg:col-span-7">
-            <div className="glass-drawer rounded-[28px] p-6 sm:p-8 t-surface">
-              {submitted ? (
-                <div className="py-2">
-                  <p className="text-xs font-semibold text-[var(--accent-ink)]">
-                    Request received
-                  </p>
-                  <h3 className="mt-2 font-display font-bold text-[28px] leading-tight tracking-[-0.025em] text-[var(--ink-primary)]">
-                    Thanks, {submitted.ownerName}. Kris has your details.
+          {/* Right: Single Frosted Glass Intake Form */}
+          <div className="lg:col-span-7 glass-panel rounded-[28px] p-6 sm:p-9">
+            {submitted ? (
+              <div className="space-y-5">
+                <div className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#D4B483] text-[#0F0E0D]">
+                  <Check className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <div>
+                  <h3 className="font-display text-[2rem] font-medium leading-tight text-[var(--ink-primary)]">
+                    Request received, {submitted.ownerName}.
                   </h3>
-                  <p className="mt-2.5 text-[15px] leading-relaxed text-[var(--ink-secondary)]">
-                    We will reach out within one business day regarding{' '}
-                    <span className="font-semibold text-[var(--ink-primary)]">
-                      {submitted.businessName}
-                    </span>{' '}
-                    ({submitted.planLabel}). Want to connect sooner? Text or email your summary
-                    below.
+                  <p className="mt-2 text-[15px] leading-relaxed text-[var(--ink-secondary)]">
+                    {submitted.deliveredViaWeb3Forms
+                      ? 'Your note is on its way to Kris. Expect a direct reply within one business day.'
+                      : 'Saved locally — you can also text or call Kris directly at (541) 414-5546.'}
                   </p>
+                </div>
 
-                  <div className="mt-6 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4 text-[13.5px] text-[var(--ink-secondary)] space-y-1.5">
-                    <p>
-                      <span className="font-semibold text-[var(--ink-primary)]">Business:</span>{' '}
-                      {submitted.businessName}
-                    </p>
-                    <p>
-                      <span className="font-semibold text-[var(--ink-primary)]">Mobile phone:</span>{' '}
-                      <span className="font-mono-num">{submitted.phone}</span>
-                    </p>
-                    <p>
-                      <span className="font-semibold text-[var(--ink-primary)]">Interest:</span>{' '}
-                      {submitted.planLabel}
-                    </p>
-                    {submitted.notes && (
-                      <p>
-                        <span className="font-semibold text-[var(--ink-primary)]">Notes:</span>{' '}
-                        {submitted.notes}
+                <div className="border-t border-b border-[var(--border-hairline)] py-4 text-[14.5px] space-y-1.5 text-[var(--ink-secondary)]">
+                  <p>
+                    <strong className="text-[var(--ink-primary)]">Business:</strong>{' '}
+                    {submitted.businessName}
+                  </p>
+                  <p>
+                    <strong className="text-[var(--ink-primary)]">Topic:</strong>{' '}
+                    {submitted.inquiry}
+                  </p>
+                  <p>
+                    <strong className="text-[var(--ink-primary)]">Estimate:</strong>{' '}
+                    {submitted.planLabel}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-4">
+                  <button
+                    type="button"
+                    onClick={handleCopySummary}
+                    className="apple-glass-pill inline-flex h-10 items-center gap-2 rounded-full px-5 text-[13.5px] font-semibold text-[var(--ink-primary)] cursor-pointer"
+                  >
+                    <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{copied ? 'Copied summary' : 'Copy summary'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSubmitted(null)}
+                    className="text-[13.5px] font-medium text-[var(--accent-mocha)] hover:text-[var(--ink-primary)] cursor-pointer"
+                  >
+                    Send another note
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+                {attachedSelection && (
+                  <div className="flex items-start justify-between gap-3 border-b border-[var(--border-hairline)] pb-4 text-[14px]">
+                    <div>
+                      <p className="font-semibold text-[var(--accent-mocha-deep)]">
+                        Attached estimate
                       </p>
-                    )}
-                  </div>
-
-                  <div className="mt-6 flex flex-wrap gap-3">
-                    <a
-                      href={`sms:+15414145546?&body=${encodeURIComponent(buildSummaryText(submitted))}`}
-                      className="glass-sheen inline-flex items-center justify-center gap-2 rounded-full bg-[#A84E22] px-5 py-3 text-[14px] font-semibold text-white hover:bg-[#8C3F1B] t-surface"
-                    >
-                      <MessageSquare className="h-4 w-4" aria-hidden="true" />
-                      Text Kris now
-                    </a>
-                    <a
-                      href={`mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(`KCG Inquiry — ${submitted.businessName}`)}&body=${encodeURIComponent(buildSummaryText(submitted))}`}
-                      className="inline-flex items-center justify-center gap-2 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-3 text-[14px] font-semibold text-[var(--ink-primary)] hover:border-[var(--border-strong)] t-surface"
-                    >
-                      <Mail className="h-4 w-4" aria-hidden="true" />
-                      Email summary
-                    </a>
+                      <p className="mt-0.5 text-[var(--ink-primary)]">
+                        {attachedSelection.summaryLine}
+                      </p>
+                    </div>
                     <button
                       type="button"
-                      onClick={handleCopySummary}
-                      className="inline-flex items-center justify-center gap-2 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-4 py-3 text-[14px] font-semibold text-[var(--ink-primary)] hover:border-[var(--border-strong)] t-surface cursor-pointer"
+                      onClick={onDismissSelection}
+                      aria-label="Remove attached estimate"
+                      className="rounded-full p-1 text-[var(--ink-muted)] hover:text-[var(--ink-primary)] cursor-pointer"
                     >
-                      {copied ? (
-                        <Check className="h-4 w-4 text-[var(--accent-ink)]" aria-hidden="true" />
-                      ) : (
-                        <Copy className="h-4 w-4" aria-hidden="true" />
-                      )}
-                      {copied ? 'Copied' : 'Copy details'}
+                      <X className="h-4 w-4" aria-hidden="true" />
                     </button>
                   </div>
+                )}
 
-                  <div className="mt-6 pt-5 border-t border-[var(--border-hairline)]">
-                    <button
-                      type="button"
-                      onClick={handleReset}
-                      className="text-[13.5px] font-semibold text-[var(--ink-secondary)] underline underline-offset-4 hover:text-[var(--accent-ink)] t-surface cursor-pointer"
+                {/* Clean Native Select for the 5 Exact Intake Options (Zero Button-Wall Clutter) */}
+                <div>
+                  <label
+                    htmlFor="kcg-topic"
+                    className="block text-[13.5px] font-medium text-[var(--ink-secondary)] mb-1.5"
+                  >
+                    What would you like to explore?
+                  </label>
+                  <select
+                    id="kcg-topic"
+                    value={inquiry}
+                    onChange={(e) => setInquiry(e.target.value as IntakeOptionId)}
+                    className="apple-glass-input w-full rounded-xl px-3.5 py-3 text-[15px] cursor-pointer"
+                  >
+                    {INTAKE_OPTIONS.map((option) => (
+                      <option key={option} value={option}>
+                        {option}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="kcg-business"
+                      className="block text-[13.5px] font-medium text-[var(--ink-secondary)] mb-1.5"
                     >
-                      Send another request
-                    </button>
+                      Business name *
+                    </label>
+                    <input
+                      ref={businessInputRef}
+                      id="kcg-business"
+                      type="text"
+                      required
+                      value={businessName}
+                      onChange={(e) => setBusinessName(e.target.value)}
+                      placeholder="Cascade Valley Builders"
+                      className="apple-glass-input w-full rounded-xl px-3.5 py-2.5 text-[15px]"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="kcg-owner"
+                      className="block text-[13.5px] font-medium text-[var(--ink-secondary)] mb-1.5"
+                    >
+                      Your name *
+                    </label>
+                    <input
+                      id="kcg-owner"
+                      type="text"
+                      required
+                      value={ownerName}
+                      onChange={(e) => setOwnerName(e.target.value)}
+                      placeholder="Jordan Miller"
+                      className="apple-glass-input w-full rounded-xl px-3.5 py-2.5 text-[15px]"
+                    />
                   </div>
                 </div>
-              ) : (
-                <form onSubmit={handleSubmit} noValidate>
-                  {/* Sliding Glass-Bubble Inquiry Switcher */}
-                  <div
-                    role="tablist"
-                    aria-label="Inquiry type"
-                    className="grid grid-cols-2 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-1"
-                  >
-                    {(
-                      [
-                        { id: 'demo' as const, label: 'Request live demo' },
-                        { id: 'audit' as const, label: 'Free 15-min audit' },
-                      ] as const
-                    ).map((tab) => {
-                      const isSelected = inquiry === tab.id;
-                      return (
-                        <button
-                          key={tab.id}
-                          type="button"
-                          role="tab"
-                          aria-selected={isSelected}
-                          onClick={() => setInquiry(tab.id)}
-                          className={`relative rounded-full py-2.5 px-3 text-[13.5px] font-semibold t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C25E2C] ${
-                            isSelected
-                              ? 'text-[var(--btn-contrast-text)]'
-                              : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-                          }`}
-                        >
-                          {isSelected && (
-                            <motion.span
-                              layoutId="contact-tab-bubble"
-                              transition={BUBBLE_SPRING}
-                              aria-hidden="true"
-                              className="absolute inset-0 rounded-full bg-[var(--btn-contrast-bg)] shadow-[0_8px_20px_-10px_rgba(24,24,27,0.45)]"
-                            />
-                          )}
-                          <span className="relative z-10">{tab.label}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
 
-                  {/* Dismissible Attached Plan Summary */}
-                  {attachedSelection && (
-                    <div className="mt-5 flex items-start justify-between gap-3 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-4 py-3">
-                      <div className="text-[13px] leading-snug">
-                        <span className="font-semibold text-[var(--accent-ink)] block text-xs">
-                          Attached Plan
-                        </span>
-                        <span className="font-medium text-[var(--ink-primary)]">
-                          {attachedSelection.summaryLine}
-                        </span>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={onDismissSelection}
-                        aria-label="Remove attached plan"
-                        className="p-1 rounded-full text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] t-surface cursor-pointer"
-                      >
-                        <X className="h-4 w-4" aria-hidden="true" />
-                      </button>
-                    </div>
-                  )}
-
-                  <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label
-                        htmlFor="contact-business"
-                        className="block text-[13px] font-semibold text-[var(--ink-primary)] mb-1.5"
-                      >
-                        Business name <span className="text-[var(--accent-ink)]">*</span>
-                      </label>
-                      <input
-                        ref={businessInputRef}
-                        id="contact-business"
-                        name="businessName"
-                        type="text"
-                        required
-                        value={businessName}
-                        onChange={(e) => setBusinessName(e.target.value)}
-                        placeholder="e.g. Rogue Valley Plumbing"
-                        className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-[15px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[#C25E2C] focus:outline-none focus:ring-2 focus:ring-[#C25E2C]/20 t-surface"
-                      />
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="contact-owner"
-                        className="block text-[13px] font-semibold text-[var(--ink-primary)] mb-1.5"
-                      >
-                        Your name <span className="text-[var(--accent-ink)]">*</span>
-                      </label>
-                      <input
-                        id="contact-owner"
-                        name="ownerName"
-                        type="text"
-                        required
-                        value={ownerName}
-                        onChange={(e) => setOwnerName(e.target.value)}
-                        placeholder="First & last name"
-                        className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-[15px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[#C25E2C] focus:outline-none focus:ring-2 focus:ring-[#C25E2C]/20 t-surface"
-                      />
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="contact-phone"
-                        className="block text-[13px] font-semibold text-[var(--ink-primary)] mb-1.5"
-                      >
-                        Mobile phone <span className="text-[var(--accent-ink)]">*</span>
-                      </label>
-                      <input
-                        id="contact-phone"
-                        name="phone"
-                        type="tel"
-                        required
-                        value={phone}
-                        onChange={(e) => setPhone(formatPhoneInput(e.target.value))}
-                        placeholder="(541) 555-0199"
-                        className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-[15px] text-[var(--ink-primary)] font-mono-num placeholder:font-sans placeholder:text-[var(--ink-muted)] focus:border-[#C25E2C] focus:outline-none focus:ring-2 focus:ring-[#C25E2C]/20 t-surface"
-                      />
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="contact-email"
-                        className="block text-[13px] font-semibold text-[var(--ink-primary)] mb-1.5"
-                      >
-                        Email <span className="text-[var(--ink-muted)] font-normal">(optional)</span>
-                      </label>
-                      <input
-                        id="contact-email"
-                        name="email"
-                        type="email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="you@yourbusiness.com"
-                        className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-[15px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[#C25E2C] focus:outline-none focus:ring-2 focus:ring-[#C25E2C]/20 t-surface"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="mt-4">
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
                     <label
-                      htmlFor="contact-notes"
-                      className="block text-[13px] font-semibold text-[var(--ink-primary)] mb-1.5"
+                      htmlFor="kcg-phone"
+                      className="block text-[13.5px] font-medium text-[var(--ink-secondary)] mb-1.5"
                     >
-                      Notes{' '}
-                      <span className="text-[var(--ink-muted)] font-normal">(optional)</span>
+                      Phone / cell *
                     </label>
-                    <textarea
-                      id="contact-notes"
-                      name="notes"
-                      rows={3}
-                      value={notes}
-                      onChange={(e) => setNotes(e.target.value)}
-                      placeholder="Current website URL, services to highlight, or AI training goals..."
-                      className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-[15px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[#C25E2C] focus:outline-none focus:ring-2 focus:ring-[#C25E2C]/20 t-surface resize-y"
-                    />
-                  </div>
-
-                  {/* Optional A2P 10DLC / TCPA SMS Consent */}
-                  <div className="mt-4 flex items-start gap-2.5">
                     <input
-                      id="contact-sms-consent"
-                      type="checkbox"
-                      checked={smsConsent}
-                      onChange={(e) => setSmsConsent(e.target.checked)}
-                      className="mt-1 h-4 w-4 rounded border-[var(--border-hairline)] accent-[#C25E2C] focus:ring-2 focus:ring-[#C25E2C]"
+                      id="kcg-phone"
+                      type="tel"
+                      required
+                      value={phone}
+                      onChange={(e) => setPhone(formatPhoneInput(e.target.value))}
+                      placeholder="(541) 555-0192"
+                      className="apple-glass-input w-full rounded-xl px-3.5 py-2.5 text-[15px] tabular"
                     />
+                  </div>
+
+                  <div>
                     <label
-                      htmlFor="contact-sms-consent"
-                      className="text-[12.5px] leading-relaxed text-[var(--ink-secondary)]"
+                      htmlFor="kcg-email"
+                      className="block text-[13.5px] font-medium text-[var(--ink-secondary)] mb-1.5"
                     >
-                      I agree to receive text messages from KCG Consulting regarding my inquiry
-                      (optional). Msg &amp; data rates may apply. Reply STOP to opt out or HELP for
-                      help. Mobile numbers and SMS consent are never shared with third parties for
-                      marketing. View{' '}
-                      <button
-                        type="button"
-                        onClick={() => onOpenLegal('privacy')}
-                        className="font-semibold text-[var(--ink-primary)] underline underline-offset-2 hover:text-[var(--accent-ink)] t-surface cursor-pointer"
-                      >
-                        Privacy Policy
-                      </button>{' '}
-                      and{' '}
-                      <button
-                        type="button"
-                        onClick={() => onOpenLegal('terms')}
-                        className="font-semibold text-[var(--ink-primary)] underline underline-offset-2 hover:text-[var(--accent-ink)] t-surface cursor-pointer"
-                      >
-                        Terms
-                      </button>
-                      .
+                      Email (optional)
                     </label>
+                    <input
+                      id="kcg-email"
+                      type="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="you@yourbusiness.com"
+                      className="apple-glass-input w-full rounded-xl px-3.5 py-2.5 text-[15px]"
+                    />
                   </div>
+                </div>
 
-                  {formError && (
-                    <p
-                      role="alert"
-                      className="mt-4 rounded-xl border border-[#C25E2C]/45 bg-[#C25E2C]/10 px-3.5 py-2.5 text-[13.5px] font-medium text-[var(--accent-ink)]"
-                    >
-                      {formError}
-                    </p>
-                  )}
+                <div>
+                  <label
+                    htmlFor="kcg-notes"
+                    className="block text-[13.5px] font-medium text-[var(--ink-secondary)] mb-1.5"
+                  >
+                    Biggest daily bottleneck or active team size (optional)
+                  </label>
+                  <textarea
+                    id="kcg-notes"
+                    rows={3}
+                    value={notes}
+                    onChange={(e) => setNotes(e.target.value)}
+                    placeholder="e.g., 5 office/sales seats — we want faster quote follow-ups and cleaner client folders."
+                    className="apple-glass-input w-full rounded-xl px-3.5 py-2.5 text-[15px] resize-y"
+                  />
+                </div>
 
-                  <div className="mt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                    <motion.button
-                      type="submit"
-                      disabled={submitting}
-                      whileHover={prefersReduced ? undefined : { y: -1, scale: 1.02 }}
-                      whileTap={prefersReduced ? undefined : { scale: 0.985 }}
-                      transition={LIFT_SPRING}
-                      className="glass-sheen inline-flex items-center justify-center gap-2 rounded-full bg-[#A84E22] px-7 py-3.5 text-[14.5px] font-semibold text-white hover:bg-[#8C3F1B] disabled:opacity-60 t-surface shadow-[0_14px_32px_-14px_rgba(168,78,34,0.62)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C25E2C]"
+                <label className="flex items-start gap-2.5 text-[13px] leading-relaxed text-[var(--ink-secondary)] cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={smsConsent}
+                    onChange={(e) => setSmsConsent(e.target.checked)}
+                    className="kcg-check mt-1"
+                  />
+                  <span>
+                    Okay to text me about my Discovery Coffee or inquiry (only 8:30 AM–7:30 PM
+                    PT, inside the hours Oregon HB 3865 allows). Msg &amp; data rates may apply. Reply STOP to
+                    opt out. View{' '}
+                    <button
+                      type="button"
+                      onClick={() => onOpenLegal('privacy')}
+                      className="underline hover:text-[var(--ink-primary)] cursor-pointer"
                     >
-                      {submitting
-                        ? 'Sending request...'
-                        : inquiry === 'audit'
-                          ? 'Book Free 15-Min Audit'
-                          : 'Request Live Demo'}
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </motion.button>
-                    <p className="text-[12.5px] text-[var(--ink-muted)]">
-                      Replies within 1 business day · No obligation
-                    </p>
-                  </div>
-                </form>
-              )}
-            </div>
+                      Privacy Policy
+                    </button>{' '}
+                    and{' '}
+                    <button
+                      type="button"
+                      onClick={() => onOpenLegal('terms')}
+                      className="underline hover:text-[var(--ink-primary)] cursor-pointer"
+                    >
+                      Terms
+                    </button>
+                    .
+                  </span>
+                </label>
+
+                {formError && (
+                  <p
+                    role="alert"
+                    className="rounded-xl border border-[rgba(140,114,96,0.45)] bg-[rgba(140,114,96,0.12)] px-4 py-2.5 text-[13.5px] font-medium text-[var(--ink-primary)]"
+                  >
+                    {formError}
+                  </p>
+                )}
+
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                  <motion.button
+                    type="submit"
+                    disabled={submitting}
+                    whileHover={prefersReduced ? undefined : { y: -2 }}
+                    whileTap={prefersReduced ? undefined : { y: 0 }}
+                    transition={LIFT_SPRING}
+                    className="glass-sheen inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#D4B483] px-5 sm:px-7 text-[14px] sm:text-[14.5px] whitespace-nowrap font-semibold text-[#0F0E0D] hover:bg-[#E3C79A] disabled:opacity-60 cursor-pointer t-surface"
+                  >
+                    <span>{submitting ? 'Sending...' : SITE_CONFIG.primaryCta}</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </motion.button>
+                  <span className="text-[13px] text-[var(--ink-muted)]">
+                    No pitch · Replies within 1 business day
+                  </span>
+                </div>
+              </form>
+            )}
           </div>
         </div>
       </div>

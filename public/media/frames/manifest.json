@@ -1,0 +1,24 @@
+{
+  "obsidian-strata": {
+    "count": 120,
+    "width": 3840,
+    "height": 2160,
+    "ext": "webp",
+    "pad": 4,
+    "startIndex": 1,
+    "fps": 24,
+    "poster": "obsidian-strata-poster.webp",
+    "previewMp4": null
+  },
+  "frosted-monolith": {
+    "count": 120,
+    "width": 3840,
+    "height": 2160,
+    "ext": "webp",
+    "pad": 4,
+    "startIndex": 1,
+    "fps": 24,
+    "poster": "frosted-monolith-poster.webp",
+    "previewMp4": null
+  }
+}

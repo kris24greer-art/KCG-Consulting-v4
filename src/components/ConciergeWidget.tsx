@@ -24,7 +24,7 @@ const INITIAL_MESSAGES: ChatMessage[] = [
   {
     id: 'welcome',
     role: 'assistant',
-    text: 'Hi! Ask anything about our website plans, Founding Local Partner rates, Instant Lead Reply, Operations Autopilot, or AI Team Training.',
+    text: 'Hi! Ask anything about our $295 Core-Team Pilot, per-seat AI implementation & team training, optional Growth Multipliers, Founding Partner All-In Bundle, or data privacy.',
   },
 ];
 
@@ -33,6 +33,7 @@ export function ConciergeWidget({ onJumpToContact }: ConciergeWidgetProps) {
   const [messages, setMessages] = useState<ChatMessage[]>(INITIAL_MESSAGES);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
+  const [compact, setCompact] = useState(false);
   const prefersReduced = useReducedMotion();
 
   const listRef = useRef<HTMLDivElement>(null);
@@ -61,6 +62,19 @@ export function ConciergeWidget({ onJumpToContact }: ConciergeWidgetProps) {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [open]);
+
+  // On phones the label folds away while reading down the page, so it never covers copy
+  useEffect(() => {
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - lastY) < 12) return;
+      setCompact(y > lastY && y > 240);
+      lastY = y;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const handleToggle = () => {
     setOpen((prev) => {
@@ -159,12 +173,12 @@ export function ConciergeWidget({ onJumpToContact }: ConciergeWidgetProps) {
             className="glass-drawer mb-3 w-[min(390px,calc(100vw-2rem))] rounded-[24px] overflow-hidden flex flex-col origin-bottom-right"
           >
             {/* Header */}
-            <div className="flex items-center justify-between gap-3 bg-[#18181B]/95 px-5 py-4 text-[#F8F6F1] border-b border-white/10">
+            <div className="flex items-center justify-between gap-3 bg-[#161413]/92 px-5 py-4 text-[#F0ECE6] border-b border-white/10">
               <div>
                 <p className="font-display font-bold text-[16px] leading-tight tracking-[-0.02em]">
                   Ask KCG Consulting
                 </p>
-                <p className="text-[12px] text-[#F8F6F1]/75 mt-0.5">
+                <p className="text-[12px] text-[#EAE5DF] mt-0.5">
                   Websites, automation &amp; AI training
                 </p>
               </div>
@@ -172,7 +186,7 @@ export function ConciergeWidget({ onJumpToContact }: ConciergeWidgetProps) {
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close Ask KCG chat"
-                className="rounded-full p-1.5 text-[#F8F6F1]/75 hover:bg-white/10 hover:text-[#F8F6F1] transition-colors cursor-pointer"
+                className="rounded-full p-1.5 text-[#EAE5DF] hover:bg-white/10 hover:text-[#F0ECE6] transition-colors cursor-pointer"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -215,7 +229,7 @@ export function ConciergeWidget({ onJumpToContact }: ConciergeWidgetProps) {
                       key={prompt}
                       type="button"
                       onClick={() => void sendPrompt(prompt)}
-                      className="text-left rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)]/90 px-3.5 py-2 text-[12.5px] font-medium text-[var(--ink-primary)] hover:border-[#C25E2C] hover:text-[var(--accent-ink)] t-surface cursor-pointer"
+                      className="text-left rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)]/90 px-3.5 py-2 text-[12.5px] font-medium text-[var(--ink-primary)] hover:border-[#1E1B18] hover:text-[var(--accent-ink)] t-surface cursor-pointer"
                     >
                       {prompt}
                     </button>
@@ -252,13 +266,13 @@ export function ConciergeWidget({ onJumpToContact }: ConciergeWidgetProps) {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask about plans, AI training, or timing..."
-                className="flex-1 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-4 py-2 text-[13.5px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:bg-[var(--bg-surface)] focus:border-[#C25E2C] focus:outline-none"
+                className="apple-glass-input flex-1 rounded-full px-4 py-2 text-[13.5px]"
               />
               <button
                 type="submit"
                 disabled={!input.trim() || loading}
                 aria-label="Send message"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#A84E22] text-white hover:bg-[#8C3F1B] disabled:opacity-45 t-surface cursor-pointer"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#D4B483] text-[#0F0E0D] hover:bg-[#E3C79A] disabled:opacity-45 t-surface cursor-pointer"
               >
                 <Send className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -276,10 +290,16 @@ export function ConciergeWidget({ onJumpToContact }: ConciergeWidgetProps) {
         whileHover={prefersReduced ? undefined : { y: -2, scale: 1.03 }}
         whileTap={prefersReduced ? undefined : { scale: 0.97 }}
         transition={LIFT_SPRING}
-        className="group glass-nav glass-sheen inline-flex items-center gap-2 rounded-full px-4 py-3 text-[13.5px] font-semibold text-[var(--ink-primary)] hover:border-[#A84E22] hover:bg-[#A84E22] hover:text-white t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C25E2C]"
+        className="group glass-nav glass-sheen inline-flex items-center gap-2 rounded-full px-4 py-3 text-[13.5px] font-semibold text-[var(--ink-primary)] hover:border-[#1E1B18] hover:bg-[#D4B483] hover:text-[#0F0E0D] t-surface cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E1B18]"
       >
-        <MessageSquare className="h-4 w-4 text-[var(--accent-ink)] group-hover:text-white" aria-hidden="true" />
-        <span>Ask KCG</span>
+        <MessageSquare className="h-4 w-4 text-[var(--accent-ink)] group-hover:text-[#0F0E0D]" aria-hidden="true" />
+        <span
+          className={`overflow-hidden whitespace-nowrap transition-[max-width,opacity,margin] duration-300 sm:max-w-24 sm:opacity-100 sm:ml-0 ${
+            compact ? 'max-w-0 opacity-0 -ml-2' : 'max-w-24 opacity-100'
+          }`}
+        >
+          Ask KCG
+        </span>
       </motion.button>
     </div>
   );

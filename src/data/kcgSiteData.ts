@@ -1,13 +1,20 @@
-export type CoreTierId = 'tier1' | 'tier2';
-export type PricingPathId = 'websites' | 'ai-training';
 export type LegalTab = 'privacy' | 'terms';
 export type ThemeMode = 'light' | 'dark';
 
+export type IntakeOptionId =
+  | 'Core-Team Pilot ($295)'
+  | 'Core AI Team Training'
+  | 'Founding All-In Bundle'
+  | 'Website/Social Multiplier'
+  | 'General Question';
+
 export interface PlanSelection {
-  mode: 'core' | 'overhaul' | 'ai-training';
+  mode: 'pilot' | 'core' | 'founding-bundle' | 'multiplier';
+  intakeOption: IntakeOptionId;
   label: string;
   summaryLine: string;
-  contract6MoValue: number;
+  estimatedUpfront: number;
+  estimatedMonthly: number;
 }
 
 export interface AgentPrefill {
@@ -25,59 +32,36 @@ export interface LeadRecord {
   phone: string;
   email?: string;
   planLabel: string;
-  inquiry: 'demo' | 'audit';
+  inquiry: IntakeOptionId;
   notes?: string;
   stage: string;
-  contractValue6Mo: number;
+  estimatedValue: number;
   submittedAt: string;
 }
 
-export interface CoreTierConfig {
-  id: CoreTierId;
-  tag: string;
+export interface WorkflowItem {
+  id: string;
+  title: string;
+  detail: string;
+  outcome: string;
+}
+
+export interface HowItWorksStep {
+  number: string;
+  title: string;
+  subtitle: string;
+  detail: string;
+  footnote?: string;
+}
+
+export interface GrowthMultiplier {
+  id: 'websiteHub' | 'socialReviews';
   name: string;
-  shortName: string;
-  standardSetup: number;
-  foundingSetup: number;
+  setupFee: number;
   monthlyRate: number;
-  tagline: string;
+  summary: string;
   highlights: string[];
-}
-
-export interface AiTrainingTier {
-  id: 'small' | 'growing' | 'enterprise';
-  teamSize: string;
-  name: string;
-  sprintPrice: number;
-  sprintLabel: string;
-  monthlyPrice: number;
-  monthlyLabel: string;
-  isCustomStart?: boolean;
-  recommended?: boolean;
-  sprintDetails: string;
-  advisoryHighlights: string[];
-  ctaLabel: string;
-}
-
-export interface BeforeAfterCase {
-  id: string;
-  title: string;
-  beforeSrc: string;
-  afterSrc: string;
-  beforeAlt: string;
-  afterAlt: string;
-  caption: string;
-}
-
-export interface LiveDemoBuild {
-  id: string;
-  niche: string;
-  title: string;
-  tier: 'Tier 1 Essential' | 'Tier 2 Growth' | 'Tier 3 Authority';
-  description: string;
-  url: string;
-  imageSrc: string;
-  imageAlt: string;
+  scaleNote: string;
 }
 
 export interface FaqItem {
@@ -89,13 +73,24 @@ export const SITE_CONFIG = {
   name: 'KCG Consulting',
   founder: 'Kris Greer',
   city: 'Central Point',
-  region: 'Southern Oregon',
+  region: 'Online anywhere, in person in Southern Oregon',
+  url: 'https://kcgconsultingor.com',
+  handle: '@kcgconsultingor',
+  /** Add a network here once its public address is confirmed; it then shows in the footer and contact list. */
+  socialLinks: [
+    { label: 'X', href: 'https://x.com/KCGConsultingOR' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/company/kcgconsultingor' },
+  ],
+  /** The overview film stays off the page until it is rendered and playable. */
+  overviewFilmReady: false as boolean,
   phoneDisplay: '(541) 414-5546',
   phoneHref: 'tel:+15414145546',
   email: 'Kris@kcgconsultingor.com',
   emailHref: 'mailto:Kris@kcgconsultingor.com',
   hours: 'Mon to Fri · 8:30 AM to 6:00 PM PT',
-  heroImageSrc: '/src/assets/images/hero_warm_editorial_studio_1797500513163.jpg',
+  primaryCta: 'Book a Free 30-Min Discovery Coffee',
+  closingQuote:
+    'Skipping AI right now is like holding onto a flip phone. It still makes calls — a smartphone just plays in a whole different league.',
   founderPhotoSrc: '/images/kris-greer.webp',
   aiFieldGuideUrl: 'https://ai-field-guide.kris24greer.workers.dev',
   aboutAgentUrl: 'https://about-the-agent.kris24greer.workers.dev',
@@ -108,296 +103,226 @@ export const SITE_CONFIG = {
   ownerPinHash: 'b70d3bff6ce366586c72175e5e5751994ea77860fba57ce9841961b4ce3c5ef8',
   foundingSpotsTotal: 5,
   foundingSpotsOpen: 5,
-  initialCommitmentMonths: 6,
+  referralCreditAmount: 100,
+  referralCreditCopy:
+    'Refer a business owner who books and pays for a $295 Pilot within 30 days and receive $100 off your next KCG monthly invoice.',
 } as const;
 
-export const CONCIERGE_KNOWLEDGE_BASE = `
-Business: KCG Consulting (Founder: Kris Greer, Central Point / Southern Oregon). Phone/Text: (541) 414-5546. Email: Kris@kcgconsultingor.com. Hours: Mon to Fri, 8:30 AM to 6:00 PM PT.
-Founding Local Partner Offer: 5 shared spots total across website tiers (Save $800 on Tier 1 or $1,000 on Tier 2 & Tier 3 setup).
-Path 1 — Websites & Connected Automation (Done-For-You):
-- Tier 1 — Essential Website: $1,295 standard setup -> $495 Founding Setup (Save $800) | $149/mo. Mobile-fast custom starter site, managed hosting/SSL/security, uptime monitoring, clean quote intake to inbox, up to 30 min/mo of minor text/photo swaps, Monthly Performance Recap.
-- Tier 2 — Growth & Lead-Capture (Most Popular / Recommended): $1,995 standard setup -> $995 Founding Setup (Save $1,000) | $349/mo. Everything in Tier 1 + conversion-focused multi-section site, quote/booking intake, Instant Lead Reply (automatic 60-sec missed-call & web-form SMS/email reply + 1–2 polite quote nudges), Google Business Profile care, automated 1-tap Google review workflow, Monthly Performance Recap.
-- Tier 3 — Full Local Authority (Custom): From $3,995 standard setup -> From $2,995 Founding Setup (Save $1,000) | From $895/mo. Multi-location or high-volume build, Operations Autopilot included, custom SOP/pricing AI assistants, local SEO campaigns, live KPI dashboards, priority support.
-- Optional Add-On for Tier 1 or Tier 2: Operations Autopilot (+$500 setup · +$149/mo). Full visual deal pipeline (New -> Quoted -> Booked -> Won), unified two-way SMS/email inbox, call/task reminders, dormant quote revival, lead-source tracking (voice bots OFF by default). Example: Tier 2 + Operations Autopilot = $1,495 Founding setup + $498/mo.
-Path 2 — AI Team Training & Monthly Advisory (Works With Any Existing Website):
-- Requires a paid business AI plan ($20–$200/mo paid directly to Google, OpenAI, Anthropic, or Microsoft so company data stays private).
-- Small Team (1–5 people): $750 1-Week AI Launch Sprint (3 live sessions across 5 days + Company Prompt Playbook) + $199/mo Monthly AI Advisory.
-- Growing Team (6–15 people): $1,495 1-Week Launch Sprint + $349/mo Monthly AI Advisory.
-- Larger / Multi-Location (16+ people): Custom from $2,495 Launch Sprint + from $595/mo.
-- Active Website Client Perk: Active Tier 2 or Tier 3 Website clients get $250 off the 1-Week AI Launch Sprint and Small Team Monthly Advisory for $149/mo.
-- Interactive AI Field Guide: https://ai-field-guide.kris24greer.workers.dev
-Terms & Ownership: 100% domain & brand ownership Day 1 (optional $1,750 static code buyout after Month 6, $0 after 24 months). Simple 6-month initial term on core plans, then month-to-month with 30-day notice. No daytime voice robots. Typical launch is 5 to 7 business days (A2P 10DLC SMS registration clears in 5–14 business days).
-`.trim();
-
-export interface NavLinkItem {
-  href: string;
-  label: string;
-  external?: boolean;
-}
-
-export const NAV_LINKS: readonly NavLinkItem[] = [
-  { href: '#capabilities', label: 'Capabilities' },
-  { href: '#work', label: 'Work' },
-  { href: '#pricing', label: 'Pricing' },
-  { href: SITE_CONFIG.aiFieldGuideUrl, label: 'AI Guide', external: true },
-  { href: '#about', label: 'About' },
+export const INTAKE_OPTIONS: readonly IntakeOptionId[] = [
+  'Core-Team Pilot ($295)',
+  'Core AI Team Training',
+  'Founding All-In Bundle',
+  'Website/Social Multiplier',
+  'General Question',
 ];
 
+export const NAV_LINKS = [
+  { href: '#capabilities', label: 'Workflows' },
+  { href: '#pricing', label: 'Pricing' },
+  { href: '#work', label: 'Examples' },
+  { href: SITE_CONFIG.aiFieldGuideUrl, label: 'AI Guide', external: true },
+  { href: '#about', label: 'FAQ' },
+] as const;
+
 export const HERO_PROOF_ITEMS = [
-  { metric: 'Under 60s', label: 'Automatic missed-call text-back' },
-  { metric: '100%', label: 'Domain & brand ownership Day 1' },
-  { metric: '5 to 7 days', label: 'Average launch from kickoff' },
+  { metric: '$295 Pilot', label: '100% credited if you expand within 30 days' },
+  { metric: '100% Owned', label: 'Your accounts, domain, data, and brand stay yours' },
+  { metric: '2–20+ Seats', label: 'Hands-on training built for real teams' },
 ] as const;
 
-export const INSTANT_LEAD_STEPS = [
+export const HOW_IT_WORKS_STEPS: readonly HowItWorksStep[] = [
   {
-    time: '0:00',
-    title: 'Missed call on a job',
-    detail: 'Hands are full on-site or with a client—no voicemail black hole.',
+    number: '01',
+    title: 'Free 30-Min Discovery Coffee',
+    subtitle: 'Zero pitch · Practical audit',
+    detail:
+      'We sit down over coffee or a quick call to pinpoint your #1 workflow bottleneck and review the tools you already pay for.',
   },
   {
-    time: '0:15',
-    title: 'Auto text in your business name',
-    detail: 'A natural, local text checks in immediately so they stop calling competitors.',
+    number: '02',
+    title: 'Core-Team Pilot — $295 Flat',
+    subtitle: 'Up to 3 active seats · 100% credited',
+    detail:
+      'A 2–3 hour working session (online, or on-site in Southern Oregon) where we build your #1 workflow live and run a 90-minute team walkthrough. 100% credited toward your full build if you expand within 30 days.',
+    footnote:
+      'Backed by our conditional 30-Day Time-Saved Guarantee: complete the walkthrough, provide agreed access, and use the workflow for 14 days — if the agreed target is not met, we include a 7-day tune-up window before a full refund.',
   },
   {
-    time: '0:22',
-    title: 'Instant lead alert to your cell',
-    detail: 'Clean contact details and job summary arrive right on your phone.',
+    number: '03',
+    title: 'Scale Only When It Pays Off',
+    subtitle: 'Clean line items · Zero bloat',
+    detail:
+      'Once your team feels the hours coming back, add active seats or optional flat Growth Multipliers (Website Hub or Social & Reviews Engine) one clean line item at a time.',
   },
-  {
-    time: 'Post-job',
-    title: '1-tap Google review',
-    detail: 'Automated review request builds your 5-star local reputation after completion.',
-  },
-] as const;
+];
 
-export const CORE_TIERS: Record<CoreTierId, CoreTierConfig> = {
-  tier1: {
-    id: 'tier1',
-    tag: 'Tier 1',
-    name: 'Essential Website',
-    shortName: 'Tier 1: Essential Website',
-    standardSetup: 1295,
-    foundingSetup: 495,
+export const PRACTICAL_WORKFLOWS: readonly WorkflowItem[] = [
+  {
+    id: 'lead-followup',
+    title: 'Consistent sales lead follow-up & instant lead reply',
+    detail:
+      'New inquiries get a fast, natural reply in your business voice with polite follow-ups so good prospects stop slipping through the cracks.',
+    outcome: 'Faster response times without living in your inbox',
+  },
+  {
+    id: 'quote-requests',
+    title: 'Organizing & replying to quote requests',
+    detail:
+      'Turn messy emails, texts, and intake notes into clean, consistent estimate drafts your team reviews and sends in minutes.',
+    outcome: 'Quotes out the door the same day',
+  },
+  {
+    id: 'file-auditing',
+    title: 'Client file & folder auditing',
+    detail:
+      'Standardize scattered job folders, intake packets, and checklists so anyone in the office can find what is missing in seconds.',
+    outcome: 'Clean records without evening catch-up',
+  },
+  {
+    id: 'missed-call-textback',
+    title: 'Missed-call text-back (respecting texting hours)',
+    detail:
+      'When hands are full with a customer, an automatic text checks in right away during allowed texting hours (8:30 AM–7:30 PM PT, inside Oregon HB 3865 limits).',
+    outcome: 'Keep leads warm without daytime voice bots',
+  },
+  {
+    id: 'invoices-job-notes',
+    title: 'Invoice chasing & job notes',
+    detail:
+      'Turn quick voice memos or field notes into clean job summaries, handoff recaps, and polite payment reminders.',
+    outcome: 'Cash collected faster with less office friction',
+  },
+  {
+    id: 'google-reviews',
+    title: 'Automated Google reviews',
+    detail:
+      'Trigger a simple 1-tap review invite after completed jobs and draft thoughtful, human-approved owner replies automatically.',
+    outcome: 'Steady 5-star local proof every week',
+  },
+];
+
+export const CORE_ENGINE_PRICING = {
+  pilotFlat: 295,
+  pilotMaxSeats: 3,
+  buildPerSeat: 150,
+  monthlyPerSeat: 50,
+  seatExamples: [3, 5, 10, 20] as const,
+  activeSeatDefinition: 'Active AI users only (office, sales, front desk). Field or non-AI staff are never charged.',
+  monthlyIncludes: [
+    'Ongoing workflow monitoring & reliability checks',
+    'Prompt & workflow updates as AI tools evolve',
+    'New-hire refreshers so habits actually stick',
+    'Monthly check-ins with Kris to tune what saves the most time',
+  ],
+  clientAiLicenseNote:
+    'Paid business AI software (~$20–$30/user/mo paid directly to Google, OpenAI, or Anthropic) stays billed directly to you so company data remains private and never trains public consumer models.',
+} as const;
+
+export const GROWTH_MULTIPLIERS: Record<'websiteHub' | 'socialReviews', GrowthMultiplier> = {
+  websiteHub: {
+    id: 'websiteHub',
+    name: 'Website & Conversion Hub',
+    setupFee: 750,
     monthlyRate: 149,
-    tagline: 'A fast, trustworthy custom website kept secure and current every month.',
+    summary:
+      'A modern, mobile-fast SEO & AI-search-ready site plugged directly into your Core AI workflows — flat pricing with zero per-seat math.',
     highlights: [
-      'Mobile-fast custom starter site tailored to your trade or practice',
+      'Conversion-ready design connected to your Core lead & quote workflows',
       'Managed hosting, SSL security, and 24/7 uptime monitoring',
-      'Clean quote intake delivered straight to your inbox',
-      'Up to 30 min/mo of minor text or photo swaps',
-      'Monthly Performance Recap (uptime, visits, top clicks & notes)',
+      'Minor text/photo edits handled for you without touching code',
+      'Google Business Profile sync & clean local search structure',
     ],
+    scaleNote: 'Large multi-location custom builds from $1,500+ setup / $249/mo.',
   },
-  tier2: {
-    id: 'tier2',
-    tag: 'Tier 2 · Recommended',
-    name: 'Growth & Lead-Capture',
-    shortName: 'Tier 2: Growth & Lead-Capture',
-    standardSetup: 1995,
-    foundingSetup: 995,
-    monthlyRate: 349,
-    tagline: 'Built to turn local searches into booked jobs and 5-star reviews.',
+  socialReviews: {
+    id: 'socialReviews',
+    name: 'Social Content & Google Reviews Engine',
+    setupFee: 250,
+    monthlyRate: 299,
+    summary:
+      'Turn real job photos and quick field notes into steady local visibility — zero double-charged lead messaging.',
     highlights: [
-      'Everything in Tier 1, plus a conversion-focused multi-section site',
-      'Quote and booking intake tailored for fast local inquiries',
-      'Instant Lead Reply: automatic 60-sec missed-call & web-form SMS/email reply + 1–2 polite quote nudges*',
-      'Google Business Profile care & automated 1-tap Google review workflow',
-      'Monthly Performance Recap (uptime, visits, top clicks & notes)',
+      '2–3 local posts per week crafted from your real job photos & notes',
+      'Consistent Google Business Profile updates that signal local activity',
+      'Automated post-job Google review requests',
+      'Human-approved drafted replies to every incoming review',
     ],
+    scaleNote: 'Higher-cadence publishing available at $499/mo flat.',
   },
 };
 
-export const OPERATIONS_AUTOPILOT_ADDON = {
-  id: 'operationsAutopilot',
-  name: 'Operations Autopilot',
-  setupFee: 500,
-  monthlyRate: 149,
-  summary:
-    'Full visual deal pipeline (New → Quoted → Booked → Won), unified two-way SMS/email inbox, call/task reminders, dormant quote revival, and lead-source tracking (voice bots OFF by default).',
+export const FOUNDING_BUNDLE = {
+  spotsTotal: 5,
+  spotsOpen: 5,
+  setupWaiver: 1000,
+  monthlyDiscountRate: 0.15,
+  otherSizesNote:
+    'Other team sizes get the exact same Founding Partner deal: $1,000 in Website + Social setup waived and 15% off KCG monthly fees locked while active.',
+  example5Person: {
+    seats: 5,
+    upfrontStandard: 1750,
+    upfrontFounding: 750,
+    upfrontSavings: 1000,
+    afterPilotStandard: 1455,
+    afterPilotFounding: 455,
+    monthlyStandard: 698,
+    monthlyFounding: 593,
+    monthlySavings: 105,
+  },
 } as const;
 
-export const TIER3_OVERHAUL = {
-  tag: 'Tier 3 · Custom',
-  name: 'Full Local Authority',
-  standardSetupStart: 3995,
-  foundingSetupStart: 2995,
-  monthlyStart: 895,
-  tagline: 'For established multi-location or high-volume teams ready to lead their market.',
-  highlights: [
-    'Multi-location or high-volume custom website architecture',
-    'Operations Autopilot included out of the box',
-    'Custom SOP & pricing AI assistants built around your team',
-    'Ongoing local SEO campaigns & live KPI dashboards',
-    'Priority local support & Monthly Performance Recap',
-  ],
-  ctaLabel: 'Book Free 15-Min Audit',
-} as const;
-
-export const AI_TRAINING_TIERS: readonly AiTrainingTier[] = [
+export const FAQ_ITEMS: readonly FaqItem[] = [
   {
-    id: 'small',
-    teamSize: '1–5 people',
-    name: 'Small Team',
-    sprintPrice: 750,
-    sprintLabel: '$750',
-    monthlyPrice: 199,
-    monthlyLabel: '$199/mo',
-    sprintDetails: '1-Week AI Launch Sprint: 3 live sessions across 5 days + Company Prompt Playbook',
-    advisoryHighlights: [
-      'Monthly 1-hr whole-team Zoom session',
-      '1-page plain-English AI updates brief',
-      '1 new or tuned practical workflow per month',
-      '"Before You Buy" software veto power',
-    ],
-    ctaLabel: 'Choose Small Team',
+    question: 'What happens during the $295 Core-Team Pilot?',
+    answer:
+      'We spend 2–3 hours with up to 3 active seats (office, sales, or front desk), online or on-site in Southern Oregon, build your #1 headache workflow live inside your own business tools, and run a 90-minute team walkthrough. If you expand to a full Core Engine build within 30 days, 100% of the $295 is credited toward your build.',
   },
   {
-    id: 'growing',
-    teamSize: '6–15 people',
-    name: 'Growing Team',
-    sprintPrice: 1495,
-    sprintLabel: '$1,495',
-    monthlyPrice: 349,
-    monthlyLabel: '$349/mo',
-    recommended: true,
-    sprintDetails: '1-Week AI Launch Sprint: 3 tailored team sessions + role-based Prompt Playbook',
-    advisoryHighlights: [
-      'Monthly managers + AI champions Zoom with recording & recap',
-      '1-page plain-English AI updates brief',
-      '2 custom workflows built or tuned per month',
-      'Priority Q&A plus "Before You Buy" software veto',
-    ],
-    ctaLabel: 'Choose Growing Team',
+    question: 'How does the 30-Day Time-Saved Guarantee work?',
+    answer:
+      'Our guarantee is straightforward and fair: complete the 90-minute team walkthrough, provide agreed access to your tools, and use the built workflow for 14 days. If we miss the agreed time-saved target, we get a 7-day tune-up window to dial it in — and if it still falls short, we refund your $295 Pilot.',
   },
   {
-    id: 'enterprise',
-    teamSize: '16+ people',
-    name: 'Larger / Multi-Location',
-    sprintPrice: 2495,
-    sprintLabel: 'From $2,495',
-    monthlyPrice: 595,
-    monthlyLabel: 'From $595/mo',
-    isCustomStart: true,
-    sprintDetails: 'Custom 1-Week Launch Sprint scoped across departments & branches',
-    advisoryHighlights: [
-      'Department-level AI rollout & governance standards',
-      'Custom workflow & SOP assistant development',
-      'Leadership KPI reviews & vendor evaluation',
-      'Direct priority advisory channel with Kris',
-    ],
-    ctaLabel: 'Book Free 15-Min Audit',
+    question: 'Who counts as an "active seat" for Core Engine pricing?',
+    answer:
+      'Only the people actively using AI workflows — typically office staff, sales, estimators, or front desk ($150/seat one-time build & training + $50/seat/mo ongoing support). Field crews or staff who do not use AI tools are never billed as seats.',
+  },
+  {
+    question: 'How do you keep our company data private?',
+    answer:
+      'We never put sensitive business info into free consumer AI tools. Every team runs on client-owned paid business AI licenses (~$20–$30/user/mo paid directly to Google, OpenAI, or Anthropic) with training opt-out enabled, so your client files, quotes, and emails stay private and 100% under your control.',
+  },
+  {
+    question: 'Do we need a new website to start, and do we own everything?',
+    answer:
+      'No — Core AI workflows work with whatever website and tools you already have. Website & Conversion Hub ($750 + $149/mo) and Social Content & Google Reviews Engine ($250 + $299/mo) are completely optional flat Growth Multipliers you can bolt on later. You always own 100% of your accounts, domain, data, and brand.',
   },
 ];
 
-export const PRICING_GUARANTEES = [
-  {
-    title: '100% domain & brand ownership',
-    detail:
-      'Your domain, logo, and photos stay in your name from Day 1. Optional $1,750 static code buyout after Month 6, or $0 after 24 months.',
-  },
-  {
-    title: 'Simple 6-month initial term',
-    detail:
-      'Six-month initial term on core plans to cover custom build and onboarding, then month-to-month with 30-day written notice.',
-  },
-  {
-    title: 'No daytime voice robots',
-    detail:
-      'Natural local text-back and clean web intake backed by direct Southern Oregon support—never clunky phone trees.',
-  },
-] as const;
-
-export const BEFORE_AFTER_CASES: BeforeAfterCase[] = [
-  {
-    id: 'agency-redesign',
-    title: 'Independent insurance agency',
-    beforeSrc: '/assets/aistudio/1797368688990_3f861098.jpg',
-    afterSrc: '/images/ba-agency-after.webp',
-    beforeAlt: 'Dated legacy independent insurance agency website before KCG Consulting redesign',
-    afterAlt: 'Modern independent insurance agency website redesigned by KCG Consulting',
-    caption:
-      'From a cluttered legacy layout to clear carrier trust signals, rapid quote intake, and mobile-first clarity.',
-  },
-  {
-    id: 'auto-detail',
-    title: 'Auto detailing studio',
-    beforeSrc: '/images/ba-detail-before.webp',
-    afterSrc: '/images/ba-detail-after.webp',
-    beforeAlt: 'Dated desktop-only automotive detailing website before KCG Consulting redesign',
-    afterAlt: 'Modern KCG Consulting auto detailing studio website on desktop and mobile',
-    caption:
-      'From a pinch-to-zoom legacy template to an architectural storefront built to convert bay bookings.',
-  },
-];
-
-export const LIVE_DEMO_BUILDS: LiveDemoBuild[] = [
-  {
-    id: 'apex-motorworks',
-    niche: 'Visual craft studio',
-    title: 'Apex Motorworks',
-    tier: 'Tier 2 Growth',
-    description:
-      'Dark architectural layout, interactive coverage map, and a frictionless live quote flow.',
-    url: 'https://apex-auto-demo-site.kris24greer.workers.dev/',
-    imageSrc: '/images/demo-apex.webp',
-    imageAlt: 'Live preview of Apex Motorworks visual craft studio demo website',
-  },
-  {
-    id: 'alder-mercer-cpas',
-    niche: 'Advisory & CPA practice',
-    title: 'Alder & Mercer CPAs',
-    tier: 'Tier 2 Growth',
-    description:
-      'Calm editorial design, transparent fee schedules, and an interactive client vault.',
-    url: 'https://tax-demo.kris24greer.workers.dev/',
-    imageSrc: '/images/demo-tax.webp',
-    imageAlt: 'Live preview of Alder and Mercer CPAs advisory practice demo website',
-  },
-  {
-    id: 'cascade-valley-insurance',
-    niche: 'Independent agency',
-    title: 'Cascade Valley Insurance',
-    tier: 'Tier 2 Growth',
-    description:
-      'Multi-carrier build, policyholder portal, Oregon wildfire guide, and built-in AI concierge.',
-    url: '/demos/cascade-insurance/',
-    imageSrc: '/images/demo-agency.webp',
-    imageAlt: 'Live preview of Cascade Valley Insurance independent agency demo website',
-  },
-];
-
-export const FAQ_ITEMS: FaqItem[] = [
-  {
-    question: 'How fast does a new website go live?',
-    answer:
-      'Most Tier 1 and Tier 2 websites launch in 5–7 business days once we have your logo, photos, and business details. US carrier A2P 10DLC SMS registration for Tier 2 typically clears in 5–14 business days. Tier 3 builds roll out in planned phases.',
-  },
-  {
-    question: 'I already have a website. Will I lose my Google rankings?',
-    answer:
-      'No. We handle the domain cutover with clean 301 redirects, preserve your existing URL authority, and keep your Google Business Profile aligned so your local search history stays intact while mobile speed improves immediately.',
-  },
-  {
-    question: 'Can I start simple and add Operations Autopilot or AI Training later?',
-    answer:
-      'Yes. You can start with Tier 1 or Tier 2 today and plug in Operations Autopilot (+$500 setup · +$149/mo) or AI Team Training anytime. Active Tier 2 and Tier 3 Website clients also receive $250 off the 1-Week AI Launch Sprint and Small Team Monthly Advisory for $149/mo.',
-  },
-  {
-    question: 'Do I have to manage dashboards or write code?',
-    answer:
-      'Never. KCG is built for busy owners who do not want another piece of software to babysit. Text or call Kris with a new photo, updated hours, or a seasonal offer and it is handled inside your monthly plan.',
-  },
-  {
-    question: 'How do domain ownership, static code buyouts, and the 6-month term work?',
-    answer:
-      'Your domain name, logo, and photos stay 100% in your name from Day 1. Core website plans carry a straightforward 6-month initial term to cover custom build and launch, then move to month-to-month with 30 days written notice. If you ever want a portable static code copy of your site, buyout is $1,750 after Month 6—and $0 after 24 months.',
-  },
-];
+export const CONCIERGE_KNOWLEDGE_BASE = `
+Business: KCG Consulting (Founder: Kris Greer, Central Point, Oregon — works with small businesses anywhere online, and in person in Southern Oregon).
+Contact: Phone/Text (541) 414-5546 | Email Kris@kcgconsultingor.com | Web https://kcgconsultingor.com | @kcgconsultingor | Hours Mon to Fri, 8:30 AM to 6:00 PM PT.
+Core Positioning: Close the Dabbling-to-Workflow Gap — plain-English AI workflow implementation, team training, and Operational & Lead Flow Audits for small businesses (2–20+ active seats). Ownership: You own 100% of your accounts, domain, data, and brand. Paid business AI licenses (~$20–$30/user/mo paid directly to Google, OpenAI, or Anthropic) keep company data private.
+How It Works (3 Simple Steps):
+1) Free 30-Min Discovery Coffee — spot your #1 workflow headache and review the tools you already pay for.
+2) Core-Team Pilot — $295 flat upfront (up to 3 active seats): 2–3 hr working session (online, or on-site in Southern Oregon), #1 headache workflow built, 90-min team walkthrough, 100% credited toward your full build if you expand within 30 days. Backed by conditional 30-Day Time-Saved Guarantee (complete walkthrough, provide agreed access, use for 14 days; 7-day tune-up window before refund if agreed target isn't met).
+3) Scale Only When It Pays Off — add active seats or optional flat Growth Multipliers one clean line item at a time.
+Core Engine (AI Implementation & Team Training — active AI users only: office, sales, front desk):
+- One-Time Build & Training: $150 per active seat (3 = $450 | 5 = $750 | 10 = $1,500 | 20 = $3,000).
+- Monthly Support (Ongoing): $50 per active seat/mo (3 = $150/mo | 5 = $250/mo | 10 = $500/mo | 20 = $1,000/mo) — covers workflow monitoring, updates as AI tools evolve, new-hire refreshers, and monthly check-ins.
+Optional Flat Growth Multipliers (zero per-seat math):
+- Website & Conversion Hub: $750 one-time build + $149/mo flat (modern mobile-fast SEO/AI-search-ready site plugged into Core workflows, managed hosting/SSL/uptime, minor edits, Google Business Profile sync; large multi-location custom from $1,500+ / $249/mo).
+- Social Content & Google Reviews Engine: $250 one-time setup + $299/mo flat (2–3 posts/wk from job photos/notes + GBP updates + automated review requests & drafted replies; higher cadence $499/mo).
+Founding Partner — All-In Bundle (5 Spots Total):
+- $1,000 setup waived (Website $750 + Social $250 waived) + 15% off KCG monthly fees locked while active.
+- 5-Person Example: Upfront Standard $1,750 vs. Founding $750 (After $295 Pilot credit: Standard $1,455 vs. Founding $455 due). Monthly KCG Support: Standard $698/mo vs. Founding $593/mo (save $105/mo). Other team sizes get the exact same deal ($1,000 setup waived + 15% off monthly).
+Referral Credit: Refer a business owner who books and pays for a $295 Pilot within 30 days and receive $100 off your next KCG monthly invoice.
+Interactive AI Field Guide: https://ai-field-guide.kris24greer.workers.dev
+`.trim();
 
 export const CONCIERGE_STARTER_PROMPTS = [
-  'How does Instant Lead Reply work?',
-  'What is included in Operations Autopilot?',
-  'Tell me about AI Team Training & pricing',
+  'How does the $295 Core-Team Pilot work?',
+  'What does Core AI pricing look like for 5 seats?',
+  'Tell me about the Founding All-In Bundle',
+  'How do you keep our company data private?',
 ] as const;

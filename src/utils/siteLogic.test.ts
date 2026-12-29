@@ -1,23 +1,22 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  calculatePlanSelection,
+  calculateCoreBuildSelection,
   formatBusinessName,
   formatPhoneInput,
   getFallbackConciergeReply,
 } from './siteLogic';
 import {
-  AI_TRAINING_TIERS,
-  BEFORE_AFTER_CASES,
-  CORE_TIERS,
+  CORE_ENGINE_PRICING,
   FAQ_ITEMS,
+  FOUNDING_BUNDLE,
+  GROWTH_MULTIPLIERS,
   HERO_PROOF_ITEMS,
-  INSTANT_LEAD_STEPS,
-  LIVE_DEMO_BUILDS,
+  HOW_IT_WORKS_STEPS,
+  INTAKE_OPTIONS,
   NAV_LINKS,
-  OPERATIONS_AUTOPILOT_ADDON,
+  PRACTICAL_WORKFLOWS,
   SITE_CONFIG,
-  TIER3_OVERHAUL,
 } from '../data/kcgSiteData';
 
 test('formatPhoneInput formats partial and complete US phone numbers cleanly', () => {
@@ -27,34 +26,57 @@ test('formatPhoneInput formats partial and complete US phone numbers cleanly', (
   assert.equal(formatPhoneInput('(541) 555-0192 ext 99'), '(541) 555-0192');
 });
 
-test('calculatePlanSelection computes Tier 1 Essential Website Founding pricing and $800 savings accurately', () => {
-  const result = calculatePlanSelection('tier1', {
-    operationsAutopilot: false,
+test('calculateCoreBuildSelection computes per-seat Core Engine pricing accurately', () => {
+  const threeSeats = calculateCoreBuildSelection({
+    seats: 3,
+    includeWebsiteHub: false,
+    includeSocialReviews: false,
+    applyFoundingBundle: false,
+    applyPilotCredit: false,
   });
-  assert.equal(CORE_TIERS.tier1.standardSetup, 1295);
-  assert.equal(result.setupTotal, 495);
-  assert.equal(result.setupSavings, 800);
-  assert.equal(result.monthlyTotal, 149);
-  assert.equal(result.contract6MoValue, 495 + 149 * 6);
-  assert.equal(result.label, 'Tier 1: Essential Website');
+  assert.equal(threeSeats.coreBuild, 450);
+  assert.equal(threeSeats.coreMonthly, 150);
+  assert.equal(threeSeats.finalUpfront, 450);
+  assert.equal(threeSeats.finalMonthly, 150);
+
+  const tenSeats = calculateCoreBuildSelection({
+    seats: 10,
+    includeWebsiteHub: false,
+    includeSocialReviews: false,
+    applyFoundingBundle: false,
+    applyPilotCredit: true,
+  });
+  assert.equal(tenSeats.coreBuild, 1500);
+  assert.equal(tenSeats.coreMonthly, 500);
+  assert.equal(tenSeats.afterPilotDue, 1205);
 });
 
-test('calculatePlanSelection computes Tier 2 + Operations Autopilot = $1,495 Founding setup and $498/mo', () => {
-  const result = calculatePlanSelection('tier2', {
-    operationsAutopilot: true,
+test('calculateCoreBuildSelection matches locked 5-person Founding All-In Bundle math', () => {
+  const standard5 = calculateCoreBuildSelection({
+    seats: 5,
+    includeWebsiteHub: true,
+    includeSocialReviews: true,
+    applyFoundingBundle: false,
+    applyPilotCredit: true,
   });
-  assert.equal(CORE_TIERS.tier2.standardSetup, 1995);
-  assert.equal(result.setupTotal, 1495);
-  assert.equal(result.setupSavings, 1000);
-  assert.equal(result.monthlyTotal, 498);
-  assert.equal(result.contract6MoValue, 1495 + 498 * 6);
-  assert.equal(result.label, 'Tier 2: Growth & Lead-Capture + Operations Autopilot');
-  assert.equal(OPERATIONS_AUTOPILOT_ADDON.setupFee, 500);
-  assert.equal(OPERATIONS_AUTOPILOT_ADDON.monthlyRate, 149);
-  assert.equal(
-    TIER3_OVERHAUL.standardSetupStart - TIER3_OVERHAUL.foundingSetupStart,
-    1000,
-  );
+  assert.equal(standard5.standardUpfront, 1750);
+  assert.equal(standard5.afterPilotDue, 1455);
+  assert.equal(standard5.standardMonthly, 698);
+
+  const founding5 = calculateCoreBuildSelection({
+    seats: 5,
+    includeWebsiteHub: true,
+    includeSocialReviews: true,
+    applyFoundingBundle: true,
+    applyPilotCredit: true,
+  });
+  assert.equal(founding5.standardUpfront, 1750);
+  assert.equal(founding5.setupSavings, 1000);
+  assert.equal(founding5.finalUpfront, 750);
+  assert.equal(founding5.afterPilotDue, 455);
+  assert.equal(founding5.standardMonthly, 698);
+  assert.equal(founding5.finalMonthly, 593);
+  assert.equal(founding5.monthlySavings, 105);
 });
 
 test('formatBusinessName strips trailing dots and falls back cleanly', () => {
@@ -68,44 +90,47 @@ test('formatBusinessName strips trailing dots and falls back cleanly', () => {
   );
 });
 
-test('getFallbackConciergeReply handles AI training, founding pricing, launch, ownership, and Instant Lead Reply', () => {
+test('getFallbackConciergeReply handles Pilot, Core seats, Founding Bundle, Multipliers, and Privacy', () => {
   assert.match(
-    getFallbackConciergeReply('Tell me about AI Team Training'),
-    /\$750.*\$199\/mo/,
+    getFallbackConciergeReply('How does the $295 Core-Team Pilot work?'),
+    /\$295.*30-Day Time-Saved Guarantee/i,
   );
   assert.match(
-    getFallbackConciergeReply('Tell me about Founding Partner pricing and Operations Autopilot'),
-    /Operations Autopilot.*\$1,495/,
+    getFallbackConciergeReply('Tell me about the Founding All-In Bundle'),
+    /\$750.*\$455.*\$593\/mo/,
   );
   assert.match(
-    getFallbackConciergeReply('How fast can we launch live?'),
-    /5 to 7 business days/,
+    getFallbackConciergeReply('What does Core AI seat pricing cost?'),
+    /\$150.*\$50/,
   );
   assert.match(
-    getFallbackConciergeReply('Do I own my domain or buyout code?'),
-    /\$1,750.*\$0 after 24 months/,
+    getFallbackConciergeReply('How much is the Website Multiplier?'),
+    /\$750.*\$149\/mo/,
   );
   assert.match(
-    getFallbackConciergeReply('How does Instant Lead Reply work?'),
-    /Instant Lead Reply/i,
+    getFallbackConciergeReply('How do you keep our data private?'),
+    /\$20–\$30\/user\/mo/,
   );
   assert.match(getFallbackConciergeReply('Hello there'), /\(541\) 414-5546/);
 });
 
-test('flagship data integrity: nav links, hero metrics, 4 micro-steps, 3 fictional builds, AI training tiers, and 5 FAQs', () => {
+test('AI-first data integrity: nav, steps, workflows, locked rates, intake options, and FAQs', () => {
   assert.deepEqual(
     NAV_LINKS.map((l) => l.label),
-    ['Capabilities', 'Work', 'Pricing', 'AI Guide', 'About'],
+    ['Workflows', 'Pricing', 'Examples', 'AI Guide', 'FAQ'],
   );
   assert.equal(HERO_PROOF_ITEMS.length, 3);
-  assert.equal(INSTANT_LEAD_STEPS.length, 4);
-  assert.equal(BEFORE_AFTER_CASES.length, 2);
-  assert.equal(LIVE_DEMO_BUILDS.length, 3);
-  assert.deepEqual(
-    LIVE_DEMO_BUILDS.map((b) => b.title),
-    ['Apex Motorworks', 'Alder & Mercer CPAs', 'Cascade Valley Insurance'],
-  );
-  assert.equal(AI_TRAINING_TIERS.length, 3);
+  assert.equal(HOW_IT_WORKS_STEPS.length, 3);
+  assert.equal(PRACTICAL_WORKFLOWS.length, 6);
+  assert.equal(CORE_ENGINE_PRICING.pilotFlat, 295);
+  assert.equal(CORE_ENGINE_PRICING.buildPerSeat, 150);
+  assert.equal(CORE_ENGINE_PRICING.monthlyPerSeat, 50);
+  assert.equal(GROWTH_MULTIPLIERS.websiteHub.setupFee, 750);
+  assert.equal(GROWTH_MULTIPLIERS.websiteHub.monthlyRate, 149);
+  assert.equal(GROWTH_MULTIPLIERS.socialReviews.setupFee, 250);
+  assert.equal(GROWTH_MULTIPLIERS.socialReviews.monthlyRate, 299);
+  assert.equal(FOUNDING_BUNDLE.example5Person.monthlyFounding, 593);
+  assert.equal(INTAKE_OPTIONS.length, 5);
   assert.equal(FAQ_ITEMS.length, 5);
   assert.equal(
     SITE_CONFIG.aiFieldGuideUrl,

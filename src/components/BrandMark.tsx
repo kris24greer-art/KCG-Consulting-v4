@@ -1,57 +1,57 @@
+/**
+ * Swappable typographic wordmark slot for KCG Consulting.
+ * Warm Obsidian Dark Theme: #F0ECE6 warm ivory, #D4B483 brushed sand hairline, #9C9184 warm stone.
+ */
 interface BrandMarkProps {
   className?: string;
-  variant?: 'light' | 'dark';
+  variant?: 'dark' | 'light';
 }
 
-export function BrandMark({
-  className = 'h-8 w-8',
-  variant = 'light',
-}: BrandMarkProps) {
-  const isDark = variant === 'dark';
-  const strokePrimary = isDark ? '#F8F6F1' : '#18181B';
-  const frameClasses = isDark
-    ? 'border-white/15 bg-[#18181B]'
-    : 'border-[#E5E0D8] bg-[#FFFFFF]';
-
+export function BrandMark({ className = '' }: BrandMarkProps) {
   return (
-    <svg
-      viewBox="0 0 64 64"
-      fill="none"
-      aria-hidden="true"
-      className={`${className} shrink-0 rounded-md border ${frameClasses}`}
+    <span
+      className={`inline-flex items-center select-none ${className}`}
+      data-logo-slot="kcg-wordmark"
     >
-      {/* Interlocking geometric KCG monogram — balanced for 32px+ legibility */}
-      {/* K vertical stem & upper diagonal */}
-      <path
-        d="M11 18v28M11 32l11-14"
-        stroke={strokePrimary}
-        strokeWidth="3.5"
-        strokeLinecap="square"
-        strokeLinejoin="miter"
-      />
-      {/* Single Terracotta Copper #C25E2C accent stroke: K lower diagonal into crisp architectural rule */}
-      <path
-        d="M15.5 28.5L23.5 46H53"
-        stroke="#C25E2C"
-        strokeWidth="3.5"
-        strokeLinecap="square"
-        strokeLinejoin="miter"
-      />
-      {/* Clean geometric C */}
-      <path
-        d="M36 21.5a9.5 9.5 0 1 0 0 16"
-        stroke={strokePrimary}
-        strokeWidth="3.5"
-        strokeLinecap="square"
-      />
-      {/* Clean geometric G */}
-      <path
-        d="M52.5 21.5a9.5 9.5 0 1 0 0 16v-7.5h-6.5"
-        stroke={strokePrimary}
-        strokeWidth="3.5"
-        strokeLinecap="square"
-        strokeLinejoin="miter"
-      />
-    </svg>
+      <svg
+        viewBox="0 0 214 28"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="h-[23px] w-auto"
+        role="img"
+        aria-label="KCG Consulting"
+      >
+        <text
+          x="0"
+          y="21"
+          fill="#F0ECE6"
+          fontFamily="'Cormorant Garamond', Georgia, serif"
+          fontSize="23"
+          fontWeight="600"
+          letterSpacing="1.6"
+        >
+          KCG
+        </text>
+        <line
+          x1="60"
+          y1="6.5"
+          x2="60"
+          y2="21.5"
+          stroke="#D4B483"
+          strokeWidth="1.25"
+        />
+        <text
+          x="70"
+          y="18.2"
+          fill="#9C9184"
+          fontFamily="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif"
+          fontSize="10.5"
+          fontWeight="600"
+          letterSpacing="2.8"
+        >
+          CONSULTING
+        </text>
+      </svg>
+    </span>
   );
 }

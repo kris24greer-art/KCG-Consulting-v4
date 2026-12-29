@@ -1,3 +1,23 @@
 User-agent: *
 Allow: /
 Disallow: /owner-hub/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /owner-hub/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /owner-hub/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /owner-hub/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /owner-hub/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /owner-hub/

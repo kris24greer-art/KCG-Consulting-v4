@@ -1,204 +1,89 @@
 import { useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ChevronDown, Phone } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { FAQ_ITEMS, SITE_CONFIG } from '../data/kcgSiteData';
-import {
-  EditorialReveal,
-  HairlineDraw,
-  KCG_EASE,
-  SectionIndexHeader,
-} from './MotionPrimitives';
+import { EditorialReveal } from './MotionPrimitives';
 
 export function AboutFaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
-  const prefersReduced = useReducedMotion();
-
-  const toggleItem = (index: number) => {
-    setOpenIndex((prev) => (prev === index ? null : index));
-  };
 
   return (
     <section
       id="about"
-      className="bg-[var(--bg-surface)] border-b border-[var(--border-hairline)] py-20 sm:py-28 scroll-mt-20 t-surface"
+      className="relative lit-surface bg-[var(--bg-surface)] text-[var(--ink-primary)] border-b border-[var(--border-hairline)] py-20 sm:py-28"
     >
-      <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        {/* 05 · Who You Work With */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-          <div className="lg:col-span-5">
-            <motion.figure
-              initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.65, ease: KCG_EASE }}
-              className="rounded-[26px] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-2.5 shadow-[var(--card-shadow-sm)]"
-            >
-              <div className="aspect-[4/5] w-full overflow-hidden rounded-[20px] bg-[var(--bg-subtle)]">
-                <img
-                  src={SITE_CONFIG.founderPhotoSrc}
-                  alt={`${SITE_CONFIG.founder}, Founder of ${SITE_CONFIG.name} in ${SITE_CONFIG.city}, ${SITE_CONFIG.region}`}
-                  referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover object-[50%_14%]"
-                />
+      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+          {/* Left: Calm Editorial Portrait & Grounded Intro */}
+          <div className="lg:col-span-5 lg:sticky lg:top-28">
+            <div className="portrait-frame relative max-w-[340px] overflow-hidden rounded-[26px]">
+              <img
+                src={SITE_CONFIG.founderPhotoSrc}
+                alt="Kris Greer, Founder of KCG Consulting"
+                width={640}
+                height={896}
+                loading="lazy"
+                className="aspect-[4/5] w-full object-cover object-top"
+              />
+              <div className="absolute inset-x-0 bottom-0 bg-[linear-gradient(180deg,transparent,rgba(15,14,13,0.9)_62%)] px-6 pb-5 pt-20">
+                <h3 className="font-display text-[1.9rem] font-medium leading-tight text-[var(--ink-primary)]">
+                  {SITE_CONFIG.founder}
+                </h3>
+                <p className="text-[14px] text-[var(--ink-secondary)]">
+                  {SITE_CONFIG.name} · Central Point, OR
+                </p>
               </div>
-              <figcaption className="flex items-center justify-between gap-3 px-3 pt-3.5 pb-1.5 text-xs">
-                <span className="font-semibold text-[var(--ink-primary)]">
-                  {SITE_CONFIG.founder} · Founder
-                </span>
-                <span className="font-mono-num text-[var(--ink-muted)]">
-                  {SITE_CONFIG.city}, OR
-                </span>
-              </figcaption>
-            </motion.figure>
+            </div>
+
+            <p className="mt-6 max-w-[42ch] text-[15.5px] leading-[1.68] text-[var(--ink-secondary)]">
+              Hands-on implementation inside the tools you already use, clear guidance without the
+              buzzwords, and a real person who picks up when you call.
+            </p>
+
+            <p className="mt-5 pt-5 border-t border-[var(--border-hairline)] max-w-[42ch] text-[14.5px] text-[var(--ink-muted)]">
+              Online anywhere, in person in Southern Oregon. Teams of 2 to 20+ active seats. You own 100% of your
+              accounts, domain, data, and brand.
+            </p>
           </div>
 
+          {/* Right: Clean Architectural Hairline FAQ Ledger */}
           <div className="lg:col-span-7">
-            <SectionIndexHeader
-              index="05"
-              label="Who You Work With"
-              className="mb-4"
-            />
             <EditorialReveal>
               <h2 className="type-heading text-[var(--ink-primary)]">
-                One local partner. Handshake values. Plain talk.
+                Straight answers before we sit down for coffee.
               </h2>
             </EditorialReveal>
 
-            <div className="mt-6 space-y-4 text-[16px] leading-[1.72] text-[var(--ink-secondary)]">
-              <p>
-                Based in {SITE_CONFIG.city} in the heart of {SITE_CONFIG.region}, KCG Consulting
-                was built for local owners who want a website and lead system that earns its
-                keep—without agency retainers, bloated software bundles, or tech jargon.
-              </p>
-              <p>
-                You work directly with Kris from kickoff through every update. Need a new job
-                photo posted, seasonal hours adjusted, or a workflow tuned for your crew? Send a
-                quick text or call directly—instead of filing support tickets with an out-of-state
-                agency.
-              </p>
-            </div>
-
-            <div className="mt-8 pt-6 border-t border-[var(--border-hairline)] grid grid-cols-1 sm:grid-cols-3 gap-5">
-              <div>
-                <p className="font-display font-bold text-lg text-[var(--ink-primary)]">
-                  Local roots
-                </p>
-                <p className="mt-1 text-[13.5px] text-[var(--ink-secondary)]">
-                  {SITE_CONFIG.city} &amp; {SITE_CONFIG.region} trades, clinics, and offices.
-                </p>
-              </div>
-              <div>
-                <p className="font-display font-bold text-lg text-[var(--ink-primary)]">
-                  Direct line
-                </p>
-                <p className="mt-1 text-[13.5px] text-[var(--ink-secondary)]">
-                  Text or call Kris straight—zero ticket queues or call centers.
-                </p>
-              </div>
-              <div>
-                <p className="font-display font-bold text-lg text-[var(--ink-primary)]">
-                  Call or text
-                </p>
-                <a
-                  href={SITE_CONFIG.phoneHref}
-                  className="mt-1 inline-flex items-center gap-1.5 text-[13.5px] font-semibold font-mono-num text-[var(--accent-ink)] hover:underline"
-                >
-                  <Phone className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{SITE_CONFIG.phoneDisplay}</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* 06 · Common Questions (Hairline-Ruled Editorial Accordion) */}
-        <div id="faq" className="mt-20 pt-16 scroll-mt-24">
-          <HairlineDraw className="mb-14" />
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-            <div className="lg:col-span-4">
-              <SectionIndexHeader
-                index="06"
-                label="Common Questions"
-                className="mb-4"
-              />
-              <EditorialReveal>
-                <h2 className="type-heading text-[var(--ink-primary)]">
-                  Straight answers before we start.
-                </h2>
-              </EditorialReveal>
-              <p className="mt-3 type-sm text-[var(--ink-secondary)]">
-                Clear timelines, domain ownership, and what happens after launch—no fine-print
-                surprises.
-              </p>
-            </div>
-
-            <div className="lg:col-span-8">
-              <div className="border-t border-[var(--border-hairline)] divide-y divide-[var(--border-hairline)]">
-                {FAQ_ITEMS.map((item, idx) => {
-                  const isOpen = openIndex === idx;
-                  const panelId = `faq-panel-${idx}`;
-                  return (
-                    <div key={item.question} className="py-5">
-                      <button
-                        type="button"
-                        aria-expanded={isOpen}
-                        aria-controls={panelId}
-                        onClick={() => toggleItem(idx)}
-                        className="w-full flex items-start justify-between gap-4 text-left py-1 rounded-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C25E2C] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-surface)] group"
-                      >
-                        <div className="flex items-baseline gap-3.5">
-                          <span className="font-mono-num text-xs font-semibold text-[var(--accent-ink)] shrink-0">
-                            0{idx + 1}
-                          </span>
-                          <span className="text-[16px] sm:text-[17.5px] font-semibold leading-snug text-[var(--ink-primary)] group-hover:text-[var(--accent-ink)] t-surface">
-                            {item.question}
-                          </span>
-                        </div>
-                        <span
-                          className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border t-surface ${
-                            isOpen
-                              ? 'border-[var(--btn-contrast-bg)] bg-[var(--btn-contrast-bg)] text-[var(--btn-contrast-text)]'
-                              : 'border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] group-hover:border-[var(--border-strong)] group-hover:text-[var(--ink-primary)]'
-                          }`}
-                          aria-hidden="true"
-                        >
-                          <ChevronDown
-                            className={`h-4 w-4 transition-transform duration-200 ${
-                              isOpen ? 'rotate-180' : ''
-                            }`}
-                          />
-                        </span>
-                      </button>
-
-                      <AnimatePresence initial={false}>
-                        {isOpen && (
-                          <motion.div
-                            id={panelId}
-                            initial={
-                              prefersReduced
-                                ? { opacity: 1 }
-                                : { opacity: 0, height: 0 }
-                            }
-                            animate={{ opacity: 1, height: 'auto' }}
-                            exit={
-                              prefersReduced
-                                ? { opacity: 0 }
-                                : { opacity: 0, height: 0 }
-                            }
-                            transition={{ duration: 0.28, ease: KCG_EASE }}
-                            className="overflow-hidden"
-                          >
-                            <p className="pt-3 pl-8 pr-10 text-[15px] leading-[1.7] text-[var(--ink-secondary)]">
-                              {item.answer}
-                            </p>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
+            <div className="mt-8 divide-y divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)]">
+              {FAQ_ITEMS.map((item, idx) => {
+                const isOpen = openIndex === idx;
+                return (
+                  <div key={item.question}>
+                    <button
+                      type="button"
+                      onClick={() => setOpenIndex(isOpen ? null : idx)}
+                      aria-expanded={isOpen}
+                      className="flex w-full items-center justify-between gap-4 py-5 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-mocha)]"
+                    >
+                      <span className="font-display text-[1.45rem] font-medium leading-snug text-[var(--ink-primary)]">
+                        {item.question}
+                      </span>
+                      <ChevronDown
+                        className={`h-4 w-4 shrink-0 text-[var(--accent-mocha)] transition-transform duration-200 ${
+                          isOpen ? 'rotate-180' : ''
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </button>
+                    <div
+                      className={`max-w-[60ch] text-[15px] leading-[1.68] text-[var(--ink-secondary)] ${
+                        isOpen ? 'faq-answer pb-6 block' : 'sr-only'
+                      }`}
+                    >
+                      {item.answer}
                     </div>
-                  );
-                })}
-              </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
