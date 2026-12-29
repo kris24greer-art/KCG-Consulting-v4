@@ -92,7 +92,7 @@ export const SITE_CONFIG = {
   closingQuote:
     'Skipping AI right now is like holding onto a flip phone. It still makes calls — a smartphone just plays in a whole different league.',
   founderPhotoSrc: '/images/kris-greer.webp',
-  aiFieldGuideUrl: 'https://ai-field-guide.kris24greer.workers.dev',
+  aiFieldGuideUrl: 'https://ai.kcgconsultingor.com',
   aboutAgentUrl: 'https://about-the-agent.kris24greer.workers.dev',
   workerEndpoint: 'https://kcg-agent.kris24greer.workers.dev',
   hubWorkerUrl: '',
@@ -317,7 +317,7 @@ Founding Partner — All-In Bundle (5 Spots Total):
 - $1,000 setup waived (Website $750 + Social $250 waived) + 15% off KCG monthly fees locked while active.
 - 5-Person Example: Upfront Standard $1,750 vs. Founding $750 (After $295 Pilot credit: Standard $1,455 vs. Founding $455 due). Monthly KCG Support: Standard $698/mo vs. Founding $593/mo (save $105/mo). Other team sizes get the exact same deal ($1,000 setup waived + 15% off monthly).
 Referral Credit: Refer a business owner who books and pays for a $295 Pilot within 30 days and receive $100 off your next KCG monthly invoice.
-Interactive AI Field Guide: https://ai-field-guide.kris24greer.workers.dev
+Interactive AI Field Guide: https://ai.kcgconsultingor.com
 `.trim();
 
 export const CONCIERGE_STARTER_PROMPTS = [

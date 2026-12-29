@@ -134,6 +134,6 @@ test('AI-first data integrity: nav, steps, workflows, locked rates, intake optio
   assert.equal(FAQ_ITEMS.length, 5);
   assert.equal(
     SITE_CONFIG.aiFieldGuideUrl,
-    'https://ai-field-guide.kris24greer.workers.dev',
+    'https://ai.kcgconsultingor.com',
   );
 });
